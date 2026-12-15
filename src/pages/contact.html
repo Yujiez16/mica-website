@@ -1,15 +1,16 @@
 <!-- {"title": "Get a Quote | MICA Supply", "description": "Ask MICA Supply for a wholesale quote on used iPhones, phones, tablets or enterprise hardware. Reply within 24 hours by WhatsApp or email."} -->
 <div class="wrap">
 <div class="page-head">
-<h1 data-reveal>Get a quote</h1>
-<p class="lead" data-reveal style="--d:.08s">Tell us what you need. We reply within 24 hours on business days.</p>
+<h1 data-reveal data-sell="Offer your stock">Get a quote</h1>
+<p class="lead" data-reveal style="--d:.08s" data-sell="Send the models, grades and quantities you have. We reply with an offer within 24 hours on business days.">Tell us what you need. We reply within 24 hours on business days.</p>
 </div>
 <div class="grid side">
 <form id="quote" class="card pad form" data-formspree="" data-reveal>
 <div class="seg" role="radiogroup"><label><input type="radio" name="intent" value="buy" checked><span>I want to buy</span></label><label><input type="radio" name="intent" value="sell"><span>I want to sell</span></label></div>
 <label>Name and company <input name="name" autocomplete="organization" required></label>
 <label>Email or WhatsApp <input name="contact" autocomplete="email" required></label>
-<label>What you need <textarea name="need" required data-sell-placeholder="e.g. Model, grade, quantity, location of the stock" placeholder="iPhone 15 Pro 256GB, grade A, unlocked"></textarea></label>
+<label><span data-sell="Stock details">What you need</span> <textarea name="need" required data-sell-placeholder="Models, grades, carrier status, quantity, location, target price" placeholder="iPhone 15 Pro 256GB, grade A, unlocked"></textarea></label>
+<p class="hint" data-mode="sell" hidden>Have a stock list? Email the spreadsheet to <a class="link" href="mailto:sales@micasupply.ca">sales@micasupply.ca</a> or send it on <a class="link" href="https://wa.me/17788758392">WhatsApp</a>.</p>
 <label>Quantity <input name="quantity" inputmode="numeric"></label>
 <div class="actions" style="margin-top:4px">
 <button class="btn whatsapp" type="submit" value="whatsapp">{{icon message}}Send on WhatsApp</button>
@@ -21,8 +22,8 @@
 <a class="card pad hover contact-item" href="https://wa.me/17788758392"><span class="icon-box">{{icon message}}</span><span><strong>WhatsApp</strong><p>+1 778-875-8392 · fastest reply</p></span></a>
 <a class="card pad hover contact-item" href="mailto:sales@micasupply.ca"><span class="icon-box">{{icon mail}}</span><span><strong>Email</strong><p>sales@micasupply.ca</p></span></a>
 <div class="card pad contact-item"><span class="icon-box">{{icon building}}</span><span><strong>MICA Supply LTD.</strong><p>Vancouver, BC, Canada · ships from Hong Kong</p></span></div>
+{{trust}}{{trust sell}}
 </div>
 </div>
-<section style="margin-top:24px" data-reveal>{{trust}}</section>
 </div>
 <script defer src="/assets/quote.js"></script>

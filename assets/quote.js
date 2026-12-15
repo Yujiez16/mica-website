@@ -10,9 +10,14 @@
   var q = new URLSearchParams(location.search), f = form.elements, need = f.need;
   var buyPh = need.placeholder;
 
+  var swaps = document.querySelectorAll('[data-sell]');
+  swaps.forEach(function (el) { el.dataset.buy = el.textContent; });
   function setIntent(v) {
+    var sell = v === 'sell';
     f.intent.value = v;
-    need.placeholder = v === 'sell' ? need.dataset.sellPlaceholder : buyPh;
+    need.placeholder = sell ? need.dataset.sellPlaceholder : buyPh;
+    swaps.forEach(function (el) { el.textContent = sell ? el.dataset.sell : el.dataset.buy; });
+    document.querySelectorAll('[data-mode]').forEach(function (el) { el.hidden = el.dataset.mode !== v; });
   }
   form.addEventListener('change', function (e) { if (e.target.name === 'intent') setIntent(e.target.value); });
 

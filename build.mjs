@@ -73,14 +73,15 @@ const T = {
     sell: 'Sell to us',
     csv: 'Download stock (CSV)',
     terms: [`Wholesale only`, `MOQ ${MOQ} units per model`, `Tiered pricing by volume`, `Prices in USD`],
+    trustSell: [['building', 'Direct buyer', 'We buy bulk lots directly, no marketplace fees'], ['clock', 'Offer within 24 hours', 'Send your list, get a price'], ['truck', 'Pickup arranged', 'We manage freight from North America']],
     trust: [['video', 'See before you pay', 'Live video inspection of your lot'], ['scan', 'Graded at source', 'Every unit graded and IMEI-checked'], ['truck', 'Shipped from Hong Kong', 'Hong Kong 3PL, IATA lithium compliant']],
     bar: { one: 'model selected', many: 'models selected', clear: 'Clear', go: 'Request quote' },
     all: 'All',
     empty: 'Stock changes weekly. <a class="link" href="contact.html">Ask for the current list</a>.',
     onRequest: 'On request',
-    live: 'Live inventory', updated: 'Updated hourly', lead: 'Lead time', leadV: '3–7 business days', reply: 'Quote response', replyV: 'Under 24 hours',
+    live: 'Live inventory', updated: 'Updated hourly', lead: 'In-stock dispatch', leadV: '1 business day', reply: 'Quote response', replyV: 'Under 24 hours',
     models: (n) => `${n} model${n === 1 ? '' : 's'}`,
-    cats: { phone: 'Phones & tablets', gpu: 'GPU accelerators', cpu: 'Server CPUs', memory: 'Memory', storage: 'Storage', networking: 'Network cards', other: 'Other hardware' },
+    cats: { hardware: 'Enterprise hardware', phone: 'Phones & tablets', gpu: 'GPU accelerators', cpu: 'Server CPUs', memory: 'Memory', storage: 'Storage', networking: 'Network cards', other: 'Other hardware' },
     groups: { gpu: 'GPU', cpu: 'CPU', memory: 'Memory', storage: 'Storage', networking: 'Networking', other: 'Other' },
     conditions: {},
     avail: {},
@@ -95,14 +96,15 @@ const T = {
     sell: '卖货给我们',
     csv: '下载库存表（CSV）',
     terms: ['仅限批发', `每款起订 ${MOQ} 台`, '按数量阶梯报价', '美元结算'],
+    trustSell: [['building', '直接收购', '我们直接收批量货，没有平台佣金'], ['clock', '24 小时内报价', '发清单给我们，马上出价'], ['truck', '安排提货', '北美提货物流由我们负责']],
     trust: [['video', '先验货再付款', '视频实时查看你的这批货'], ['scan', '源头分级', '逐台分级并检查 IMEI'], ['truck', '香港发货', '香港仓发货，符合 IATA 锂电规定']],
     bar: { one: '个型号已选', many: '个型号已选', clear: '清空', go: '提交询价' },
     all: '全部',
     empty: '库存每周更新。<a class="link" href="contact.html">联系我们获取最新清单</a>。',
     onRequest: '询价',
-    live: '实时库存', updated: '每小时更新', lead: '交货周期', leadV: '3–7 个工作日', reply: '报价回复', replyV: '24 小时内',
+    live: '实时库存', updated: '每小时更新', lead: '现货发出', leadV: '1 个工作日', reply: '报价回复', replyV: '24 小时内',
     models: (n) => `${n} 个型号`,
-    cats: { phone: '手机和平板', gpu: 'GPU 加速卡', cpu: '服务器 CPU', memory: '内存', storage: '存储', networking: '网卡', other: '其他硬件' },
+    cats: { hardware: '企业硬件', phone: '手机和平板', gpu: 'GPU 加速卡', cpu: '服务器 CPU', memory: '内存', storage: '存储', networking: '网卡', other: '其他硬件' },
     groups: { gpu: 'GPU', cpu: 'CPU', memory: '内存', storage: '存储', networking: '网卡', other: '其他' },
     conditions: { 'Sealed new': '全新未激活', 'Factory new': '原厂全新', '14-day': '14 天退货机', CPO: '官方翻新 CPO', 'Grade A+': 'A+ 级', 'Grade A': 'A 级', 'Grade B': 'B 级', 'Grade C': 'C 级', 'Working pull': '拆机件', 'For parts': '配件机' },
     avail: { available: '现货', 'on allocation': '配额中', 'high volume': '大量现货', 'compliance review': '合规审核中', 'on request': '询价' },
@@ -192,23 +194,47 @@ ${rows.join('\n')}
 </table></div></div>`;
 }
 
-function trustBar(t) {
-  return `<div class="trustbar card">${t.trust.map(([ic, a, b]) => `<div><span class="icon-box">${icon(ic)}</span><span><strong>${a}</strong><small>${b}</small></span></div>`).join('')}</div>`;
+function trustBar(t, sell) {
+  return `<div class="trustbar card glass"${sell ? ' data-mode="sell" hidden' : ' data-mode="buy"'}>${(sell ? t.trustSell : t.trust).map(([ic, a, b]) => `<div><span class="icon-box">${icon(ic)}</span><span><strong>${a}</strong><small>${b}</small></span></div>`).join('')}</div>`;
 }
 
 function quoteBar(t) {
   return `<div class="quotebar" id="quotebar" hidden data-one="${t.bar.one}" data-many="${t.bar.many}"><span class="qb-count"><b>0</b> <span></span></span><button type="button" class="btn sm ghost" data-clear>${t.bar.clear}</button><a class="btn sm primary" href="${t.prefix}contact.html?cart=1" data-track="cart_submit">${t.bar.go}${icon('arrow', 'arrow')}</a></div>`;
 }
 
+// Phone series shown in the hero panel, e.g. "iPhone 15 Pro Max 256GB" -> "iPhone 15 series".
+function series(item) {
+  const n = item.name;
+  let m;
+  if ((m = n.match(/^iPhone\s+(\d+|SE)/i))) return `iPhone ${m[1]} series`;
+  if (/^iPad/i.test(n)) return 'iPad';
+  if (/galaxy|samsung/i.test(n)) return 'Samsung Galaxy';
+  if (/pixel/i.test(n)) return 'Google Pixel';
+  return brand(item);
+}
+
 function inventoryPanel(stock, t) {
-  const order = ['phone', 'gpu', 'cpu', 'memory', 'storage', 'networking'];
-  const rows = order.map((c) => {
-    const items = stock.filter((i) => (c === 'phone' ? isMobile(i) : category(i) === c));
-    const on = items.some((i) => isAvailable(i.availability));
-    const state = items.length ? (on ? `<span class="dot on"></span>${t.models(items.length)}` : `<span class="dot warn"></span>${t.models(items.length)}`) : `<span class="dot"></span>${t.onRequest}`;
-    return `<li>${icon(c)}<span class="grow">${t.cats[c]}</span><span class="state">${state}</span></li>`;
+  const groups = new Map();
+  stock.filter(isMobile).forEach((i) => {
+    const k = series(i);
+    const g = groups.get(k) || { items: [], badges: new Map() };
+    g.items.push(i);
+    g.badges.set(i.condition, condition(i.condition)[0]);
+    groups.set(k, g);
   });
-  return `<div class="card panel">
+  const sorted = [...groups].sort((a, b) => {
+    const ia = /^iPhone (\d+)/.exec(a[0]), ib = /^iPhone (\d+)/.exec(b[0]);
+    if (ia && ib) return ib[1] - ia[1];
+    return ia ? -1 : ib ? 1 : a[0].localeCompare(b[0]);
+  });
+  const rows = sorted.map(([name, g]) => {
+    const on = g.items.some((i) => isAvailable(i.availability));
+    const badges = [...g.badges].map(([c, label]) => `<span class="badge ${BADGE[(c || '').toLowerCase()] || 'g-pull'}">${esc(t.conditions[label] || label)}</span>`).join('');
+    return `<li>${icon('phone')}<span class="grow">${esc(name)}<span class="sub">${badges}</span></span><span class="state"><span class="dot ${on ? 'on' : 'warn'}"></span>${t.models(g.items.length)}</span></li>`;
+  });
+  const hw = stock.filter((i) => !isMobile(i));
+  rows.push(`<li class="hw">${icon('cpu')}<span class="grow"><a href="${t.prefix}hardware.html">${t.cats.hardware}</a></span><span class="state"><span class="dot ${hw.some((i) => isAvailable(i.availability)) ? 'on' : 'warn'}"></span>${t.models(hw.length)}</span></li>`);
+  return `<div class="card panel glass">
 <div class="panel-head"><span>${t.live}</span><span class="muted"><span class="dot live"></span>${t.updated}</span></div>
 <ul>${rows.join('')}</ul>
 <div class="panel-foot"><div>${t.lead}<strong>${t.leadV}</strong></div><div>${t.reply}<strong>${t.replyV}</strong></div></div>
@@ -265,6 +291,7 @@ function page(lang, file, layout, stock) {
     .replace(/\{\{icon (\w+)\}\}/g, (_, name) => icon(name, name === 'arrow' ? 'arrow' : ''))
     .replace(/\{\{inventory\}\}/g, () => inventoryPanel(stock, t))
     .replace(/\{\{trust\}\}/g, () => trustBar(t))
+    .replace(/\{\{trust sell\}\}/g, () => trustBar(t, true))
     .replace(/\{\{moq\}\}/g, String(MOQ))
     .replace(/\{\{stock ([^}]+)\}\}/g, (_, spec) => {
       const [cats, ...flags] = spec.trim().split(/\s+/);
