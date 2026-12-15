@@ -1,15 +1,145 @@
 [
-  {"name":"NVIDIA RTX 5090","category":"gpu","condition":"nib","description":"","specs":"Architecture:Hopper GH100|VRAM:80GB HBM3|Export:ECCN Review","availability":"On Allocation","badge":"red","featured":"1","sort":"1"},
-  {"name":"MICRON-32GB","category":"memory","condition":"pulls","description":"","specs":"Frequency:4800mHz|SIZE:32GB|Type:DDR5","availability":"Available","badge":"green","featured":"1","sort":"3"},
-  {"name":"SKHYNIX-64G","category":"memory","condition":"pulls","description":"","specs":"Frequency:2666mHz|SIZE:64GB|Type:DDR4","availability":"Available","badge":"green","featured":"1","sort":"2"},
-  {"name":"SAMSUNG-64G","category":"memory","condition":"pulls","description":"","specs":"Frequency:2666mHz|SIZE:64GB|Type:DDR4","availability":"Available","badge":"green","featured":"1","sort":"1"},
-  {"name":"Intel Xeon Scalable","category":"cpu","condition":"pulls","description":"","specs":"Generations:Ice Lake / SPR|Socket:LGA4189|Grade:Working Pull","availability":"High Volume","badge":"green","featured":"0","sort":""},
-  {"name":"NVIDIA H100 SXM5","category":"gpu","condition":"nib","description":"","specs":"Architecture:Hopper GH100|VRAM:80GB HBM3|Export:ECCN Review","availability":"Compliance Review","badge":"amber","featured":"0","sort":""},
-  {"name":"MICRON-64GB","category":"memory","condition":"pulls","description":"","specs":"Frequency:5400mHz|SIZE:64B|TYPE:DDR5","availability":"","badge":"","featured":"1","sort":"4"},
-  {"name":"Intel Ultra 285K","category":"cpu","condition":"nib","description":"","specs":"Generations: Arrow Lake|Socket:LGA1851|Grade:Working Pull","availability":"Available","badge":"green","featured":"1","sort":"1"},
-  {"name":"iPhone 15 Pro Max 256GB","category":"phone","condition":"new","description":"Factory sealed, carrier-unlocked. US/Global spec.","specs":"Brand:Apple | Storage:256GB | Carrier:Unlocked | IMEI:Clean · No Lock","availability":"Available","badge":"","featured":"1","sort":"1"},
-  {"name":"Samsung Galaxy S24 Ultra 512GB","category":"phone","condition":"a","description":"Grade A, near-flawless, unlocked.","specs":"Brand:Samsung | Storage:512GB | Battery:≥90% | IMEI:Clean · No Lock","availability":"Available","badge":"","featured":"1","sort":"3"},
-  {"name":"iPad Air 11\" (M2) 128GB","category":"phone","condition":"cpo","description":"Certified pre-owned, like-new. WiFi model.","specs":"Brand:Apple | Storage:128GB | Connectivity:WiFi | Cosmetic:Like-New","availability":"Available","badge":"","featured":"1","sort":"4"},
-  {"name":"iPhone 13 128GB","category":"phone","condition":"b","description":"Grade B, unlocked","specs":"Brand:Apple | Storage:128GB | Connectivity:WiFi | Cosmetic:Good","availability":"Available","badge":"","featured":"1","sort":"2"},
-  {"name":"iPhone 15 Pro 256GB","category":"phone","condition":"b","description":"Grade B, unlocked","specs":"Brand:Apple | Storage 256GB | Connectivity: WIFI | Cosmetic: Good","availability":"Available","badge":"","featured":"0","sort":"1"}
+  {
+    "name": "NVIDIA RTX 5090",
+    "category": "gpu",
+    "condition": "nib",
+    "description": "",
+    "specs": "Architecture:Hopper GH100|VRAM:80GB HBM3|Export:ECCN Review",
+    "availability": "On Allocation",
+    "badge": "red",
+    "featured": "1",
+    "sort": "1"
+  },
+  {
+    "name": "MICRON-32GB",
+    "category": "memory",
+    "condition": "pulls",
+    "description": "",
+    "specs": "Frequency:4800mHz|SIZE:32GB|Type:DDR5",
+    "availability": "Available",
+    "badge": "green",
+    "featured": "1",
+    "sort": "3"
+  },
+  {
+    "name": "SKHYNIX-64G",
+    "category": "memory",
+    "condition": "pulls",
+    "description": "",
+    "specs": "Frequency:2666mHz|SIZE:64GB|Type:DDR4",
+    "availability": "Available",
+    "badge": "green",
+    "featured": "1",
+    "sort": "2"
+  },
+  {
+    "name": "SAMSUNG-64G",
+    "category": "memory",
+    "condition": "pulls",
+    "description": "",
+    "specs": "Frequency:2666mHz|SIZE:64GB|Type:DDR4",
+    "availability": "Available",
+    "badge": "green",
+    "featured": "1",
+    "sort": "1"
+  },
+  {
+    "name": "Intel Xeon Scalable",
+    "category": "cpu",
+    "condition": "pulls",
+    "description": "",
+    "specs": "Generations:Ice Lake / SPR|Socket:LGA4189|Grade:Working Pull",
+    "availability": "High Volume",
+    "badge": "green",
+    "featured": "0",
+    "sort": ""
+  },
+  {
+    "name": "NVIDIA H100 SXM5",
+    "category": "gpu",
+    "condition": "nib",
+    "description": "",
+    "specs": "Architecture:Hopper GH100|VRAM:80GB HBM3|Export:ECCN Review",
+    "availability": "Compliance Review",
+    "badge": "amber",
+    "featured": "0",
+    "sort": ""
+  },
+  {
+    "name": "MICRON-64GB",
+    "category": "memory",
+    "condition": "pulls",
+    "description": "",
+    "specs": "Frequency:5400mHz|SIZE:64B|TYPE:DDR5",
+    "availability": "",
+    "badge": "",
+    "featured": "1",
+    "sort": "4"
+  },
+  {
+    "name": "Intel Ultra 285K",
+    "category": "cpu",
+    "condition": "nib",
+    "description": "",
+    "specs": "Generations: Arrow Lake|Socket:LGA1851|Grade:Working Pull",
+    "availability": "Available",
+    "badge": "green",
+    "featured": "1",
+    "sort": "1"
+  },
+  {
+    "name": "iPhone 15 Pro Max 256GB",
+    "category": "phone",
+    "condition": "new",
+    "description": "Factory sealed, carrier-unlocked. US/Global spec.",
+    "specs": "Brand:Apple | Storage:256GB | Carrier:Unlocked | IMEI:Clean · No Lock",
+    "availability": "Available",
+    "badge": "",
+    "featured": "1",
+    "sort": "1"
+  },
+  {
+    "name": "Samsung Galaxy S24 Ultra 512GB",
+    "category": "phone",
+    "condition": "a",
+    "description": "Grade A, near-flawless, unlocked.",
+    "specs": "Brand:Samsung | Storage:512GB | Battery:≥90% | IMEI:Clean · No Lock",
+    "availability": "Available",
+    "badge": "",
+    "featured": "1",
+    "sort": "3"
+  },
+  {
+    "name": "iPad Air 11\" (M2) 128GB",
+    "category": "phone",
+    "condition": "cpo",
+    "description": "Certified pre-owned, like-new. WiFi model.",
+    "specs": "Brand:Apple | Storage:128GB | Connectivity:WiFi | Cosmetic:Like-New",
+    "availability": "Available",
+    "badge": "",
+    "featured": "1",
+    "sort": "4"
+  },
+  {
+    "name": "iPhone 13 128GB",
+    "category": "phone",
+    "condition": "b",
+    "description": "Grade B, unlocked",
+    "specs": "Brand:Apple | Storage:128GB | Connectivity:WiFi | Cosmetic:Good",
+    "availability": "Available",
+    "badge": "",
+    "featured": "1",
+    "sort": "2"
+  },
+  {
+    "name": "iPhone 15 Pro 256GB",
+    "category": "phone",
+    "condition": "b",
+    "description": "Grade B, unlocked",
+    "specs": "Brand:Apple | Storage 256GB | Connectivity: WIFI | Cosmetic: Good",
+    "availability": "Available",
+    "badge": "",
+    "featured": "0",
+    "sort": "1"
+  }
 ]
