@@ -69,7 +69,7 @@ const T = {
     footer: [['/compliance.html', 'Compliance'], ['/privacy.html', 'Privacy'], ['/terms.html', 'Terms']],
     quote: 'Get a quote',
     th: ['Model', 'Condition', 'Details', 'Availability', 'Ref. price (USD)'],
-    add: 'Add', added: 'Added',
+    add: 'Add', added: 'Added', remove: 'Remove',
     sell: 'Sell to us',
     csv: 'Download stock (CSV)',
     terms: [`Wholesale only`, `MOQ ${MOQ} units per model`, `Tiered pricing by volume`, `Prices in USD`],
@@ -91,7 +91,7 @@ const T = {
     footer: [['/compliance.html', '出口合规'], ['/privacy.html', '隐私政策'], ['/terms.html', '服务条款']],
     quote: '获取报价',
     th: ['型号', '成色', '说明', '供货', '参考价（美元）'],
-    add: '加入询价', added: '已加入',
+    add: '加入询价', added: '已加入', remove: '移除',
     sell: '卖货给我们',
     csv: '下载库存表（CSV）',
     terms: ['仅限批发', `每款起订 ${MOQ} 台`, '按数量阶梯报价', '美元结算'],
@@ -180,7 +180,7 @@ function stockTable(items, t, opts) {
     const availText = t.avail[avail.toLowerCase()] || avail;
     const dot = isAvailable(avail) ? 'on' : 'warn';
     const price = hasPrice ? `<td class="price">${esc(i.price || '–')}</td>` : '';
-    return `<tr id="${slug(i.name)}" data-group="${group(i)}"><td class="model"><a href="contact.html?pn=${encodeURIComponent(i.name)}" data-track="quote_click">${esc(i.name)}</a></td><td class="cond"><span class="badge ${BADGE[(i.condition || '').toLowerCase()] || 'g-pull'}">${esc(t.conditions[cond] || cond)}</span></td><td class="details">${esc(details(i))}</td><td class="avail"><span><span class="dot ${dot}"></span>${esc(availText)}</span></td>${price}<td class="act"><button type="button" class="btn sm add" data-add="${esc(i.name)}" aria-pressed="false"><span class="off">+ ${t.add}</span><span class="on">✓ ${t.added}</span></button></td></tr>`;
+    return `<tr id="${slug(i.name)}" data-group="${group(i)}"><td class="model"><a href="contact.html?pn=${encodeURIComponent(i.name)}" data-track="quote_click">${esc(i.name)}</a></td><td class="cond"><span class="badge ${BADGE[(i.condition || '').toLowerCase()] || 'g-pull'}">${esc(t.conditions[cond] || cond)}</span></td><td class="details">${esc(details(i))}</td><td class="avail"><span><span class="dot ${dot}"></span>${esc(availText)}</span></td>${price}<td class="act"><button type="button" class="btn sm add" data-add="${esc(i.name)}" aria-pressed="false"><span class="off">+ ${t.add}</span><span class="on">✓ ${t.added}</span><span class="rm">✕ ${t.remove}</span></button></td></tr>`;
   });
   const toolbar = `<div class="toolbar">${tabs}<a class="btn sm ghost" href="/stock.csv" download data-track="csv_download">${icon('file')}${t.csv}</a></div>`;
   const terms = opts.terms ? `<div class="terms">${t.terms.map((x) => `<span>${x}</span>`).join('')}</div>` : '';
