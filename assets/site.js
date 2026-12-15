@@ -33,7 +33,9 @@
 
   // Stock tables: series tabs, search, and a "show more" limit so long lists stay short
   document.querySelectorAll('table.stock[data-limit]').forEach(function (table) {
-    var rows = [].slice.call(table.tBodies[0].rows);
+    var all = [].slice.call(table.tBodies[0].rows);
+    var rows = all.filter(function (r) { return !r.classList.contains('grp'); });
+    var heads = all.filter(function (r) { return r.classList.contains('grp'); });
     var tabs = document.querySelector('[data-tabs="' + table.id + '"]');
     var search = document.querySelector('[data-search="' + table.id + '"]');
     var more = document.querySelector('[data-more="' + table.id + '"]');
@@ -50,6 +52,7 @@
         r.hidden = !show;
         r.classList.toggle('show', show && animate && !reduce);
       });
+      heads.forEach(function (h) { h.hidden = !rows.some(function (r) { return !r.hidden && r.dataset.group === h.dataset.group; }); });
       var left = n - state.limit;
       if (more) { more.hidden = left <= 0; more.querySelector('b').textContent = left; }
       if (none) none.hidden = n > 0;
@@ -101,6 +104,16 @@
     else if (/wa\.me\//.test(a.href)) gtag('event', 'whatsapp_click', { placement: a.classList.contains('mica-wa') ? 'floating' : 'page' });
   });
   render(load());
+
+  // Light / dark switch: remembered on this device; otherwise follows the system
+  var themeBtn = document.querySelector('.theme');
+  if (themeBtn) themeBtn.addEventListener('click', function () {
+    var dark = document.documentElement.classList.toggle('dark');
+    try { localStorage.setItem('mica_theme', dark ? 'dark' : 'light'); } catch (e) {}
+  });
+  try {
+    if (!localStorage.getItem('mica_theme')) matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function (e) { document.documentElement.classList.toggle('dark', e.matches); });
+  } catch (e) {}
 
   // Mobile menu
   var header = document.querySelector('header.site'), menu = header && header.querySelector('.menu');

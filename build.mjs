@@ -70,6 +70,7 @@ const T = {
     nav: [['products.html', 'Stock'], ['hardware.html', 'Hardware'], ['about.html', 'About'], ['faq.html', 'FAQ'], ['contact.html', 'Contact'], ['contact.html?type=sell', 'Sell to us']],
     footer: [['/compliance.html', 'Compliance'], ['/privacy.html', 'Privacy'], ['/terms.html', 'Terms']],
     quote: 'Get a quote',
+    theme: 'Switch light or dark',
     th: ['Model', 'Condition', 'Details', 'Availability', 'Ref. price (USD)'],
     add: 'Add', added: 'Added', remove: 'Remove',
     sell: 'Sell to us',
@@ -98,6 +99,7 @@ const T = {
     nav: [['products.html', '库存'], ['hardware.html', '企业硬件'], ['about.html', '关于我们'], ['faq.html', '常见问题'], ['contact.html', '联系'], ['contact.html?type=sell', '卖货给我们']],
     footer: [['/zh/compliance.html', '出口合规'], ['/zh/privacy.html', '隐私政策'], ['/zh/terms.html', '服务条款']],
     quote: '获取报价',
+    theme: '切换浅色/深色',
     th: ['型号', '成色', '说明', '供货', '参考价（美元）'],
     add: '加入询价', added: '已加入', remove: '移除',
     sell: '卖货给我们',
@@ -198,6 +200,12 @@ function select(stock, cats, featured) {
     .sort((a, b) => (Number(a.sort) || 99) - (Number(b.sort) || 99));
 }
 
+// "iPhone 16 Pro Max 256GB Grade A" -> bold model, lighter capacity and grade.
+function modelName(name) {
+  const m = name.match(/^(.*?)\s+(\d+\s?(?:GB|TB)\b.*)$/i);
+  return m ? `<span class="m-base">${esc(m[1])}</span> <span class="m-var">${esc(m[2])}</span>` : esc(name);
+}
+
 function stockTable(items, t, opts) {
   if (!items.length) return `<p class="muted">${t.empty}</p>`;
   const id = `stock-${opts.id}`;
@@ -215,7 +223,14 @@ function stockTable(items, t, opts) {
     }
   }
   const hasPrice = items.some((i) => i.price);
+  // Series view: newest series first, keeping the Sheet's order inside a series, with a light header row per series.
+  if (opts.tabs === 'series') items = [...items].sort((a, b) => bySeries(series(a), series(b)));
+  const cols = hasPrice ? 6 : 5;
+  let last = null;
   const rows = items.map((i) => {
+    const g = group(i);
+    const head = opts.tabs === 'series' && g !== last ? `<tr class="grp" data-group="${g}"><td colspan="${cols}">${esc(label(g, i))}</td></tr>\n` : '';
+    last = g;
     const cond = condition(i.condition)[0];
     const avail = i.availability || 'On request';
     const availText = t.avail[avail.toLowerCase()] || avail;
@@ -223,7 +238,7 @@ function stockTable(items, t, opts) {
     // The price cell takes a number ("$195") or a word such as "Quote"; words are translated on Chinese pages.
     const priceText = t.lang === 'zh' && /^(quote|call|on request)$/i.test(i.price || '') ? '询价' : i.price || '–';
     const price = hasPrice ? `<td class="price">${esc(priceText)}</td>` : '';
-    return `<tr id="${slug(i.name)}" data-group="${group(i)}"><td class="model"><a href="contact.html?pn=${encodeURIComponent(i.name)}" data-track="quote_click">${esc(i.name)}</a></td><td class="cond"><span class="badge ${BADGE[(i.condition || '').toLowerCase()] || 'g-pull'}">${esc(t.conditions[cond] || cond)}</span></td><td class="details">${esc(details(i, t.lang))}</td><td class="avail"><span><span class="dot ${dot}"></span>${esc(availText)}</span></td>${price}<td class="act"><button type="button" class="btn sm add" data-add="${esc(i.name)}" aria-pressed="false"><span class="off">+ ${t.add}</span><span class="on">✓ ${t.added}</span><span class="rm">✕ ${t.remove}</span></button></td></tr>`;
+    return `${head}<tr id="${slug(i.name)}" data-group="${g}"><td class="model"><a href="contact.html?pn=${encodeURIComponent(i.name)}" data-track="quote_click">${modelName(i.name)}</a></td><td class="cond"><span class="badge ${BADGE[(i.condition || '').toLowerCase()] || 'g-pull'}">${esc(t.conditions[cond] || cond)}</span></td><td class="details${isMobile(i) ? '' : ' mono'}">${esc(details(i, t.lang))}</td><td class="avail"><span><span class="dot ${dot}"></span>${esc(availText)}</span></td>${price}<td class="act"><button type="button" class="btn sm add" data-add="${esc(i.name)}" aria-pressed="false"><span class="off">+ ${t.add}</span><span class="on">✓ ${t.added}</span><span class="rm">✕ ${t.remove}</span></button></td></tr>`;
   });
   // Long lists get a search box and a "show more" button (site.js); without JS every row shows.
   const long = opts.tabs && items.length > 12;
@@ -265,6 +280,17 @@ function bySeries(a, b) {
   return num(b) - num(a) || a.localeCompare(b);
 }
 
+// Dotted world map with the trade lanes the site describes: sourcing in North America and Europe,
+// hub in Hong Kong, delivery to the UAE and Southeast Asia. Dots from the dotted-map package, baked in src/worldmap.txt.
+const HUBS = {"na": [24.5, 19.1], "eu": [58, 14.7], "hk": [93.5, 26.0], "uae": [74, 25.1], "sea": [89.5, 32.9]};
+function worldMap() {
+  const dots = readFileSync('src/worldmap.txt', 'utf8').trim();
+  const arc = ([x1, y1], [x2, y2], lift) => `M${x1} ${y1}Q${(x1 + x2) / 2} ${Math.min(y1, y2) - lift} ${x2} ${y2}`;
+  const lanes = [[HUBS.na, HUBS.hk, 16], [HUBS.eu, HUBS.hk, 9], [HUBS.hk, HUBS.uae, 7], [HUBS.hk, HUBS.sea, 4]];
+  const pins = Object.entries(HUBS).map(([k, [x, y]]) => `<circle cx="${x}" cy="${y}" r="${k === 'hk' ? 1.3 : 0.9}" class="${k === 'hk' ? 'hub' : 'pin'}"/>`).join('');
+  return `<svg class="worldmap" viewBox="0 0 111 56" aria-hidden="true"><path class="dots" d="${dots}"/>${lanes.map(([a, b, l]) => `<path class="lane" d="${arc(a, b, l)}"/>`).join('')}${pins}<circle class="ring" cx="${HUBS.hk[0]}" cy="${HUBS.hk[1]}" r="1.3"/></svg>`;
+}
+
 function inventoryPanel(stock, t) {
   const groups = new Map();
   stock.filter(isMobile).forEach((i) => {
@@ -275,10 +301,12 @@ function inventoryPanel(stock, t) {
     groups.set(k, g);
   });
   const sorted = [...groups].sort((a, b) => bySeries(a[0], b[0]));
+  const phones = stock.filter(isMobile).length || 1;
   const rows = sorted.map(([name, g]) => {
     const on = g.items.some((i) => isAvailable(i.availability));
+    const share = Math.max(4, Math.round((g.items.length / phones) * 100));
     const badges = [...g.badges].map(([c, label]) => `<span class="badge ${BADGE[(c || '').toLowerCase()] || 'g-pull'}">${esc(t.conditions[label] || label)}</span>`).join('');
-    return `<li>${icon('phone')}<span class="grow">${esc(t.series(name))}<span class="sub">${badges}</span></span><span class="state"><span class="dot ${on ? 'on' : 'warn'}"></span>${t.models(g.items.length)}</span></li>`;
+    return `<li>${icon('phone')}<span class="grow">${esc(t.series(name))}<span class="sub">${badges}</span><span class="share" title="${share}%"><i style="width:${share}%"></i></span></span><span class="state"><span class="dot ${on ? 'on' : 'warn'}"></span>${t.models(g.items.length)}</span></li>`;
   });
   const hw = stock.filter((i) => !isMobile(i));
   rows.push(`<li class="hw">${icon('cpu')}<span class="grow"><a href="${t.prefix}hardware.html">${t.cats.hardware}</a></span><span class="state"><span class="dot ${hw.some((i) => isAvailable(i.availability)) ? 'on' : 'warn'}"></span>${t.models(hw.length)}</span></li>`);
@@ -339,6 +367,7 @@ function page(lang, file, layout, stock) {
     .replace(/\{\{icon (\w+)\}\}/g, (_, name) => icon(name, name === 'arrow' ? 'arrow' : ''))
     .replace(/\{\{grade ([abc])\}\}/g, (_, g) => gradeArt(g))
     .replace(/\{\{inventory\}\}/g, () => inventoryPanel(stock, t))
+    .replace(/\{\{map\}\}/g, () => worldMap())
     .replace(/\{\{trust\}\}/g, () => trustBar(t))
     .replace(/\{\{trust sell\}\}/g, () => trustBar(t, true))
     .replace(/\{\{moq\}\}/g, String(MOQ))
@@ -373,6 +402,7 @@ function page(lang, file, layout, stock) {
     home: t.prefix,
     quote: t.prefix + 'contact.html',
     't.quote': t.quote,
+    't.theme': t.theme,
     quotebar: quoteBar(t),
     nav: t.nav.map(([h, label]) => `<a href="${t.prefix}${h}"${h === file ? ' aria-current="page"' : ''}>${label}</a>`).join(''),
     footer: t.footer.map(([h, label]) => `<a href="${h}">${label}</a>`).join(''),
