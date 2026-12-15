@@ -539,3 +539,27 @@ td.price { color: var(--fg); font-weight: 500; }
 .theme .sun, html.dark .theme .moon { display: none; }
 html.dark .theme .sun { display: block; }
 @media (max-width: 760px) { .theme { width: 34px; } }
+
+/* ---------- Light theme: more depth ---------- */
+html:not(.dark) {
+  --bg: #fafafa; --card: #ffffff; --border: #dedee3; --muted: #f1f1f3;
+  --shadow: 0 1px 2px rgb(16 24 40 / .05), 0 2px 6px -1px rgb(16 24 40 / .06);
+  --shadow-lg: 0 1px 2px rgb(16 24 40 / .04), 0 16px 36px -14px rgb(16 24 40 / .22);
+}
+html:not(.dark) .card { box-shadow: inset 0 1px 0 #fff, var(--shadow); }
+html:not(.dark) .card.hover:hover { box-shadow: var(--shadow-lg); border-color: #cfcfd6; }
+html:not(.dark) .panel, html:not(.dark) .table-card { box-shadow: var(--shadow-lg); }
+html:not(.dark) .panel::after, html:not(.dark) .hl::after { opacity: 1; background: linear-gradient(90deg, transparent, rgb(2 132 199 / .35), transparent); }
+html:not(.dark) thead th { background: #f6f6f8; }
+html:not(.dark) .stats > div + div { border-left-color: #d9d9df; }
+html:not(.dark) header.site { border-bottom-color: #e4e4e8; }
+html:not(.dark) .glass { border-color: #dedee3; }
+
+/* Closing call to action follows the theme */
+html:not(.dark) .cta { background: linear-gradient(135deg, #ffffff 0%, #f3f9fd 55%, #e8f3fb 100%); color: var(--fg); border: 1px solid var(--border); box-shadow: var(--shadow-lg); }
+html:not(.dark) .cta::before { background: radial-gradient(600px 300px at 85% 0%, rgb(56 189 248 / .18), transparent 70%); }
+html:not(.dark) .cta::after { background: linear-gradient(90deg, transparent, rgb(2 132 199 / .4), transparent); }
+html:not(.dark) .cta p { color: var(--muted-fg); }
+html:not(.dark) .cta .btn { background: var(--card); color: var(--fg); border-color: var(--border); }
+html:not(.dark) .cta .btn.primary { background: var(--primary); color: var(--primary-fg); border-color: var(--primary); }
+html:not(.dark) .cta .btn.whatsapp { background: #25d366; border-color: #25d366; color: #fff; }
