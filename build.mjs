@@ -205,7 +205,9 @@ function stockTable(items, t, opts) {
     const avail = i.availability || 'On request';
     const availText = t.avail[avail.toLowerCase()] || avail;
     const dot = isAvailable(avail) ? 'on' : 'warn';
-    const price = hasPrice ? `<td class="price">${esc(i.price || '–')}</td>` : '';
+    // The price cell takes a number ("$195") or a word such as "Quote"; words are translated on Chinese pages.
+    const priceText = t.lang === 'zh' && /^(quote|call|on request)$/i.test(i.price || '') ? '询价' : i.price || '–';
+    const price = hasPrice ? `<td class="price">${esc(priceText)}</td>` : '';
     return `<tr id="${slug(i.name)}" data-group="${group(i)}"><td class="model"><a href="contact.html?pn=${encodeURIComponent(i.name)}" data-track="quote_click">${esc(i.name)}</a></td><td class="cond"><span class="badge ${BADGE[(i.condition || '').toLowerCase()] || 'g-pull'}">${esc(t.conditions[cond] || cond)}</span></td><td class="details">${esc(details(i, t.lang))}</td><td class="avail"><span><span class="dot ${dot}"></span>${esc(availText)}</span></td>${price}<td class="act"><button type="button" class="btn sm add" data-add="${esc(i.name)}" aria-pressed="false"><span class="off">+ ${t.add}</span><span class="on">✓ ${t.added}</span><span class="rm">✕ ${t.remove}</span></button></td></tr>`;
   });
   const toolbar = `<div class="toolbar">${tabs}<a class="btn sm ghost" href="/stock.csv" download data-track="csv_download">${icon('file')}${t.csv}</a></div>`;
