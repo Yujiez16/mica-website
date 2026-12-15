@@ -56,8 +56,11 @@
     if (!bar) return;
     bar.querySelector('b').textContent = list.length;
     bar.querySelector('.qb-count span').textContent = list.length === 1 ? bar.dataset.one : bar.dataset.many;
-    if (list.length && !/contact\.html/.test(location.pathname)) { bar.hidden = false; requestAnimationFrame(function () { bar.classList.add('on'); }); }
-    else { bar.classList.remove('on'); bar.hidden = true; }
+    var root = document.documentElement.style;
+    if (list.length && !/contact\.html/.test(location.pathname)) {
+      bar.hidden = false;
+      requestAnimationFrame(function () { bar.classList.add('on'); root.setProperty('--qb-h', (bar.offsetHeight + 12) + 'px'); });
+    } else { bar.classList.remove('on'); bar.hidden = true; root.setProperty('--qb-h', '0px'); }
   }
   document.addEventListener('click', function (e) {
     var add = e.target.closest('[data-add]');
@@ -76,4 +79,17 @@
     else if (/wa\.me\//.test(a.href)) gtag('event', 'whatsapp_click', { placement: a.classList.contains('mica-wa') ? 'floating' : 'page' });
   });
   render(load());
+
+  // Mobile menu
+  var header = document.querySelector('header.site'), menu = header && header.querySelector('.menu');
+  if (menu) {
+    menu.addEventListener('click', function () {
+      var open = header.classList.toggle('open');
+      menu.setAttribute('aria-expanded', open);
+    });
+    document.addEventListener('click', function (e) {
+      if (header.classList.contains('open') && !header.contains(e.target)) { header.classList.remove('open'); menu.setAttribute('aria-expanded', false); }
+    });
+    addEventListener('keydown', function (e) { if (e.key === 'Escape') { header.classList.remove('open'); menu.setAttribute('aria-expanded', false); } });
+  }
 })();

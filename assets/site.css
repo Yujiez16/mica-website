@@ -337,6 +337,34 @@ td.price { font-variant-numeric: tabular-nums; white-space: nowrap; font-weight:
 .panel li.hw a { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--border); }
 .hint { margin: -4px 0 0; padding: 12px 14px; border-radius: 10px; background: var(--accent-soft); font-size: 15px; }
 
+/* Mobile menu */
+.menu { display: none; width: 40px; height: 40px; border: 1px solid var(--border); border-radius: 11px; background: var(--card); color: var(--fg); cursor: pointer; place-items: center; transition: background .2s; }
+.menu:hover { background: var(--muted); }
+.menu .icon { width: 20px; height: 20px; }
+@media (max-width: 760px) {
+  .menu { display: grid; }
+  header.site .wrap { gap: 10px; }
+  .brand { flex: 1; }
+  header.site nav {
+    position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; gap: 2px; padding: 10px 14px 16px;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border); box-shadow: 0 20px 30px -20px rgb(0 0 0 / .3);
+    opacity: 0; transform: translateY(-6px); pointer-events: none; visibility: hidden;
+    transition: opacity .25s var(--ease), transform .25s var(--ease), visibility .25s;
+  }
+  header.site.open nav { opacity: 1; transform: none; pointer-events: auto; visibility: visible; }
+  header.site nav a { padding: 12px 12px; font-size: 17px; border-radius: 10px; }
+}
+
+/* Floating layers never overlap: cookie bar at the very bottom, quote bar above it, WhatsApp above both on phones */
+body { padding-bottom: var(--cookie-h, 0px); }
+.quotebar { bottom: calc(22px + var(--cookie-h, 0px)); transition: transform .45s var(--ease), opacity .45s var(--ease), bottom .3s var(--ease); }
+.mica-wa { bottom: calc(22px + var(--cookie-h, 0px)) !important; transition: bottom .3s var(--ease); }
+@media (max-width: 900px) {
+  .mica-wa { bottom: calc(16px + var(--cookie-h, 0px) + var(--qb-h, 0px)) !important; }
+  .quotebar { bottom: calc(12px + var(--cookie-h, 0px)); }
+}
+
 /* Motion */
 .js [data-reveal] { opacity: 0; transform: translateY(18px); transition: opacity .9s var(--ease), transform .9s var(--ease); transition-delay: var(--d, 0s); }
 .js [data-reveal].in { opacity: 1; transform: none; }
@@ -356,10 +384,6 @@ td.price { font-variant-numeric: tabular-nums; white-space: nowrap; font-weight:
 }
 @media (max-width: 600px) {
   .wrap { padding: 0 18px; }
-  header.site .wrap { flex-wrap: wrap; height: auto; padding-top: 10px; gap: 6px 10px; }
-  .brand { flex: 1; }
-  header.site nav { order: 3; flex-basis: 100%; margin: 0 -8px; padding-bottom: 6px; }
-  header.site nav a { padding: 6px 8px; }
   table.stock thead { display: none; }
   table.stock, table.stock tbody { display: block; }
   table.stock tr { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; padding: 14px 16px; border-bottom: 1px solid var(--border); }
@@ -372,15 +396,15 @@ td.price { font-variant-numeric: tabular-nums; white-space: nowrap; font-weight:
   table.stock td.act { grid-column: 2; text-align: right; }
   .trustbar { grid-template-columns: 1fr; }
   .trustbar > div + div { border-left: 0; border-top: 1px solid var(--border); }
-  .quotebar { left: 12px; right: 84px; transform: translateY(20px); bottom: 14px; }
+  .quotebar { left: 12px; right: 12px; transform: translateY(20px); padding-left: 14px; }
   .quotebar.on { transform: none; }
-  .quotebar .btn.ghost { display: none; }
-  .quotebar .qb-count { flex: 1; }
+  .quotebar .qb-count { flex: 1; overflow: hidden; text-overflow: ellipsis; }
+  .quotebar .btn.ghost { padding: 0 10px; }
   .hero { padding-top: 48px; }
   section { margin-top: 72px; }
   .grid.c2, .grid.c3, .grid.c4 { grid-template-columns: 1fr; }
   .cta { padding: 32px 24px; }
   th, td { padding: 12px; }
   .stat-num { font-size: 30px; }
-  footer.site .wrap { padding-right: 84px; }
+  footer.site .wrap { padding-right: 72px; }
 }

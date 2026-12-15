@@ -11,10 +11,10 @@
     ? { text: '我们使用分析 Cookie 来了解网站访问情况。', more: '隐私政策', yes: '全部接受', no: '仅必要', href: '/privacy.html' }
     : { text: 'We use analytics cookies to understand how the site is used.', more: 'Privacy policy', yes: 'Accept all', no: 'Essential only', href: '/privacy.html' };
 
-  var css = '#mica-cookie{position:fixed;left:20px;bottom:20px;z-index:60;max-width:380px;padding:18px;border:1px solid var(--border);border-radius:14px;background:var(--card);color:var(--fg);box-shadow:0 20px 40px -16px rgb(0 0 0/.3);font-size:14px;line-height:1.5;opacity:0;transform:translateY(12px);transition:opacity .5s cubic-bezier(.16,1,.3,1),transform .5s cubic-bezier(.16,1,.3,1)}'
-    + '#mica-cookie.on{opacity:1;transform:none}#mica-cookie p{margin:0 0 14px;color:var(--muted-fg)}#mica-cookie a{color:var(--fg);text-decoration:underline;text-underline-offset:3px}'
-    + '#mica-cookie div{display:flex;gap:8px}#mica-cookie .btn{flex:1}'
-    + '@media(max-width:600px){#mica-cookie{left:12px;right:84px;bottom:12px;max-width:none}}';
+  var css = '#mica-cookie{position:fixed;left:0;right:0;bottom:0;z-index:70;display:flex;align-items:center;justify-content:center;gap:12px 20px;flex-wrap:wrap;padding:12px 20px;border-top:1px solid var(--border);color:var(--fg);font-size:15px;line-height:1.5;transform:translateY(100%);transition:transform .5s cubic-bezier(.16,1,.3,1)}'
+    + '#mica-cookie.on{transform:none}#mica-cookie p{margin:0;color:var(--muted-fg)}#mica-cookie a{color:var(--fg);text-decoration:underline;text-underline-offset:3px}'
+    + '#mica-cookie div{display:flex;gap:8px}'
+    + '@media(max-width:600px){#mica-cookie{padding:12px 14px;font-size:14px}#mica-cookie div{width:100%}#mica-cookie .btn{flex:1}}';
   var style = document.createElement('style');
   style.textContent = css;
   document.head.appendChild(style);
@@ -33,9 +33,15 @@
     localStorage.setItem(KEY, JSON.stringify({ version: VERSION, analytics: ok, timestamp: new Date().toISOString() }));
     if (!ok) window['ga-disable-G-95048H8LK1'] = true;
     box.classList.remove('on');
+    document.documentElement.style.setProperty('--cookie-h', '0px');
     setTimeout(function () { box.remove(); }, 500);
   });
 
-  function mount() { document.body.appendChild(box); setTimeout(function () { box.classList.add('on'); }, 800); }
+  function size() { if (box.isConnected) document.documentElement.style.setProperty('--cookie-h', box.offsetHeight + 'px'); }
+  function mount() {
+    document.body.appendChild(box);
+    setTimeout(function () { box.classList.add('on'); size(); }, 800);
+    addEventListener('resize', size);
+  }
   document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', mount) : mount();
 })();
