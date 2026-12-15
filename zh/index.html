@@ -31,7 +31,7 @@
 <header class="site">
 <div class="wrap">
 <a class="brand" href="/zh/"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M4 19V5l8 8 8-8v14"/></svg></span><span class="name">MICA Supply</span></a>
-<nav><a href="/zh/products.html">库存</a><a href="/zh/hardware.html">企业硬件</a><a href="/zh/about.html">关于我们</a><a href="/zh/faq.html">常见问题</a><a href="/zh/contact.html">联系</a></nav>
+<nav><a href="/zh/products.html">库存</a><a href="/zh/hardware.html">企业硬件</a><a href="/zh/about.html">关于我们</a><a href="/zh/faq.html">常见问题</a><a href="/zh/contact.html">联系</a><a href="/zh/contact.html?type=sell">卖货给我们</a></nav>
 <div class="header-end">
 <span class="lang"><a href="/" hreflang="en">EN</a><a href="/zh/" aria-current="true" hreflang="zh-Hans">中文</a></span>
 <a class="btn sm primary" href="/zh/contact.html">获取报价</a>
@@ -76,13 +76,13 @@
 <div><h2>本周现货</h2><p>精选批次，价格按数量报价。</p></div>
 <a class="btn" href="products.html">全部库存 <svg class="icon arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
 </div>
-<div data-reveal><div class="card table-card"><div class="table-scroll"><table id="stock-1">
+<div data-reveal><div class="toolbar"><a class="btn sm ghost" href="/stock.csv" download data-track="csv_download"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4M10 9H8M16 13H8M16 17H8"/></svg>下载库存表（CSV）</a></div><div class="card table-card"><div class="table-scroll"><table id="stock-1" class="stock">
 <thead><tr><th>型号</th><th>成色</th><th class="details">说明</th><th>供货</th><th></th></tr></thead>
 <tbody>
-<tr id="iphone-15-pro-max-256gb" data-group="phone"><td class="model"><a href="contact.html?pn=iPhone%2015%20Pro%20Max%20256GB">iPhone 15 Pro Max 256GB</a></td><td><span class="badge g-new">全新未激活</span></td><td class="details">Factory sealed, carrier-unlocked. US/Global spec.</td><td class="avail"><span><span class="dot on"></span>现货</span></td><td class="act"><a class="btn sm" href="contact.html?pn=iPhone%2015%20Pro%20Max%20256GB">询价</a></td></tr>
-<tr id="iphone-13-128gb" data-group="phone"><td class="model"><a href="contact.html?pn=iPhone%2013%20128GB">iPhone 13 128GB</a></td><td><span class="badge g-b">B 级</span></td><td class="details">Grade B, unlocked</td><td class="avail"><span><span class="dot on"></span>现货</span></td><td class="act"><a class="btn sm" href="contact.html?pn=iPhone%2013%20128GB">询价</a></td></tr>
-<tr id="samsung-galaxy-s24-ultra-512gb" data-group="phone"><td class="model"><a href="contact.html?pn=Samsung%20Galaxy%20S24%20Ultra%20512GB">Samsung Galaxy S24 Ultra 512GB</a></td><td><span class="badge g-a">A 级</span></td><td class="details">Grade A, near-flawless, unlocked.</td><td class="avail"><span><span class="dot on"></span>现货</span></td><td class="act"><a class="btn sm" href="contact.html?pn=Samsung%20Galaxy%20S24%20Ultra%20512GB">询价</a></td></tr>
-<tr id="ipad-air-11-m2-128gb" data-group="phone"><td class="model"><a href="contact.html?pn=iPad%20Air%2011%22%20(M2)%20128GB">iPad Air 11&quot; (M2) 128GB</a></td><td><span class="badge g-cpo">官方翻新 CPO</span></td><td class="details">Certified pre-owned, like-new. WiFi model.</td><td class="avail"><span><span class="dot on"></span>现货</span></td><td class="act"><a class="btn sm" href="contact.html?pn=iPad%20Air%2011%22%20(M2)%20128GB">询价</a></td></tr>
+<tr id="iphone-15-pro-max-256gb" data-group="phone"><td class="model"><a href="contact.html?pn=iPhone%2015%20Pro%20Max%20256GB" data-track="quote_click">iPhone 15 Pro Max 256GB</a></td><td class="cond"><span class="badge g-new">全新未激活</span></td><td class="details">Factory sealed, carrier-unlocked. US/Global spec.</td><td class="avail"><span><span class="dot on"></span>现货</span></td><td class="act"><button type="button" class="btn sm add" data-add="iPhone 15 Pro Max 256GB" aria-pressed="false"><span class="off">+ 加入询价</span><span class="on">✓ 已加入</span></button></td></tr>
+<tr id="iphone-13-128gb" data-group="phone"><td class="model"><a href="contact.html?pn=iPhone%2013%20128GB" data-track="quote_click">iPhone 13 128GB</a></td><td class="cond"><span class="badge g-b">B 级</span></td><td class="details">Grade B, unlocked</td><td class="avail"><span><span class="dot on"></span>现货</span></td><td class="act"><button type="button" class="btn sm add" data-add="iPhone 13 128GB" aria-pressed="false"><span class="off">+ 加入询价</span><span class="on">✓ 已加入</span></button></td></tr>
+<tr id="samsung-galaxy-s24-ultra-512gb" data-group="phone"><td class="model"><a href="contact.html?pn=Samsung%20Galaxy%20S24%20Ultra%20512GB" data-track="quote_click">Samsung Galaxy S24 Ultra 512GB</a></td><td class="cond"><span class="badge g-a">A 级</span></td><td class="details">Grade A, near-flawless, unlocked.</td><td class="avail"><span><span class="dot on"></span>现货</span></td><td class="act"><button type="button" class="btn sm add" data-add="Samsung Galaxy S24 Ultra 512GB" aria-pressed="false"><span class="off">+ 加入询价</span><span class="on">✓ 已加入</span></button></td></tr>
+<tr id="ipad-air-11-m2-128gb" data-group="phone"><td class="model"><a href="contact.html?pn=iPad%20Air%2011%22%20(M2)%20128GB" data-track="quote_click">iPad Air 11&quot; (M2) 128GB</a></td><td class="cond"><span class="badge g-cpo">官方翻新 CPO</span></td><td class="details">Certified pre-owned, like-new. WiFi model.</td><td class="avail"><span><span class="dot on"></span>现货</span></td><td class="act"><button type="button" class="btn sm add" data-add="iPad Air 11&quot; (M2) 128GB" aria-pressed="false"><span class="off">+ 加入询价</span><span class="on">✓ 已加入</span></button></td></tr>
 </tbody>
 </table></div></div></div>
 </section>
@@ -126,5 +126,6 @@
 <nav><a href="/compliance.html">出口合规</a><a href="/privacy.html">隐私政策</a><a href="/terms.html">服务条款</a></nav>
 </div>
 </footer>
+<div class="quotebar" id="quotebar" hidden data-one="个型号已选" data-many="个型号已选"><span class="qb-count"><b>0</b> <span></span></span><button type="button" class="btn sm ghost" data-clear>清空</button><a class="btn sm primary" href="/zh/contact.html?cart=1" data-track="cart_submit">提交询价<svg class="icon arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></div>
 </body>
 </html>

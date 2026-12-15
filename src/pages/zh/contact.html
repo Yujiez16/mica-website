@@ -6,9 +6,10 @@
 </div>
 <div class="grid side">
 <form id="quote" class="card pad form" data-formspree="" data-reveal>
+<div class="seg" role="radiogroup"><label><input type="radio" name="intent" value="buy" checked><span>我要买货</span></label><label><input type="radio" name="intent" value="sell"><span>我要卖货</span></label></div>
 <label>姓名和公司 <input name="name" autocomplete="organization" required></label>
 <label>邮箱或 WhatsApp <input name="contact" autocomplete="email" required></label>
-<label>需要什么货 <textarea name="need" required placeholder="iPhone 15 Pro 256GB，A 级，无锁"></textarea></label>
+<label>需要什么货 <textarea name="need" required data-sell-placeholder="例如：型号、成色、数量、货物所在地" placeholder="iPhone 15 Pro 256GB，A 级，无锁"></textarea></label>
 <label>数量 <input name="quantity" inputmode="numeric"></label>
 <div class="actions" style="margin-top:4px">
 <button class="btn whatsapp" type="submit" value="whatsapp">{{icon message}}通过 WhatsApp 发送</button>
@@ -22,5 +23,6 @@
 <div class="card pad contact-item"><span class="icon-box">{{icon building}}</span><span><strong>MICA Supply LTD.</strong><p>加拿大温哥华 · 香港发货</p></span></div>
 </div>
 </div>
+<section style="margin-top:24px" data-reveal>{{trust}}</section>
 </div>
 <script defer src="/assets/quote.js"></script>

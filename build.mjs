@@ -6,6 +6,8 @@
 import { readFileSync, writeFileSync, readdirSync, existsSync, mkdirSync } from 'node:fs';
 
 const SITE = 'https://www.micasupply.ca';
+// Minimum order per model shown on the site. Change here, then rebuild.
+const MOQ = 10;
 const SHEET_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTSoZI9IcCIFcmpdbm-SFEq0EuruwdyA6gow1DcYw05LCq3iv4Akps7DJ8ZSvRA0NHiYOKV8MGoFdDZ/pub?output=csv';
 const CONDITIONS = {
   new: ['Sealed new', 'NewCondition'],
@@ -63,11 +65,16 @@ async function fetchStock() {
 const T = {
   en: {
     prefix: '/',
-    nav: [['products.html', 'Stock'], ['hardware.html', 'Hardware'], ['about.html', 'About'], ['faq.html', 'FAQ'], ['contact.html', 'Contact']],
+    nav: [['products.html', 'Stock'], ['hardware.html', 'Hardware'], ['about.html', 'About'], ['faq.html', 'FAQ'], ['contact.html', 'Contact'], ['contact.html?type=sell', 'Sell to us']],
     footer: [['/compliance.html', 'Compliance'], ['/privacy.html', 'Privacy'], ['/terms.html', 'Terms']],
     quote: 'Get a quote',
-    th: ['Model', 'Condition', 'Details', 'Availability'],
-    rowQuote: 'Quote',
+    th: ['Model', 'Condition', 'Details', 'Availability', 'Ref. price (USD)'],
+    add: 'Add', added: 'Added',
+    sell: 'Sell to us',
+    csv: 'Download stock (CSV)',
+    terms: [`Wholesale only`, `MOQ ${MOQ} units per model`, `Tiered pricing by volume`, `Prices in USD`],
+    trust: [['video', 'See before you pay', 'Live video inspection of your lot'], ['scan', 'Graded at source', 'Every unit graded and IMEI-checked'], ['truck', 'Shipped from Hong Kong', 'Hong Kong 3PL, IATA lithium compliant']],
+    bar: { one: 'model selected', many: 'models selected', clear: 'Clear', go: 'Request quote' },
     all: 'All',
     empty: 'Stock changes weekly. <a class="link" href="contact.html">Ask for the current list</a>.',
     onRequest: 'On request',
@@ -80,11 +87,16 @@ const T = {
   },
   zh: {
     prefix: '/zh/',
-    nav: [['products.html', '库存'], ['hardware.html', '企业硬件'], ['about.html', '关于我们'], ['faq.html', '常见问题'], ['contact.html', '联系']],
+    nav: [['products.html', '库存'], ['hardware.html', '企业硬件'], ['about.html', '关于我们'], ['faq.html', '常见问题'], ['contact.html', '联系'], ['contact.html?type=sell', '卖货给我们']],
     footer: [['/compliance.html', '出口合规'], ['/privacy.html', '隐私政策'], ['/terms.html', '服务条款']],
     quote: '获取报价',
-    th: ['型号', '成色', '说明', '供货'],
-    rowQuote: '询价',
+    th: ['型号', '成色', '说明', '供货', '参考价（美元）'],
+    add: '加入询价', added: '已加入',
+    sell: '卖货给我们',
+    csv: '下载库存表（CSV）',
+    terms: ['仅限批发', `每款起订 ${MOQ} 台`, '按数量阶梯报价', '美元结算'],
+    trust: [['video', '先验货再付款', '视频实时查看你的这批货'], ['scan', '源头分级', '逐台分级并检查 IMEI'], ['truck', '香港发货', '香港仓发货，符合 IATA 锂电规定']],
+    bar: { one: '个型号已选', many: '个型号已选', clear: '清空', go: '提交询价' },
     all: '全部',
     empty: '库存每周更新。<a class="link" href="contact.html">联系我们获取最新清单</a>。',
     onRequest: '询价',
@@ -161,19 +173,31 @@ function stockTable(items, t, opts) {
         + '</div>';
     }
   }
+  const hasPrice = items.some((i) => i.price);
   const rows = items.map((i) => {
     const cond = condition(i.condition)[0];
     const avail = i.availability || 'On request';
     const availText = t.avail[avail.toLowerCase()] || avail;
     const dot = isAvailable(avail) ? 'on' : 'warn';
-    return `<tr id="${slug(i.name)}" data-group="${group(i)}"><td class="model"><a href="contact.html?pn=${encodeURIComponent(i.name)}">${esc(i.name)}</a></td><td><span class="badge ${BADGE[(i.condition || '').toLowerCase()] || 'g-pull'}">${esc(t.conditions[cond] || cond)}</span></td><td class="details">${esc(details(i))}</td><td class="avail"><span><span class="dot ${dot}"></span>${esc(availText)}</span></td><td class="act"><a class="btn sm" href="contact.html?pn=${encodeURIComponent(i.name)}">${t.rowQuote}</a></td></tr>`;
+    const price = hasPrice ? `<td class="price">${esc(i.price || '–')}</td>` : '';
+    return `<tr id="${slug(i.name)}" data-group="${group(i)}"><td class="model"><a href="contact.html?pn=${encodeURIComponent(i.name)}" data-track="quote_click">${esc(i.name)}</a></td><td class="cond"><span class="badge ${BADGE[(i.condition || '').toLowerCase()] || 'g-pull'}">${esc(t.conditions[cond] || cond)}</span></td><td class="details">${esc(details(i))}</td><td class="avail"><span><span class="dot ${dot}"></span>${esc(availText)}</span></td>${price}<td class="act"><button type="button" class="btn sm add" data-add="${esc(i.name)}" aria-pressed="false"><span class="off">+ ${t.add}</span><span class="on">✓ ${t.added}</span></button></td></tr>`;
   });
-  return `${tabs}<div class="card table-card"><div class="table-scroll"><table id="${id}">
-<thead><tr><th>${t.th[0]}</th><th>${t.th[1]}</th><th class="details">${t.th[2]}</th><th>${t.th[3]}</th><th></th></tr></thead>
+  const toolbar = `<div class="toolbar">${tabs}<a class="btn sm ghost" href="/stock.csv" download data-track="csv_download">${icon('file')}${t.csv}</a></div>`;
+  const terms = opts.terms ? `<div class="terms">${t.terms.map((x) => `<span>${x}</span>`).join('')}</div>` : '';
+  return `${terms}${toolbar}<div class="card table-card"><div class="table-scroll"><table id="${id}" class="stock">
+<thead><tr><th>${t.th[0]}</th><th>${t.th[1]}</th><th class="details">${t.th[2]}</th><th>${t.th[3]}</th>${hasPrice ? `<th>${t.th[4]}</th>` : ''}<th></th></tr></thead>
 <tbody>
 ${rows.join('\n')}
 </tbody>
 </table></div></div>`;
+}
+
+function trustBar(t) {
+  return `<div class="trustbar card">${t.trust.map(([ic, a, b]) => `<div><span class="icon-box">${icon(ic)}</span><span><strong>${a}</strong><small>${b}</small></span></div>`).join('')}</div>`;
+}
+
+function quoteBar(t) {
+  return `<div class="quotebar" id="quotebar" hidden data-one="${t.bar.one}" data-many="${t.bar.many}"><span class="qb-count"><b>0</b> <span></span></span><button type="button" class="btn sm ghost" data-clear>${t.bar.clear}</button><a class="btn sm primary" href="${t.prefix}contact.html?cart=1" data-track="cart_submit">${t.bar.go}${icon('arrow', 'arrow')}</a></div>`;
 }
 
 function inventoryPanel(stock, t) {
@@ -240,13 +264,16 @@ function page(lang, file, layout, stock) {
   const html = body
     .replace(/\{\{icon (\w+)\}\}/g, (_, name) => icon(name, name === 'arrow' ? 'arrow' : ''))
     .replace(/\{\{inventory\}\}/g, () => inventoryPanel(stock, t))
+    .replace(/\{\{trust\}\}/g, () => trustBar(t))
+    .replace(/\{\{moq\}\}/g, String(MOQ))
     .replace(/\{\{stock ([^}]+)\}\}/g, (_, spec) => {
       const [cats, ...flags] = spec.trim().split(/\s+/);
       const featured = flags.includes('featured');
       const tabs = (flags.find((f) => f.startsWith('tabs=')) || '').slice(5);
+      const terms = flags.includes('terms');
       const items = select(stock, cats.split(','), featured);
       if (!featured) ld.push(itemListLd(items, canonical));
-      return stockTable(items, t, { id: ++n, tabs });
+      return stockTable(items, t, { id: ++n, tabs, terms });
     });
 
   const other = lang === 'en' ? 'zh' : 'en';
@@ -265,6 +292,7 @@ function page(lang, file, layout, stock) {
     home: t.prefix,
     quote: t.prefix + 'contact.html',
     't.quote': t.quote,
+    quotebar: quoteBar(t),
     nav: t.nav.map(([h, label]) => `<a href="${t.prefix}${h}"${h === file ? ' aria-current="page"' : ''}>${label}</a>`).join(''),
     footer: t.footer.map(([h, label]) => `<a href="${h}">${label}</a>`).join(''),
     langswitch: `<a href="${switchTo('en')}"${lang === 'en' ? ' aria-current="true"' : ''} hreflang="en">EN</a><a href="${switchTo('zh')}"${lang === 'zh' ? ' aria-current="true"' : ''} hreflang="zh-Hans">中文</a>`,
@@ -304,5 +332,10 @@ writeFileSync('stock.json', JSON.stringify(stock.map((i) => ({
   availability: i.availability || 'On request',
   url: `${SITE}/${isMobile(i) ? 'products.html' : 'hardware.html'}#${slug(i.name)}`,
 })), null, 2) + '\n');
+
+const csvCell = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
+writeFileSync('stock.csv', '\ufeff' + [['Model', 'Category', 'Condition', 'Details', 'Availability', 'Ref. price (USD)', 'MOQ'],
+  ...stock.map((i) => [i.name, category(i), condition(i.condition)[0], details(i), i.availability || 'On request', i.price || '', MOQ])]
+  .map((r) => r.map(csvCell).join(',')).join('\r\n') + '\r\n');
 
 console.log(`built ${pages.length} pages`);

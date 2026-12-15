@@ -42,4 +42,38 @@
       });
     });
   });
+
+  // Multi-model quote list, kept across pages
+  var KEY = 'mica_quote', bar = document.getElementById('quotebar');
+  function load() { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { return []; } }
+  function save(list) { localStorage.setItem(KEY, JSON.stringify(list)); render(list); }
+  function render(list) {
+    document.querySelectorAll('[data-add]').forEach(function (b) {
+      var on = list.indexOf(b.dataset.add) !== -1;
+      b.setAttribute('aria-pressed', on);
+      b.closest('tr').classList.toggle('picked', on);
+    });
+    if (!bar) return;
+    bar.querySelector('b').textContent = list.length;
+    bar.querySelector('.qb-count span').textContent = list.length === 1 ? bar.dataset.one : bar.dataset.many;
+    if (list.length && !/contact\.html/.test(location.pathname)) { bar.hidden = false; requestAnimationFrame(function () { bar.classList.add('on'); }); }
+    else { bar.classList.remove('on'); bar.hidden = true; }
+  }
+  document.addEventListener('click', function (e) {
+    var add = e.target.closest('[data-add]');
+    if (add) {
+      var list = load(), name = add.dataset.add, i = list.indexOf(name);
+      i === -1 ? list.push(name) : list.splice(i, 1);
+      if (window.gtag) gtag('event', i === -1 ? 'add_to_quote' : 'remove_from_quote', { item_name: name });
+      save(list);
+    }
+    if (e.target.closest('[data-clear]')) save([]);
+
+    // Analytics: quote clicks, CSV, WhatsApp, cart submit
+    var a = e.target.closest('a');
+    if (!a || !window.gtag) return;
+    if (a.dataset.track) gtag('event', a.dataset.track, { item_name: a.textContent.trim(), count: load().length });
+    else if (/wa\.me\//.test(a.href)) gtag('event', 'whatsapp_click', { placement: a.classList.contains('mica-wa') ? 'floating' : 'page' });
+  });
+  render(load());
 })();

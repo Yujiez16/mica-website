@@ -31,7 +31,7 @@
 <header class="site">
 <div class="wrap">
 <a class="brand" href="/"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M4 19V5l8 8 8-8v14"/></svg></span><span class="name">MICA Supply</span></a>
-<nav><a href="/products.html">Stock</a><a href="/hardware.html">Hardware</a><a href="/about.html">About</a><a href="/faq.html">FAQ</a><a href="/contact.html" aria-current="page">Contact</a></nav>
+<nav><a href="/products.html">Stock</a><a href="/hardware.html">Hardware</a><a href="/about.html">About</a><a href="/faq.html">FAQ</a><a href="/contact.html" aria-current="page">Contact</a><a href="/contact.html?type=sell">Sell to us</a></nav>
 <div class="header-end">
 <span class="lang"><a href="/contact.html" aria-current="true" hreflang="en">EN</a><a href="/zh/contact.html" hreflang="zh-Hans">中文</a></span>
 <a class="btn sm primary" href="/contact.html">Get a quote</a>
@@ -46,9 +46,10 @@
 </div>
 <div class="grid side">
 <form id="quote" class="card pad form" data-formspree="" data-reveal>
+<div class="seg" role="radiogroup"><label><input type="radio" name="intent" value="buy" checked><span>I want to buy</span></label><label><input type="radio" name="intent" value="sell"><span>I want to sell</span></label></div>
 <label>Name and company <input name="name" autocomplete="organization" required></label>
 <label>Email or WhatsApp <input name="contact" autocomplete="email" required></label>
-<label>What you need <textarea name="need" required placeholder="iPhone 15 Pro 256GB, grade A, unlocked"></textarea></label>
+<label>What you need <textarea name="need" required data-sell-placeholder="e.g. Model, grade, quantity, location of the stock" placeholder="iPhone 15 Pro 256GB, grade A, unlocked"></textarea></label>
 <label>Quantity <input name="quantity" inputmode="numeric"></label>
 <div class="actions" style="margin-top:4px">
 <button class="btn whatsapp" type="submit" value="whatsapp"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>Send on WhatsApp</button>
@@ -62,6 +63,7 @@
 <div class="card pad contact-item"><span class="icon-box"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect width="16" height="20" x="4" y="2" rx="2"/><path d="M9 22v-4h6v4M8 6h.01M16 6h.01M12 6h.01M12 10h.01M12 14h.01M16 10h.01M16 14h.01M8 10h.01M8 14h.01"/></svg></span><span><strong>MICA Supply LTD.</strong><p>Vancouver, BC, Canada · ships from Hong Kong</p></span></div>
 </div>
 </div>
+<section style="margin-top:24px" data-reveal><div class="trustbar card"><div><span class="icon-box"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5"/><rect x="2" y="6" width="14" height="12" rx="2"/></svg></span><span><strong>See before you pay</strong><small>Live video inspection of your lot</small></span></div><div><span class="icon-box"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 12h10"/></svg></span><span><strong>Graded at source</strong><small>Every unit graded and IMEI-checked</small></span></div><div><span class="icon-box"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg></span><span><strong>Shipped from Hong Kong</strong><small>Hong Kong 3PL, IATA lithium compliant</small></span></div></div></section>
 </div>
 <script defer src="/assets/quote.js"></script>
 </main>
@@ -71,5 +73,6 @@
 <nav><a href="/compliance.html">Compliance</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a></nav>
 </div>
 </footer>
+<div class="quotebar" id="quotebar" hidden data-one="model selected" data-many="models selected"><span class="qb-count"><b>0</b> <span></span></span><button type="button" class="btn sm ghost" data-clear>Clear</button><a class="btn sm primary" href="/contact.html?cart=1" data-track="cart_submit">Request quote<svg class="icon arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></div>
 </body>
 </html>
