@@ -16,6 +16,10 @@
 <button class="btn whatsapp" type="submit" value="whatsapp">{{icon message}}Send on WhatsApp</button>
 <button class="btn" type="submit" value="email">{{icon mail}}Send by email</button>
 </div>
+<div id="fallback" class="fallback" role="status" hidden>
+<p data-via="email">Your request is ready. If no email app opened, copy it or send it from Gmail.</p><p data-via="whatsapp" hidden>WhatsApp opened in a new tab. You can also copy the request.</p>
+<div class="actions"><button type="button" class="btn sm" data-copy data-done="✓ Copied">{{icon file}}Copy request</button><a class="btn sm ghost" data-via="email" data-gmail target="_blank" rel="noopener">{{icon mail}}Open in Gmail</a><button type="button" class="btn sm ghost" data-clear-cart hidden>Clear selected models</button></div>
+</div>
 <p id="sent" class="muted" hidden>Thanks. We will reply within 24 hours.</p>
 </form>
 <div class="grid" data-reveal style="--d:.08s">

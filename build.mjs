@@ -13,6 +13,7 @@ const CONDITIONS = {
   new: ['Sealed new', 'NewCondition'],
   nib: ['Factory new', 'NewCondition'],
   '14day': ['14-day', 'UsedCondition'],
+  activated: ['Activated', 'UsedCondition'],
   cpo: ['CPO', 'RefurbishedCondition'],
   'a+': ['Grade A+', 'UsedCondition'],
   aplus: ['Grade A+', 'UsedCondition'],
@@ -64,6 +65,7 @@ async function fetchStock() {
 
 const T = {
   en: {
+    lang: 'en',
     prefix: '/',
     nav: [['products.html', 'Stock'], ['hardware.html', 'Hardware'], ['about.html', 'About'], ['faq.html', 'FAQ'], ['contact.html', 'Contact'], ['contact.html?type=sell', 'Sell to us']],
     footer: [['/compliance.html', 'Compliance'], ['/privacy.html', 'Privacy'], ['/terms.html', 'Terms']],
@@ -81,12 +83,14 @@ const T = {
     onRequest: 'On request',
     live: 'Live inventory', updated: 'Updated hourly', lead: 'In-stock dispatch', leadV: '1 business day', reply: 'Quote response', replyV: 'Under 24 hours',
     models: (n) => `${n} model${n === 1 ? '' : 's'}`,
+    series: (s) => s,
     cats: { hardware: 'Enterprise hardware', phone: 'Phones & tablets', gpu: 'GPU accelerators', cpu: 'Server CPUs', memory: 'Memory', storage: 'Storage', networking: 'Network cards', other: 'Other hardware' },
     groups: { gpu: 'GPU', cpu: 'CPU', memory: 'Memory', storage: 'Storage', networking: 'Networking', other: 'Other' },
     conditions: {},
     avail: {},
   },
   zh: {
+    lang: 'zh',
     prefix: '/zh/',
     nav: [['products.html', '库存'], ['hardware.html', '企业硬件'], ['about.html', '关于我们'], ['faq.html', '常见问题'], ['contact.html', '联系'], ['contact.html?type=sell', '卖货给我们']],
     footer: [['/compliance.html', '出口合规'], ['/privacy.html', '隐私政策'], ['/terms.html', '服务条款']],
@@ -104,14 +108,15 @@ const T = {
     onRequest: '询价',
     live: '实时库存', updated: '每小时更新', lead: '现货发出', leadV: '1 个工作日', reply: '报价回复', replyV: '24 小时内',
     models: (n) => `${n} 个型号`,
+    series: (s) => s.replace(/ series$/, ' 系列').replace('Samsung Galaxy', '三星 Galaxy').replace('Google Pixel', '谷歌 Pixel'),
     cats: { hardware: '企业硬件', phone: '手机和平板', gpu: 'GPU 加速卡', cpu: '服务器 CPU', memory: '内存', storage: '存储', networking: '网卡', other: '其他硬件' },
     groups: { gpu: 'GPU', cpu: 'CPU', memory: '内存', storage: '存储', networking: '网卡', other: '其他' },
-    conditions: { 'Sealed new': '全新未激活', 'Factory new': '原厂全新', '14-day': '14 天退货机', CPO: '官方翻新 CPO', 'Grade A+': 'A+ 级', 'Grade A': 'A 级', 'Grade B': 'B 级', 'Grade C': 'C 级', 'Working pull': '拆机件', 'For parts': '配件机' },
+    conditions: { 'Sealed new': '全新未激活', 'Factory new': '原厂全新', '14-day': '14 天退货机', CPO: '官方翻新 CPO', 'Grade A+': 'A+ 级', 'Grade A': 'A 级', 'Grade B': 'B 级', 'Grade C': 'C 级', 'Working pull': '拆机件', 'For parts': '配件机', Activated: '已激活' },
     avail: { available: '现货', 'on allocation': '配额中', 'high volume': '大量现货', 'compliance review': '合规审核中', 'on request': '询价' },
   },
 };
 
-const BADGE = { new: 'g-new', nib: 'g-new', cpo: 'g-cpo', '14day': 'g-cpo', 'a+': 'g-a', aplus: 'g-a', a: 'g-a', b: 'g-b', c: 'g-c', parts: 'g-parts', pulls: 'g-pull' };
+const BADGE = { new: 'g-new', nib: 'g-new', cpo: 'g-cpo', '14day': 'g-cpo', activated: 'g-cpo', 'a+': 'g-a', aplus: 'g-a', a: 'g-a', b: 'g-b', c: 'g-c', parts: 'g-parts', pulls: 'g-pull' };
 
 const ICONS = {
   phone: '<rect width="14" height="20" x="5" y="2" rx="2"/><path d="M12 18h.01"/>',
@@ -148,8 +153,26 @@ const isMobile = (item) => ['phone', 'tablet'].includes(category(item));
 const isAvailable = (a) => /avail|volume|stock/i.test(a || '');
 const brand = (item) => (item.specs.match(/brand\s*:\s*([^|]+)/i)?.[1] || item.name.split(' ')[0]).trim();
 
-function details(item) {
-  if (isMobile(item) && item.description) return item.description;
+// Chinese wording for the short phone descriptions in the Sheet. Longer phrases first.
+// A "description_zh" column in the Sheet overrides this for any row.
+const ZH_PHRASES = [
+  [/carrier[- ]unlocked/gi, '运营商无锁'], [/unlocked/gi, '无锁'], [/locked/gi, '有锁'],
+  [/grade\s*a\+/gi, 'A+ 级'], [/grade\s*([abc])\b/gi, (_, g) => `${g.toUpperCase()} 级`],
+  [/activated/gi, '已激活'], [/factory sealed/gi, '原厂密封'], [/certified pre-owned/gi, '官方认证翻新'],
+  [/US\/Global spec/gi, '美版/国际版'], [/near-flawless/gi, '近乎完美'], [/like-new/gi, '接近全新'],
+  [/wi-?fi model/gi, 'WiFi 版'], [/working pull/gi, '拆机件'], [/on request/gi, '询价'],
+];
+function zhText(s) {
+  let out = ZH_PHRASES.reduce((acc, [re, to]) => acc.replace(re, to), s);
+  out = out.replace(/\s*,\s*/g, '，').replace(/\.(\s+|$)/g, '。').replace(/。$/, '');
+  return out;
+}
+
+function details(item, lang = 'en') {
+  if (isMobile(item) && item.description) {
+    if (lang !== 'zh') return item.description;
+    return item.description_zh || zhText(item.description);
+  }
   return specValues(item.specs).join(' · ');
 }
 
@@ -163,15 +186,16 @@ function select(stock, cats, featured) {
 function stockTable(items, t, opts) {
   if (!items.length) return `<p class="muted">${t.empty}</p>`;
   const id = `stock-${opts.id}`;
-  const group = (i) => (opts.tabs === 'brand' ? slug(brand(i)) : category(i));
-  const label = (g, i) => (opts.tabs === 'brand' ? brand(i) : t.groups[g] || g);
+  const group = (i) => (opts.tabs === 'series' ? slug(series(i)) : opts.tabs === 'brand' ? slug(brand(i)) : category(i));
+  const label = (g, i) => (opts.tabs === 'series' ? t.series(series(i)) : opts.tabs === 'brand' ? brand(i) : t.groups[g] || g);
   let tabs = '';
   if (opts.tabs) {
     const groups = new Map();
-    items.forEach((i) => { const g = group(i); groups.set(g, { label: label(g, i), n: (groups.get(g)?.n || 0) + 1 }); });
+    items.forEach((i) => { const g = group(i); groups.set(g, { label: label(g, i), key: series(i), n: (groups.get(g)?.n || 0) + 1 }); });
+    const ordered = opts.tabs === 'series' ? [...groups].sort((a, b) => bySeries(a[1].key, b[1].key)) : [...groups];
     if (groups.size > 1) {
       tabs = `<div class="tabs" role="tablist" data-tabs="${id}"><button value="all" aria-selected="true">${t.all}<span class="count">${items.length}</span></button>`
-        + [...groups].map(([g, v]) => `<button value="${g}" aria-selected="false">${esc(v.label)}<span class="count">${v.n}</span></button>`).join('')
+        + ordered.map(([g, v]) => `<button value="${g}" aria-selected="false">${esc(v.label)}<span class="count">${v.n}</span></button>`).join('')
         + '</div>';
     }
   }
@@ -182,7 +206,7 @@ function stockTable(items, t, opts) {
     const availText = t.avail[avail.toLowerCase()] || avail;
     const dot = isAvailable(avail) ? 'on' : 'warn';
     const price = hasPrice ? `<td class="price">${esc(i.price || '–')}</td>` : '';
-    return `<tr id="${slug(i.name)}" data-group="${group(i)}"><td class="model"><a href="contact.html?pn=${encodeURIComponent(i.name)}" data-track="quote_click">${esc(i.name)}</a></td><td class="cond"><span class="badge ${BADGE[(i.condition || '').toLowerCase()] || 'g-pull'}">${esc(t.conditions[cond] || cond)}</span></td><td class="details">${esc(details(i))}</td><td class="avail"><span><span class="dot ${dot}"></span>${esc(availText)}</span></td>${price}<td class="act"><button type="button" class="btn sm add" data-add="${esc(i.name)}" aria-pressed="false"><span class="off">+ ${t.add}</span><span class="on">✓ ${t.added}</span><span class="rm">✕ ${t.remove}</span></button></td></tr>`;
+    return `<tr id="${slug(i.name)}" data-group="${group(i)}"><td class="model"><a href="contact.html?pn=${encodeURIComponent(i.name)}" data-track="quote_click">${esc(i.name)}</a></td><td class="cond"><span class="badge ${BADGE[(i.condition || '').toLowerCase()] || 'g-pull'}">${esc(t.conditions[cond] || cond)}</span></td><td class="details">${esc(details(i, t.lang))}</td><td class="avail"><span><span class="dot ${dot}"></span>${esc(availText)}</span></td>${price}<td class="act"><button type="button" class="btn sm add" data-add="${esc(i.name)}" aria-pressed="false"><span class="off">+ ${t.add}</span><span class="on">✓ ${t.added}</span><span class="rm">✕ ${t.remove}</span></button></td></tr>`;
   });
   const toolbar = `<div class="toolbar">${tabs}<a class="btn sm ghost" href="/stock.csv" download data-track="csv_download">${icon('file')}${t.csv}</a></div>`;
   const terms = opts.terms ? `<div class="terms">${t.terms.map((x) => `<span>${x}</span>`).join('')}</div>` : '';
@@ -206,11 +230,18 @@ function quoteBar(t) {
 function series(item) {
   const n = item.name;
   let m;
+  if (/^iPhone\s+Air/i.test(n)) return 'iPhone Air';
   if ((m = n.match(/^iPhone\s+(\d+|SE)/i))) return `iPhone ${m[1]} series`;
   if (/^iPad/i.test(n)) return 'iPad';
   if (/galaxy|samsung/i.test(n)) return 'Samsung Galaxy';
   if (/pixel/i.test(n)) return 'Google Pixel';
   return brand(item);
+}
+
+// Newest iPhone first (iPhone Air sits with the 17 line), then other series by name.
+function bySeries(a, b) {
+  const num = (s) => (/^iPhone Air/.test(s) ? 17.5 : Number(/^iPhone (\d+)/.exec(s)?.[1]) || 0);
+  return num(b) - num(a) || a.localeCompare(b);
 }
 
 function inventoryPanel(stock, t) {
@@ -222,15 +253,11 @@ function inventoryPanel(stock, t) {
     g.badges.set(i.condition, condition(i.condition)[0]);
     groups.set(k, g);
   });
-  const sorted = [...groups].sort((a, b) => {
-    const ia = /^iPhone (\d+)/.exec(a[0]), ib = /^iPhone (\d+)/.exec(b[0]);
-    if (ia && ib) return ib[1] - ia[1];
-    return ia ? -1 : ib ? 1 : a[0].localeCompare(b[0]);
-  });
+  const sorted = [...groups].sort((a, b) => bySeries(a[0], b[0]));
   const rows = sorted.map(([name, g]) => {
     const on = g.items.some((i) => isAvailable(i.availability));
     const badges = [...g.badges].map(([c, label]) => `<span class="badge ${BADGE[(c || '').toLowerCase()] || 'g-pull'}">${esc(t.conditions[label] || label)}</span>`).join('');
-    return `<li>${icon('phone')}<span class="grow">${esc(name)}<span class="sub">${badges}</span></span><span class="state"><span class="dot ${on ? 'on' : 'warn'}"></span>${t.models(g.items.length)}</span></li>`;
+    return `<li>${icon('phone')}<span class="grow">${esc(t.series(name))}<span class="sub">${badges}</span></span><span class="state"><span class="dot ${on ? 'on' : 'warn'}"></span>${t.models(g.items.length)}</span></li>`;
   });
   const hw = stock.filter((i) => !isMobile(i));
   rows.push(`<li class="hw">${icon('cpu')}<span class="grow"><a href="${t.prefix}hardware.html">${t.cats.hardware}</a></span><span class="state"><span class="dot ${hw.some((i) => isAvailable(i.availability)) ? 'on' : 'warn'}"></span>${t.models(hw.length)}</span></li>`);
@@ -309,7 +336,12 @@ function page(lang, file, layout, stock) {
   const alternates = hasOther
     ? [`<link rel="alternate" hreflang="en" href="${SITE}${href('en')}">`, `<link rel="alternate" hreflang="zh-Hans" href="${SITE}${href('zh')}">`, `<link rel="alternate" hreflang="x-default" href="${SITE}${href('en')}">`].join('\n')
     : '';
-  const switchTo = (l) => (hasOther || l === lang ? href(l) : T[l].prefix);
+  // A page with no translation (the legal pages) shows the other language as unavailable instead of jumping home.
+  const langLink = (l, label) => (l === lang
+    ? `<a href="${href(l)}" aria-current="true" hreflang="${l === 'zh' ? 'zh-Hans' : 'en'}">${label}</a>`
+    : hasOther
+      ? `<a href="${href(l)}" hreflang="${l === 'zh' ? 'zh-Hans' : 'en'}">${label}</a>`
+      : `<span class="off" aria-disabled="true" title="${l === 'zh' ? '此页面仅提供英文版' : 'This page is only in Chinese'}">${label}</span>`);
   const vars = {
     lang: lang === 'zh' ? 'zh-Hans' : 'en',
     title: esc(meta.title),
@@ -322,7 +354,7 @@ function page(lang, file, layout, stock) {
     quotebar: quoteBar(t),
     nav: t.nav.map(([h, label]) => `<a href="${t.prefix}${h}"${h === file ? ' aria-current="page"' : ''}>${label}</a>`).join(''),
     footer: t.footer.map(([h, label]) => `<a href="${h}">${label}</a>`).join(''),
-    langswitch: `<a href="${switchTo('en')}"${lang === 'en' ? ' aria-current="true"' : ''} hreflang="en">EN</a><a href="${switchTo('zh')}"${lang === 'zh' ? ' aria-current="true"' : ''} hreflang="zh-Hans">中文</a>`,
+    langswitch: langLink('en', 'EN') + langLink('zh', '中文'),
     ld: ld.map((o) => `<script type="application/ld+json">${JSON.stringify(o)}</script>`).join('\n'),
     content: html.trim(),
   };

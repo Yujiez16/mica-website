@@ -65,6 +65,7 @@ header.site nav a[aria-current="page"] { color: var(--fg); }
 .lang { display: inline-flex; padding: 3px; border-radius: 9px; background: var(--muted); font-size: 14px; }
 .lang a { padding: 3px 9px; border-radius: 6px; color: var(--muted-fg); transition: all .2s; white-space: nowrap; }
 .lang a[aria-current="true"] { background: var(--card); color: var(--fg); box-shadow: var(--shadow); }
+.lang .off { padding: 3px 9px; color: var(--muted-fg); opacity: .5; cursor: not-allowed; white-space: nowrap; }
 
 /* Buttons */
 .btn {
@@ -408,3 +409,8 @@ body { padding-bottom: var(--cookie-h, 0px); }
   .stat-num { font-size: 30px; }
   footer.site .wrap { padding-right: 72px; }
 }
+
+/* after-send panel on contact */
+.fallback { margin-top: 4px; padding: 14px 16px; border: 1px solid var(--border); border-radius: 12px; background: var(--muted); }
+.fallback p { margin: 0 0 10px; font-size: 15px; }
+.fallback .actions { margin-top: 0; }

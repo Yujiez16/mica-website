@@ -36,14 +36,39 @@
       '\n\n' + L.from + ': ' + f.name.value + '\n' + L.contact + ': ' + f.contact.value;
     var via = e.submitter ? e.submitter.value : 'whatsapp';
     if (window.gtag) gtag('event', 'generate_lead', { method: via, intent: sell ? 'sell' : 'buy', models: need.value.split('\n').filter(Boolean).length });
-    localStorage.removeItem('mica_quote');
     if (form.dataset.formspree) {
       fetch('https://formspree.io/f/' + form.dataset.formspree, { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(form) })
         .then(function () { document.getElementById('sent').hidden = false; form.reset(); });
       return;
     }
-    location.href = via === 'email'
-      ? 'mailto:sales@micasupply.ca?subject=' + encodeURIComponent(title) + '&body=' + encodeURIComponent(text)
-      : 'https://wa.me/17788758392?text=' + encodeURIComponent(text);
+    // The selected models stay saved: the buyer clears them only when they choose to.
+    if (via === 'email') location.href = 'mailto:sales@micasupply.ca?subject=' + encodeURIComponent(title) + '&body=' + encodeURIComponent(text);
+    else if (!window.open('https://wa.me/17788758392?text=' + encodeURIComponent(text), '_blank', 'noopener')) location.href = 'https://wa.me/17788758392?text=' + encodeURIComponent(text);
+    showFallback(via, title, text);
+  });
+
+  // After sending: a way out if no mail app opened, plus copy and clear.
+  var fb = document.getElementById('fallback');
+  var lastText = '';
+  function showFallback(via, title, text) {
+    if (!fb) return;
+    lastText = text;
+    fb.querySelector('[data-gmail]').href = 'https://mail.google.com/mail/?view=cm&fs=1&to=sales@micasupply.ca&su=' + encodeURIComponent(title) + '&body=' + encodeURIComponent(text);
+    fb.querySelectorAll('[data-via]').forEach(function (el) { el.hidden = el.dataset.via !== via; });
+    fb.querySelector('[data-clear-cart]').hidden = !readCart().length;
+    fb.hidden = false;
+    fb.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+  function readCart() { try { return JSON.parse(localStorage.getItem('mica_quote')) || []; } catch (e) { return []; } }
+  if (fb) fb.addEventListener('click', function (e) {
+    var copy = e.target.closest('[data-copy]'), clear = e.target.closest('[data-clear-cart]');
+    if (copy) {
+      var done = function () { copy.textContent = copy.dataset.done; setTimeout(function () { copy.innerHTML = copy.dataset.label; }, 2000); };
+      var legacy = function () { var ta = document.createElement('textarea'); ta.value = lastText; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); done(); };
+      if (!copy.dataset.label) copy.dataset.label = copy.innerHTML;
+      if (navigator.clipboard) navigator.clipboard.writeText(lastText).then(done, legacy); else legacy();
+      if (window.gtag) gtag('event', 'copy_request');
+    }
+    if (clear) { localStorage.removeItem('mica_quote'); clear.hidden = true; }
   });
 })();
