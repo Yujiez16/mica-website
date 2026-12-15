@@ -571,3 +571,4 @@ html:not(.dark) .cta .btn.whatsapp { background: #25d366; border-color: #25d366;
 .foot-brand { display: flex; flex-direction: column; gap: 14px; }
 .foot-brand .brand { color: var(--fg); opacity: .9; }
 footer.site .wrap { align-items: flex-end; }
+.hero .wrap { position: relative; z-index: 1; }
