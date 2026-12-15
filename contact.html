@@ -7,6 +7,9 @@
 <title>Get a Quote | MICA Supply</title>
 <meta name="description" content="Ask MICA Supply for a wholesale quote on used iPhones, phones, tablets or enterprise hardware. Reply within 24 hours by WhatsApp or email.">
 <link rel="canonical" href="https://www.micasupply.ca/contact.html">
+<link rel="alternate" hreflang="en" href="https://www.micasupply.ca/contact.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://www.micasupply.ca/zh/contact.html">
+<link rel="alternate" hreflang="x-default" href="https://www.micasupply.ca/contact.html">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" href="/images/favicon.png">
 <meta property="og:type" content="website">
@@ -16,70 +19,56 @@
 <meta property="og:url" content="https://www.micasupply.ca/contact.html">
 <meta property="og:image" content="https://www.micasupply.ca/images/LOGO2.png">
 <link rel="stylesheet" href="/assets/site.css">
+<script>document.documentElement.classList.add('js');try{var c=JSON.parse(localStorage.getItem('mica_cookie_consent'));if(c&&c.analytics===false)window['ga-disable-G-95048H8LK1']=true}catch(e){}</script>
 
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-95048H8LK1"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-95048H8LK1');</script>
+<script defer src="/assets/site.js"></script>
 <script defer src="/wa.js"></script>
+<script defer src="/cookie-consent.js"></script>
 </head>
 <body>
-<header>
+<header class="site">
 <div class="wrap">
-<a class="brand" href="/">MICA Supply</a>
-<nav><a href="products.html">Stock</a><a href="hardware.html">Hardware</a><a href="about.html">About</a><a href="contact.html" aria-current="page">Contact</a></nav>
+<a class="brand" href="/"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M4 19V5l8 8 8-8v14"/></svg></span><span class="name">MICA Supply</span></a>
+<nav><a href="/products.html">Stock</a><a href="/hardware.html">Hardware</a><a href="/about.html">About</a><a href="/faq.html">FAQ</a><a href="/contact.html" aria-current="page">Contact</a></nav>
+<div class="header-end">
+<span class="lang"><a href="/contact.html" aria-current="true" hreflang="en">EN</a><a href="/zh/contact.html" hreflang="zh-Hans">中文</a></span>
+<a class="btn sm primary" href="/contact.html">Get a quote</a>
+</div>
 </div>
 </header>
 <main>
 <div class="wrap">
-<h1>Get a quote</h1>
-<p class="lead">We reply within 24 hours on business days. Fastest on <a href="https://wa.me/17788758392">WhatsApp +1 778-875-8392</a>, or email <a href="mailto:sales@micasupply.ca">sales@micasupply.ca</a>.</p>
-
-<!-- To collect inquiries with Formspree instead, put the form ID in data-formspree, e.g. data-formspree="xyzabcd". -->
-<form id="quote" data-formspree="">
+<div class="page-head">
+<h1 data-reveal>Get a quote</h1>
+<p class="lead" data-reveal style="--d:.08s">Tell us what you need. We reply within 24 hours on business days.</p>
+</div>
+<div class="grid side">
+<form id="quote" class="card pad form" data-formspree="" data-reveal>
 <label>Name and company <input name="name" autocomplete="organization" required></label>
 <label>Email or WhatsApp <input name="contact" autocomplete="email" required></label>
 <label>What you need <textarea name="need" required placeholder="iPhone 15 Pro 256GB, grade A, unlocked"></textarea></label>
 <label>Quantity <input name="quantity" inputmode="numeric"></label>
-<div class="actions">
-<button class="button primary" type="submit" value="whatsapp">Send on WhatsApp</button>
-<button class="button" type="submit" value="email">Send by email</button>
+<div class="actions" style="margin-top:4px">
+<button class="btn whatsapp" type="submit" value="whatsapp"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>Send on WhatsApp</button>
+<button class="btn" type="submit" value="email"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>Send by email</button>
 </div>
 <p id="sent" class="muted" hidden>Thanks. We will reply within 24 hours.</p>
 </form>
-
-<script>
-(function () {
-  var form = document.getElementById('quote');
-  var q = new URLSearchParams(location.search);
-  var need = form.elements.need;
-  if (q.get('pn')) need.value = q.get('pn') + '\n';
-  else if (q.get('type') === 'sell') need.value = 'I want to sell: ';
-  else if (q.get('type') === 'bom') need.value = 'Part numbers / BOM: ';
-
-  form.addEventListener('submit', function (e) {
-    e.preventDefault();
-    var f = form.elements;
-    var text = 'Quote request\n' + f.need.value.trim() + (f.quantity.value ? '\nQuantity: ' + f.quantity.value : '') +
-      '\n\nFrom: ' + f.name.value + '\nContact: ' + f.contact.value;
-    var via = e.submitter ? e.submitter.value : 'whatsapp';
-    if (window.gtag) gtag('event', 'generate_lead', { method: via });
-    if (form.dataset.formspree) {
-      fetch('https://formspree.io/f/' + form.dataset.formspree, {
-        method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(form)
-      }).then(function () { document.getElementById('sent').hidden = false; form.reset(); });
-      return;
-    }
-    location.href = via === 'email'
-      ? 'mailto:sales@micasupply.ca?subject=' + encodeURIComponent('Quote request') + '&body=' + encodeURIComponent(text)
-      : 'https://wa.me/17788758392?text=' + encodeURIComponent(text);
-  });
-})();
-</script>
+<div class="grid" data-reveal style="--d:.08s">
+<a class="card pad hover contact-item" href="https://wa.me/17788758392"><span class="icon-box"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg></span><span><strong>WhatsApp</strong><p>+1 778-875-8392 · fastest reply</p></span></a>
+<a class="card pad hover contact-item" href="mailto:sales@micasupply.ca"><span class="icon-box"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></span><span><strong>Email</strong><p>sales@micasupply.ca</p></span></a>
+<div class="card pad contact-item"><span class="icon-box"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect width="16" height="20" x="4" y="2" rx="2"/><path d="M9 22v-4h6v4M8 6h.01M16 6h.01M12 6h.01M12 10h.01M12 14h.01M16 10h.01M16 14h.01M8 10h.01M8 14h.01"/></svg></span><span><strong>MICA Supply LTD.</strong><p>Vancouver, BC, Canada · ships from Hong Kong</p></span></div>
 </div>
+</div>
+</div>
+<script defer src="/assets/quote.js"></script>
 </main>
-<footer>
+<footer class="site">
 <div class="wrap">
-<span>© 2026 MICA Supply LTD. · Vancouver, BC, Canada</span>
-<nav><a href="faq.html">FAQ</a><a href="compliance.html">Compliance</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav>
+<span>© 2026 MICA Supply LTD. · Vancouver, BC, Canada · <a href="mailto:sales@micasupply.ca">sales@micasupply.ca</a></span>
+<nav><a href="/compliance.html">Compliance</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a></nav>
 </div>
 </footer>
 </body>

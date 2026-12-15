@@ -1,17 +1,25 @@
-<!-- {"title": "Used iPhone Wholesale Stock, Hong Kong Delivery | MICA Supply", "description": "Current wholesale stock of graded used and new iPhones, Samsung Galaxy and iPad. Unlocked, IMEI-clean, delivered FCA Hong Kong. Updated from our live inventory."} -->
-<h1>Phones and tablets in stock</h1>
-<p class="lead">Unlocked and IMEI-clean. Stock changes every week; ask for anything not listed.</p>
-{{stock phone,tablet}}
+<!-- {"title": "Used iPhone Wholesale Stock in Hong Kong | MICA Supply", "description": "Current wholesale stock of graded used and new iPhones, Samsung Galaxy and iPad, shipping from Hong Kong. Unlocked, IMEI-clean, updated hourly from our live inventory."} -->
+<div class="wrap">
+<div class="page-head">
+<h1 data-reveal>Phones and tablets</h1>
+<p class="lead" data-reveal style="--d:.08s">Unlocked and IMEI-clean, shipping from Hong Kong. Stock changes every week; ask for anything not listed.</p>
+</div>
+<div data-reveal style="--d:.12s">{{stock phone,tablet tabs=brand}}</div>
 
-<h2>Grades</h2>
-<dl class="grid">
-<dt>Sealed new</dt><dd>Factory sealed, never activated.</dd>
-<dt>14-day</dt><dd>Returned within a carrier's 14-day window. Near new.</dd>
-<dt>CPO</dt><dd>Certified pre-owned. Like new, functionally checked.</dd>
-<dt>Grade A+ to C</dt><dd>Fully working, with cosmetic wear increasing from A+ to C.</dd>
-<dt>For parts</dt><dd>Cracked or faulty, sold by the lot.</dd>
-</dl>
-<p>Every lot ships with an IMEI list and a grading report.</p>
+<section>
+<div class="section-head" data-reveal><div><h2>Grades</h2><p>Every lot ships with an IMEI list and a grading report.</p></div></div>
+<div class="grid c3">
+<div class="card pad" data-reveal><span class="badge g-new">Sealed new</span><p class="muted" style="margin-top:10px">Factory sealed, never activated.</p></div>
+<div class="card pad" data-reveal style="--d:.05s"><span class="badge g-cpo">14-day · CPO</span><p class="muted" style="margin-top:10px">Carrier 14-day returns and certified pre-owned. Like new.</p></div>
+<div class="card pad" data-reveal style="--d:.1s"><span class="badge g-a">Grade A+ / A</span><p class="muted" style="margin-top:10px">Fully working, minimal signs of use.</p></div>
+<div class="card pad" data-reveal><span class="badge g-b">Grade B</span><p class="muted" style="margin-top:10px">Fully working, light visible wear.</p></div>
+<div class="card pad" data-reveal style="--d:.05s"><span class="badge g-c">Grade C</span><p class="muted" style="margin-top:10px">Fully working, heavy cosmetic wear.</p></div>
+<div class="card pad" data-reveal style="--d:.1s"><span class="badge g-parts">For parts</span><p class="muted" style="margin-top:10px">Cracked or faulty, sold by the lot.</p></div>
+</div>
+</section>
 
-<h2>Selling bulk stock?</h2>
-<p>We buy carrier-clean lots from North American sellers, trade-in channels and repair shops. <a href="contact.html?type=sell">Offer your stock</a></p>
+<section class="cta" data-reveal>
+<div><h2>Selling bulk stock?</h2><p>We buy carrier-clean lots from trade-in channels, B-Stock sellers and repair shops.</p></div>
+<div class="actions"><a class="btn primary" href="contact.html?type=sell">Offer your stock {{icon arrow}}</a></div>
+</section>
+</div>

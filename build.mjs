@@ -3,16 +3,10 @@
 //        node build.mjs --fetch  (refresh data/stock.json from the Google Sheet first)
 // No dependencies. Vercel serves the generated files as they are.
 
-import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, readdirSync, existsSync, mkdirSync } from 'node:fs';
 
 const SITE = 'https://www.micasupply.ca';
 const SHEET_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTSoZI9IcCIFcmpdbm-SFEq0EuruwdyA6gow1DcYw05LCq3iv4Akps7DJ8ZSvRA0NHiYOKV8MGoFdDZ/pub?output=csv';
-const NAV = [
-  ['products.html', 'Stock'],
-  ['hardware.html', 'Hardware'],
-  ['about.html', 'About'],
-  ['contact.html', 'Contact'],
-];
 const CONDITIONS = {
   new: ['Sealed new', 'NewCondition'],
   nib: ['Factory new', 'NewCondition'],
@@ -66,55 +60,152 @@ async function fetchStock() {
 
 // ---------- rendering ----------
 
+const T = {
+  en: {
+    prefix: '/',
+    nav: [['products.html', 'Stock'], ['hardware.html', 'Hardware'], ['about.html', 'About'], ['faq.html', 'FAQ'], ['contact.html', 'Contact']],
+    footer: [['/compliance.html', 'Compliance'], ['/privacy.html', 'Privacy'], ['/terms.html', 'Terms']],
+    quote: 'Get a quote',
+    th: ['Model', 'Condition', 'Details', 'Availability'],
+    rowQuote: 'Quote',
+    all: 'All',
+    empty: 'Stock changes weekly. <a class="link" href="contact.html">Ask for the current list</a>.',
+    onRequest: 'On request',
+    live: 'Live inventory', updated: 'Updated hourly', lead: 'Lead time', leadV: '3–7 business days', reply: 'Quote response', replyV: 'Under 24 hours',
+    models: (n) => `${n} model${n === 1 ? '' : 's'}`,
+    cats: { phone: 'Phones & tablets', gpu: 'GPU accelerators', cpu: 'Server CPUs', memory: 'Memory', storage: 'Storage', networking: 'Network cards', other: 'Other hardware' },
+    groups: { gpu: 'GPU', cpu: 'CPU', memory: 'Memory', storage: 'Storage', networking: 'Networking', other: 'Other' },
+    conditions: {},
+    avail: {},
+  },
+  zh: {
+    prefix: '/zh/',
+    nav: [['products.html', '库存'], ['hardware.html', '企业硬件'], ['about.html', '关于我们'], ['faq.html', '常见问题'], ['contact.html', '联系']],
+    footer: [['/compliance.html', '出口合规'], ['/privacy.html', '隐私政策'], ['/terms.html', '服务条款']],
+    quote: '获取报价',
+    th: ['型号', '成色', '说明', '供货'],
+    rowQuote: '询价',
+    all: '全部',
+    empty: '库存每周更新。<a class="link" href="contact.html">联系我们获取最新清单</a>。',
+    onRequest: '询价',
+    live: '实时库存', updated: '每小时更新', lead: '交货周期', leadV: '3–7 个工作日', reply: '报价回复', replyV: '24 小时内',
+    models: (n) => `${n} 个型号`,
+    cats: { phone: '手机和平板', gpu: 'GPU 加速卡', cpu: '服务器 CPU', memory: '内存', storage: '存储', networking: '网卡', other: '其他硬件' },
+    groups: { gpu: 'GPU', cpu: 'CPU', memory: '内存', storage: '存储', networking: '网卡', other: '其他' },
+    conditions: { 'Sealed new': '全新未激活', 'Factory new': '原厂全新', '14-day': '14 天退货机', CPO: '官方翻新 CPO', 'Grade A+': 'A+ 级', 'Grade A': 'A 级', 'Grade B': 'B 级', 'Grade C': 'C 级', 'Working pull': '拆机件', 'For parts': '配件机' },
+    avail: { available: '现货', 'on allocation': '配额中', 'high volume': '大量现货', 'compliance review': '合规审核中', 'on request': '询价' },
+  },
+};
+
+const BADGE = { new: 'g-new', nib: 'g-new', cpo: 'g-cpo', '14day': 'g-cpo', 'a+': 'g-a', aplus: 'g-a', a: 'g-a', b: 'g-b', c: 'g-c', parts: 'g-parts', pulls: 'g-pull' };
+
+const ICONS = {
+  phone: '<rect width="14" height="20" x="5" y="2" rx="2"/><path d="M12 18h.01"/>',
+  cpu: '<rect width="16" height="16" x="4" y="4" rx="2"/><rect width="6" height="6" x="9" y="9" rx="1"/><path d="M15 2v2M15 20v2M2 15h2M2 9h2M20 15h2M20 9h2M9 2v2M9 20v2"/>',
+  gpu: '<rect width="20" height="12" x="2" y="6" rx="2"/><circle cx="8" cy="12" r="2.5"/><circle cx="16" cy="12" r="2.5"/><path d="M6 18v2M18 18v2"/>',
+  memory: '<path d="M6 19v-3M10 19v-3M14 19v-3M18 19v-3M8 11V9M16 11V9M12 11V9"/><rect width="20" height="10" x="2" y="6" rx="1"/>',
+  storage: '<ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/>',
+  networking: '<rect x="16" y="16" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="9" y="2" width="6" height="6" rx="1"/><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3M12 12V8"/>',
+  other: '<path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5M12 22V12"/>',
+  video: '<path d="m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5"/><rect x="2" y="6" width="14" height="12" rx="2"/>',
+  shield: '<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/>',
+  truck: '<path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/>',
+  message: '<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>',
+  card: '<rect width="20" height="14" x="2" y="5" rx="2"/><path d="M2 10h20"/>',
+  arrow: '<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',
+  clock: '<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
+  globe: '<circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/>',
+  check: '<circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/>',
+  mail: '<rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>',
+  pin: '<path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/>',
+  chevron: '<path d="m6 9 6 6 6-6"/>',
+  building: '<rect width="16" height="20" x="4" y="2" rx="2"/><path d="M9 22v-4h6v4M8 6h.01M16 6h.01M12 6h.01M12 10h.01M12 14h.01M16 10h.01M16 14h.01M8 10h.01M8 14h.01"/>',
+  scan: '<path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 12h10"/>',
+  file: '<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4M10 9H8M16 13H8M16 17H8"/>',
+};
+const icon = (name, cls = '') => `<svg class="icon${cls ? ' ' + cls : ''}" viewBox="0 0 24 24" aria-hidden="true">${ICONS[name] || ''}</svg>`;
+
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const slug = (s) => s.toLowerCase().replace(/["']/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const condition = (c) => CONDITIONS[(c || '').toLowerCase()] || [c || '', 'UsedCondition'];
 const specValues = (s) => (s || '').split('|').map((p) => p.split(':').slice(1).join(':').trim() || p.trim()).filter(Boolean);
-const isMobile = (item) => ['phone', 'tablet'].includes((item.category || '').toLowerCase());
+const category = (item) => (item.category || 'other').toLowerCase().trim();
+const isMobile = (item) => ['phone', 'tablet'].includes(category(item));
+const isAvailable = (a) => /avail|volume|stock/i.test(a || '');
+const brand = (item) => (item.specs.match(/brand\s*:\s*([^|]+)/i)?.[1] || item.name.split(' ')[0]).trim();
 
 function details(item) {
   if (isMobile(item) && item.description) return item.description;
   return specValues(item.specs).join(' · ');
 }
 
-function select(stock, spec) {
-  const [cats, mode] = spec.split(' ');
-  const wanted = cats.split(',');
+function select(stock, cats, featured) {
   return stock
-    .filter((i) => wanted.includes((i.category || 'other').toLowerCase()))
-    .filter((i) => mode !== 'featured' || i.featured === '1')
+    .filter((i) => cats.includes(category(i)))
+    .filter((i) => !featured || i.featured === '1')
     .sort((a, b) => (Number(a.sort) || 99) - (Number(b.sort) || 99));
 }
 
-function stockTable(items) {
-  if (!items.length) return '<p class="muted">Stock changes weekly. <a href="contact.html">Ask for the current list</a>.</p>';
+function stockTable(items, t, opts) {
+  if (!items.length) return `<p class="muted">${t.empty}</p>`;
+  const id = `stock-${opts.id}`;
+  const group = (i) => (opts.tabs === 'brand' ? slug(brand(i)) : category(i));
+  const label = (g, i) => (opts.tabs === 'brand' ? brand(i) : t.groups[g] || g);
+  let tabs = '';
+  if (opts.tabs) {
+    const groups = new Map();
+    items.forEach((i) => { const g = group(i); groups.set(g, { label: label(g, i), n: (groups.get(g)?.n || 0) + 1 }); });
+    if (groups.size > 1) {
+      tabs = `<div class="tabs" role="tablist" data-tabs="${id}"><button value="all" aria-selected="true">${t.all}<span class="count">${items.length}</span></button>`
+        + [...groups].map(([g, v]) => `<button value="${g}" aria-selected="false">${esc(v.label)}<span class="count">${v.n}</span></button>`).join('')
+        + '</div>';
+    }
+  }
   const rows = items.map((i) => {
-    const quote = `contact.html?pn=${encodeURIComponent(i.name)}`;
-    return `<tr id="${slug(i.name)}"><td>${esc(i.name)}</td><td>${esc(condition(i.condition)[0])}</td><td>${esc(details(i))}</td><td>${esc(i.availability || 'On request')}</td><td><a href="${quote}">Quote</a></td></tr>`;
+    const cond = condition(i.condition)[0];
+    const avail = i.availability || 'On request';
+    const availText = t.avail[avail.toLowerCase()] || avail;
+    const dot = isAvailable(avail) ? 'on' : 'warn';
+    return `<tr id="${slug(i.name)}" data-group="${group(i)}"><td class="model"><a href="contact.html?pn=${encodeURIComponent(i.name)}">${esc(i.name)}</a></td><td><span class="badge ${BADGE[(i.condition || '').toLowerCase()] || 'g-pull'}">${esc(t.conditions[cond] || cond)}</span></td><td class="details">${esc(details(i))}</td><td class="avail"><span><span class="dot ${dot}"></span>${esc(availText)}</span></td><td class="act"><a class="btn sm" href="contact.html?pn=${encodeURIComponent(i.name)}">${t.rowQuote}</a></td></tr>`;
   });
-  return `<div class="table"><table>
-<thead><tr><th>Model</th><th>Condition</th><th>Details</th><th>Availability</th><th></th></tr></thead>
+  return `${tabs}<div class="card table-card"><div class="table-scroll"><table id="${id}">
+<thead><tr><th>${t.th[0]}</th><th>${t.th[1]}</th><th class="details">${t.th[2]}</th><th>${t.th[3]}</th><th></th></tr></thead>
 <tbody>
 ${rows.join('\n')}
 </tbody>
-</table></div>`;
+</table></div></div>`;
 }
 
-function itemListLd(items, path) {
+function inventoryPanel(stock, t) {
+  const order = ['phone', 'gpu', 'cpu', 'memory', 'storage', 'networking'];
+  const rows = order.map((c) => {
+    const items = stock.filter((i) => (c === 'phone' ? isMobile(i) : category(i) === c));
+    const on = items.some((i) => isAvailable(i.availability));
+    const state = items.length ? (on ? `<span class="dot on"></span>${t.models(items.length)}` : `<span class="dot warn"></span>${t.models(items.length)}`) : `<span class="dot"></span>${t.onRequest}`;
+    return `<li>${icon(c)}<span class="grow">${t.cats[c]}</span><span class="state">${state}</span></li>`;
+  });
+  return `<div class="card panel">
+<div class="panel-head"><span>${t.live}</span><span class="muted"><span class="dot live"></span>${t.updated}</span></div>
+<ul>${rows.join('')}</ul>
+<div class="panel-foot"><div>${t.lead}<strong>${t.leadV}</strong></div><div>${t.reply}<strong>${t.replyV}</strong></div></div>
+</div>`;
+}
+
+function itemListLd(items, url) {
   return {
     '@context': 'https://schema.org',
     '@type': 'ItemList',
-    url: `${SITE}/${path}`,
+    url,
     itemListElement: items.map((i, n) => ({
       '@type': 'ListItem',
       position: n + 1,
-      url: `${SITE}/${path}#${slug(i.name)}`,
+      url: `${url}#${slug(i.name)}`,
       item: {
         '@type': 'Product',
         name: i.name,
         description: details(i),
         itemCondition: `https://schema.org/${condition(i.condition)[1]}`,
-        ...(specValues(i.specs).length && /brand/i.test(i.specs) ? { brand: { '@type': 'Brand', name: specValues(i.specs)[0] } } : {}),
+        ...(isMobile(i) ? { brand: { '@type': 'Brand', name: brand(i) } } : {}),
       },
     })),
   };
@@ -126,7 +217,7 @@ const ORG_LD = {
   name: 'MICA Supply LTD.',
   url: SITE,
   logo: `${SITE}/images/LOGO2.png`,
-  description: 'Wholesale supplier of graded, IMEI-checked used iPhones and other mobile devices, delivered FCA Hong Kong.',
+  description: 'Wholesale supplier of graded, IMEI-checked used iPhones and other mobile devices, shipping from Hong Kong.',
   email: 'sales@micasupply.ca',
   telephone: '+1-778-875-8392',
   address: { '@type': 'PostalAddress', addressLocality: 'Vancouver', addressRegion: 'BC', addressCountry: 'CA' },
@@ -134,32 +225,56 @@ const ORG_LD = {
   contactPoint: { '@type': 'ContactPoint', contactType: 'sales', email: 'sales@micasupply.ca', telephone: '+1-778-875-8392', availableLanguage: ['English', 'Chinese'] },
 };
 
-function page(file, layout, stock) {
-  const src = readFileSync(`src/pages/${file}`, 'utf8');
+function page(lang, file, layout, stock) {
+  const t = T[lang];
+  const dir = lang === 'en' ? 'src/pages' : `src/pages/${lang}`;
+  const src = readFileSync(`${dir}/${file}`, 'utf8');
   const [, metaJson, body] = src.match(/^<!--\s*(\{[\s\S]*?\})\s*-->\n([\s\S]*)$/);
   const meta = JSON.parse(metaJson);
-  const path = file === 'index.html' ? '' : file;
+  const urlPath = t.prefix + (file === 'index.html' ? '' : file);
+  const canonical = SITE + urlPath;
   const ld = [];
   if (file === 'index.html' || file === 'about.html') ld.push(ORG_LD);
 
-  const html = body.replace(/\{\{stock ([^}]+)\}\}/g, (_, spec) => {
-    const items = select(stock, spec.trim());
-    if (!spec.includes('featured')) ld.push(itemListLd(items, path));
-    return stockTable(items);
-  });
+  let n = 0;
+  const html = body
+    .replace(/\{\{icon (\w+)\}\}/g, (_, name) => icon(name, name === 'arrow' ? 'arrow' : ''))
+    .replace(/\{\{inventory\}\}/g, () => inventoryPanel(stock, t))
+    .replace(/\{\{stock ([^}]+)\}\}/g, (_, spec) => {
+      const [cats, ...flags] = spec.trim().split(/\s+/);
+      const featured = flags.includes('featured');
+      const tabs = (flags.find((f) => f.startsWith('tabs=')) || '').slice(5);
+      const items = select(stock, cats.split(','), featured);
+      if (!featured) ld.push(itemListLd(items, canonical));
+      return stockTable(items, t, { id: ++n, tabs });
+    });
 
-  const nav = NAV.map(([href, label]) => `<a href="${href}"${href === file ? ' aria-current="page"' : ''}>${label}</a>`).join('');
+  const other = lang === 'en' ? 'zh' : 'en';
+  const hasOther = existsSync(other === 'en' ? `src/pages/${file}` : `src/pages/${other}/${file}`);
+  const href = (l) => T[l].prefix + (file === 'index.html' ? '' : file);
+  const alternates = hasOther
+    ? [`<link rel="alternate" hreflang="en" href="${SITE}${href('en')}">`, `<link rel="alternate" hreflang="zh-Hans" href="${SITE}${href('zh')}">`, `<link rel="alternate" hreflang="x-default" href="${SITE}${href('en')}">`].join('\n')
+    : '';
+  const switchTo = (l) => (hasOther || l === lang ? href(l) : T[l].prefix);
   const vars = {
+    lang: lang === 'zh' ? 'zh-Hans' : 'en',
     title: esc(meta.title),
     description: esc(meta.description),
-    canonical: `${SITE}/${path}`,
-    nav,
+    canonical,
+    alternates,
+    home: t.prefix,
+    quote: t.prefix + 'contact.html',
+    't.quote': t.quote,
+    nav: t.nav.map(([h, label]) => `<a href="${t.prefix}${h}"${h === file ? ' aria-current="page"' : ''}>${label}</a>`).join(''),
+    footer: t.footer.map(([h, label]) => `<a href="${h}">${label}</a>`).join(''),
+    langswitch: `<a href="${switchTo('en')}"${lang === 'en' ? ' aria-current="true"' : ''} hreflang="en">EN</a><a href="${switchTo('zh')}"${lang === 'zh' ? ' aria-current="true"' : ''} hreflang="zh-Hans">中文</a>`,
     ld: ld.map((o) => `<script type="application/ld+json">${JSON.stringify(o)}</script>`).join('\n'),
     content: html.trim(),
   };
-  const out = layout.replace(/\{\{(\w+)\}\}/g, (_, k) => vars[k] ?? '');
-  writeFileSync(file, out);
-  return { path, noindex: meta.noindex };
+  const out = layout.replace(/\{\{([\w.]+)\}\}/g, (_, k) => vars[k] ?? '');
+  const outFile = lang === 'en' ? file : `${lang}/${file}`;
+  writeFileSync(outFile, out);
+  return { urlPath };
 }
 
 // ---------- main ----------
@@ -168,17 +283,22 @@ if (process.argv.includes('--fetch')) await fetchStock();
 
 const stock = JSON.parse(readFileSync('data/stock.json', 'utf8'));
 const layout = readFileSync('src/layout.html', 'utf8');
-const pages = readdirSync('src/pages').filter((f) => f.endsWith('.html')).sort().map((f) => page(f, layout, stock));
+mkdirSync('zh', { recursive: true });
+const list = (d) => readdirSync(d).filter((f) => f.endsWith('.html')).sort();
+const pages = [
+  ...list('src/pages').map((f) => page('en', f, layout, stock)),
+  ...list('src/pages/zh').map((f) => page('zh', f, layout, stock)),
+];
 
 writeFileSync('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${pages.filter((p) => !p.noindex).map((p) => `  <url><loc>${SITE}/${p.path}</loc></url>`).join('\n')}
+${pages.map((p) => `  <url><loc>${SITE}${p.urlPath}</loc></url>`).join('\n')}
 </urlset>
 `);
 
 writeFileSync('stock.json', JSON.stringify(stock.map((i) => ({
   name: i.name,
-  category: i.category,
+  category: category(i),
   condition: condition(i.condition)[0],
   details: details(i),
   availability: i.availability || 'On request',

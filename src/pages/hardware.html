@@ -1,10 +1,17 @@
 <!-- {"title": "Enterprise Hardware: GPUs, Server CPUs, Memory | MICA Supply", "description": "Factory new and tested working-pull GPUs, Xeon and EPYC server CPUs, ECC memory, enterprise SSDs and network cards. Send a part number or full BOM."} -->
-<h1>Enterprise hardware</h1>
-<p class="lead">Factory new and tested working pulls. Send a part number or a full BOM, including end-of-life and allocated parts.</p>
-{{stock gpu,cpu,memory,storage,networking,other}}
-<div class="actions">
-<a class="button primary" href="contact.html?type=bom">Send a part number or BOM</a>
+<div class="wrap">
+<div class="page-head">
+<h1 data-reveal>Enterprise hardware</h1>
+<p class="lead" data-reveal style="--d:.08s">Factory new and tested working pulls. Send a part number or a full BOM, including end-of-life and allocated parts.</p>
+<div class="actions" data-reveal style="--d:.16s"><a class="btn primary" href="contact.html?type=bom">{{icon file}}Send a part number or BOM</a></div>
 </div>
+<div data-reveal style="--d:.12s">{{stock gpu,cpu,memory,storage,networking,other tabs=category}}</div>
 
-<h2>Export compliance</h2>
-<p>Every order is screened against the BIS Entity List, OFAC SDN and other restricted-party lists. Controlled items need a signed End-User Statement before we confirm. <a href="compliance.html">Compliance policy</a></p>
+<section>
+<div class="grid c3">
+<div class="card pad hover" data-reveal><div class="icon-box">{{icon scan}}</div><h3>Factory new or working pull</h3><p>Sealed NIB with warranty, or tested data-center pulls at 30 to 60% below new.</p></div>
+<div class="card pad hover" data-reveal style="--d:.08s"><div class="icon-box">{{icon shield}}</div><h3>Export compliance</h3><p>Every order is screened against BIS and OFAC lists. Controlled items need a signed End-User Statement. <a class="link" href="/compliance.html">Policy</a></p></div>
+<div class="card pad hover" data-reveal style="--d:.16s"><div class="icon-box">{{icon globe}}</div><h3>Full documentation</h3><p>Commercial invoice with HS codes, packing list and certificate of origin where required.</p></div>
+</div>
+</section>
+</div>
