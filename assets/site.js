@@ -7,7 +7,6 @@
     entries.forEach(function (e) {
       if (!e.isIntersecting) return;
       e.target.classList.add('in');
-      if (e.target.hasAttribute('data-count')) count(e.target);
       io.unobserve(e.target);
     });
   }, { rootMargin: '0px 0px -8% 0px' });
@@ -15,21 +14,9 @@
   document.querySelectorAll('[data-reveal], [data-count]').forEach(function (el) {
     // Already on screen when the page opens: show it straight away, no fade.
     if (el.hasAttribute('data-reveal') && el.getBoundingClientRect().top < fold) { el.classList.add('in', 'now'); if (!el.hasAttribute('data-count')) return; }
-    if (io && !reduce && el.hasAttribute('data-count')) el.textContent = (el.dataset.prefix || '') + '0' + (el.dataset.suffix || '');
     io ? io.observe(el) : el.classList.add('in');
   });
 
-  // Count-up: <span data-count="200" data-suffix="+">200+</span>
-  function count(el) {
-    var end = +el.dataset.count, pre = el.dataset.prefix || '', suf = el.dataset.suffix || '';
-    if (reduce) return;
-    var t0 = performance.now(), dur = 800;
-    (function step(t) {
-      var p = Math.min((t - t0) / dur, 1), eased = 1 - Math.pow(1 - p, 4);
-      el.textContent = pre + Math.round(end * eased) + suf;
-      if (p < 1) requestAnimationFrame(step);
-    })(t0);
-  }
 
   // Stock tables: series tabs, search, and a "show more" limit so long lists stay short
   document.querySelectorAll('table.stock[data-limit]').forEach(function (table) {

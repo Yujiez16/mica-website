@@ -572,3 +572,12 @@ html:not(.dark) .cta .btn.whatsapp { background: #25d366; border-color: #25d366;
 .foot-brand .brand { color: var(--fg); opacity: .9; }
 footer.site .wrap { align-items: flex-end; }
 .hero .wrap { position: relative; z-index: 1; }
+
+/* Quote bar on desktop: bottom left, clear of the hero panel and the WhatsApp button; page gets room below the last row */
+body { padding-bottom: calc(var(--cookie-h, 0px) + var(--qb-h, 0px)); }
+@media (min-width: 901px) {
+  .quotebar { left: 24px; transform: translateY(20px); }
+  .quotebar.on { transform: none; }
+}
+/* About: Company and Where we trade cards line up */
+.grid.side.even { align-items: stretch; }
