@@ -3,7 +3,7 @@
     "name": "NVIDIA RTX 5090",
     "category": "gpu",
     "condition": "Factory new",
-    "details": "Hopper GH100 · 80GB HBM3 · ECCN Review",
+    "details": "Blackwell GB202 · 32GB GDDR7 · 512-bit · ECCN Review",
     "availability": "On Allocation",
     "url": "https://www.micasupply.ca/hardware.html#nvidia-rtx-5090"
   },
@@ -64,43 +64,1139 @@
     "url": "https://www.micasupply.ca/hardware.html#intel-ultra-285k"
   },
   {
-    "name": "iPhone 15 Pro Max 256GB",
-    "category": "phone",
-    "condition": "Sealed new",
-    "details": "Factory sealed, carrier-unlocked. US/Global spec.",
-    "availability": "Available",
-    "url": "https://www.micasupply.ca/products.html#iphone-15-pro-max-256gb"
-  },
-  {
-    "name": "Samsung Galaxy S24 Ultra 512GB",
+    "name": "iPhone 12 64GB Grade A",
     "category": "phone",
     "condition": "Grade A",
-    "details": "Grade A, near-flawless, unlocked.",
-    "availability": "Available",
-    "url": "https://www.micasupply.ca/products.html#samsung-galaxy-s24-ultra-512gb"
+    "details": "Grade A, unlocked",
+    "availability": "On request",
+    "url": "https://www.micasupply.ca/products.html#iphone-12-64gb-grade-a"
   },
   {
-    "name": "iPad Air 11\" (M2) 128GB",
-    "category": "phone",
-    "condition": "CPO",
-    "details": "Certified pre-owned, like-new. WiFi model.",
-    "availability": "Available",
-    "url": "https://www.micasupply.ca/products.html#ipad-air-11-m2-128gb"
-  },
-  {
-    "name": "iPhone 13 128GB",
+    "name": "iPhone 12 64GB Grade B",
     "category": "phone",
     "condition": "Grade B",
     "details": "Grade B, unlocked",
-    "availability": "Available",
-    "url": "https://www.micasupply.ca/products.html#iphone-13-128gb"
+    "availability": "On request",
+    "url": "https://www.micasupply.ca/products.html#iphone-12-64gb-grade-b"
   },
   {
-    "name": "iPhone 15 Pro 256GB",
+    "name": "iPhone 12 128GB Grade A",
+    "category": "phone",
+    "condition": "Grade A",
+    "details": "Grade A, unlocked",
+    "availability": "On request",
+    "url": "https://www.micasupply.ca/products.html#iphone-12-128gb-grade-a"
+  },
+  {
+    "name": "iPhone 12 128GB Grade B",
     "category": "phone",
     "condition": "Grade B",
     "details": "Grade B, unlocked",
-    "availability": "Available",
-    "url": "https://www.micasupply.ca/products.html#iphone-15-pro-256gb"
+    "availability": "On request",
+    "url": "https://www.micasupply.ca/products.html#iphone-12-128gb-grade-b"
+  },
+  {
+    "name": "iPhone 12 256GB Grade B",
+    "category": "phone",
+    "condition": "Grade B",
+    "details": "Grade B, unlocked",
+    "availability": "On request",
+    "url": "https://www.micasupply.ca/products.html#iphone-12-256gb-grade-b"
+  },
+  {
+    "name": "iPhone 12 Pro Max 128GB Grade B",
+    "category": "phone",
+    "condition": "Grade B",
+    "details": "Grade B, unlocked",
+    "availability": "On request",
+    "url": "https://www.micasupply.ca/products.html#iphone-12-pro-max-128gb-grade-b"
+  },
+  {
+    "name": "iPhone 12 mini 64GB Grade A",
+    "category": "phone",
+    "condition": "Grade A",
+    "details": "Grade A, unlocked",
+    "availability": "On request",
+    "url": "https://www.micasupply.ca/products.html#iphone-12-mini-64gb-grade-a"
+  },
+  {
+    "name": "iPhone 13 128GB Grade A",
+    "category": "phone",
+    "condition": "Grade A",
+    "details": "Grade A, unlocked",
+    "availability": "On request",
+    "url": "https://www.micasupply.ca/products.html#iphone-13-128gb-grade-a"
+  },
+  {
+    "name": "iPhone 13 128GB Grade B",
+    "category": "phone",
+    "condition": "Grade B",
+    "details": "Grade B, unlocked",
+    "availability": "On request",
+    "url": "https://www.micasupply.ca/products.html#iphone-13-128gb-grade-b"
+  },
+  {
+    "name": "iPhone 13 256GB Grade A",
+    "category": "phone",
+    "condition": "Grade A",
+    "details": "Grade A, unlocked",
+    "availability": "On request",
+    "url": "https://www.micasupply.ca/products.html#iphone-13-256gb-grade-a"
+  },
+  {
+    "name": "iPhone 13 512GB Grade A",
+    "category": "phone",
+    "condition": "Grade A",
+    "details": "Grade A, unlocked",
+    "availability": "On request",
+    "url": "https://www.micasupply.ca/products.html#iphone-13-512gb-grade-a"
+  },
+  {
+    "name": "iPhone 13 Pro 128GB Grade A",
+    "category": "phone",
+    "condition": "Grade A",
+    "details": "Grade A, unlocked",
+    "availability": "On request",
+    "url": "https://www.micasupply.ca/products.html#iphone-13-pro-128gb-grade-a"
+  },
+  {
+    "name": "iPhone 13 Pro 256GB Grade A",
+    "category": "phone",
+    "condition": "Grade A",
+    "details": "Grade A, unlocked",
+    "availability": "On request",
+    "url": "https://www.micasupply.ca/products.html#iphone-13-pro-256gb-grade-a"
+  },
+  {
+    "name": "iPhone 13 mini 128GB Grade A",
+    "category": "phone",
+    "condition": "Grade A",
+    "details": "Grade A, unlocked",
+    "availability": "On request",
+    "url": "https://www.micasupply.ca/products.html#iphone-13-mini-128gb-grade-a"
+  },
+  {
+    "name": "iPhone 13 mini 256GB Grade A",
+    "category": "phone",
+    "condition": "Grade A",
+    "details": "Grade A, unlocked",
+    "availability": "On request",
+    "url": "https://www.micasupply.ca/products.html#iphone-13-mini-256gb-grade-a"
+  },
+  {
+    "name": "iPhone 14 128GB Grade A",
+    "category": "phone",
+    "condition": "Grade A",
+    "details": "Grade A, unlocked",
+    "availability": "On request",
+    "url": "https://www.micasupply.ca/products.html#iphone-14-128gb-grade-a"
+  },
+  {
+    "name": "iPhone 14 128GB Grade B",
+    "category": "phone",
+    "condition": "Grade B",
+    "details": "Grade B, unlocked",
+    "availability": "On request",
+    "url": "https://www.micasupply.ca/products.html#iphone-14-128gb-grade-b"
+  },
+  {
+    "name": "iPhone 14 512GB Grade B",
+    "category": "phone",
+    "condition": "Grade B",
+    "details": "Grade B, unlocked",
+    "availability": "On request",
+    "url": "https://www.micasupply.ca/products.html#iphone-14-512gb-grade-b"
+  },
+  {
+    "name": "iPhone 14 Plus 128GB Grade B",
+    "category": "phone",
+    "condition": "Grade B",
+    "details": "Grade B, unlocked",
+    "availability": "On request",
+    "url": "https://www.micasupply.ca/products.html#iphone-14-plus-128gb-grade-b"
+  },
+  {
+    "name": "iPhone 14 Pro 128GB Grade A",
+    "category": "phone",
+    "condition": "Grade A",
+    "details": "Grade A, unlocked",
+    "availability": "On request",
+    "url": "https://www.micasupply.ca/products.html#iphone-14-pro-128gb-grade-a"
+  },
+  {
+    "name": "iPhone 14 Pro 128GB Grade B",
+    "category": "phone",
+    "condition": "Grade B",
+    "details": "Grade B, unlocked",
+    "availability": "On request",
+    "url": "https://www.micasupply.ca/products.html#iphone-14-pro-128gb-grade-b"
+  },
+  {
+    "name": "iPhone 14 Pro 256GB Grade A",
+    "category": "phone",
+    "condition": "Grade A",
+    "details": "Grade A, unlocked",
+    "availability": "On request",
+    "url": "https://www.micasupply.ca/products.html#iphone-14-pro-256gb-grade-a"
+  },
+  {
+    "name": "iPhone 14 Pro 512GB Grade A",
+    "category": "phone",
+    "condition": "Grade A",
+    "details": "Grade A, unlocked",
+    "availability": "On request",
+    "url": "https://www.micasupply.ca/products.html#iphone-14-pro-512gb-grade-a"
+  },
+  {
+    "name": "iPhone 14 Pro 512GB Grade B",
+    "category": "phone",
+    "condition": "Grade B",
+    "details": "Grade B, unlocked",
+    "availability": "On request",
+    "url": "https://www.micasupply.ca/products.html#iphone-14-pro-512gb-grade-b"
+  },
+  {
+    "name": "iPhone 14 Pro 1TB Grade A",
+    "category": "phone",
+    "condition": "Grade A",
+    "details": "Grade A, unlocked",
+    "availability": "On request",
+    "url": "https://www.micasupply.ca/products.html#iphone-14-pro-1tb-grade-a"
+  },
+  {
+    "name": "iPhone 14 Pro Max 128GB Grade B",
+    "category": "phone",
+    "condition": "Grade B",
+    "details": "Grade B, unlocked",
+    "availability": "On request",
+    "url": "https://www.micasupply.ca/products.html#iphone-14-pro-max-128gb-grade-b"
+  },
+  {
+    "name": "iPhone 14 Pro Max 256GB Grade A",
+    "category": "phone",
+    "condition": "Grade A",
+    "details": "Grade A, unlocked",
+    "availability": "On request",
+    "url": "https://www.micasupply.ca/products.html#iphone-14-pro-max-256gb-grade-a"
+  },
+  {
+    "name": "iPhone 14 Pro Max 256GB Grade B",
+    "category": "phone",
+    "condition": "Grade B",
+    "details": "Grade B, unlocked",
+    "availability": "On request",
+    "url": "https://www.micasupply.ca/products.html#iphone-14-pro-max-256gb-grade-b"
+  },
+  {
+    "name": "iPhone 14 Pro Max 512GB Grade A",
+    "category": "phone",
+    "condition": "Grade A",
+    "details": "Grade A, unlocked",
+    "availability": "On request",
+    "url": "https://www.micasupply.ca/products.html#iphone-14-pro-max-512gb-grade-a"
+  },
+  {
+    "name": "iPhone 14 Pro Max 1TB Grade A",
+    "category": "phone",
+    "condition": "Grade A",
+    "details": "Grade A, unlocked",
+    "availability": "On request",
+    "url": "https://www.micasupply.ca/products.html#iphone-14-pro-max-1tb-grade-a"
+  },
+  {
+    "name": "iPhone 15 128GB Grade A",
+    "category": "phone",
+    "condition": "Grade A",
+    "details": "Grade A, unlocked",
+    "availability": "On request",
+    "url": "https://www.micasupply.ca/products.html#iphone-15-128gb-grade-a"
+  },
+  {
+    "name": "iPhone 15 128GB Grade B",
+    "category": "phone",
+    "condition": "Grade B",
+    "details": "Grade B, unlocked",
+    "availability": "On request",
+    "url": "https://www.micasupply.ca/products.html#iphone-15-128gb-grade-b"
+  },
+  {
+    "name": "iPhone 15 128GB Activated Locked",
+    "category": "phone",
+    "condition": "Activated",
+    "details": "Activated, locked",
+    "availability": "On request",
+    "url": "https://www.micasupply.ca/products.html#iphone-15-128gb-activated-locked"
+  },
+  {
+    "name": "iPhone 15 256GB Grade A",
+    "category": "phone",
+    "condition": "Grade A",
+    "details": "Grade A, unlocked",
+    "availability": "On request",
+    "url": "https://www.micasupply.ca/products.html#iphone-15-256gb-grade-a"
+  },
+  {
+    "name": "iPhone 15 256GB Grade B",
+    "category": "phone",
+    "condition": "Grade B",
+    "details": "Grade B, unlocked",
+    "availability": "On request",
+    "url": "https://www.micasupply.ca/products.html#iphone-15-256gb-grade-b"
+  },
+  {
+    "name": "iPhone 15 Plus 128GB Grade B",
+    "category": "phone",
+    "condition": "Grade B",
+    "details": "Grade B, unlocked",
+    "availability": "On request",
+    "url": "https://www.micasupply.ca/products.html#iphone-15-plus-128gb-grade-b"
+  },
+  {
+    "name": "iPhone 15 Plus 512GB Grade A",
+    "category": "phone",
+    "condition": "Grade A",
+    "details": "Grade A, unlocked",
+    "availability": "On request",
+    "url": "https://www.micasupply.ca/products.html#iphone-15-plus-512gb-grade-a"
+  },
+  {
+    "name": "iPhone 15 Pro 128GB Grade A",
+    "category": "phone",
+    "condition": "Grade A",
+    "details": "Grade A, unlocked",
+    "availability": "On request",
+    "url": "https://www.micasupply.ca/products.html#iphone-15-pro-128gb-grade-a"
+  },
+  {
+    "name": "iPhone 15 Pro 128GB Grade B",
+    "category": "phone",
+    "condition": "Grade B",
+    "details": "Grade B, unlocked",
+    "availability": "On request",
+    "url": "https://www.micasupply.ca/products.html#iphone-15-pro-128gb-grade-b"
+  },
+  {
+    "name": "iPhone 15 Pro 128GB Grade C",
+    "category": "phone",
+    "condition": "Grade C",
+    "details": "Grade C, unlocked",
+    "availability": "On request",
+    "url": "https://www.micasupply.ca/products.html#iphone-15-pro-128gb-grade-c"
+  },
+  {
+    "name": "iPhone 15 Pro 256GB Grade A",
+    "category": "phone",
+    "condition": "Grade A",
+    "details": "Grade A, unlocked",
+    "availability": "On request",
+    "url": "https://www.micasupply.ca/products.html#iphone-15-pro-256gb-grade-a"
+  },
+  {
+    "name": "iPhone 15 Pro 256GB Grade B",
+    "category": "phone",
+    "condition": "Grade B",
+    "details": "Grade B, unlocked",
+    "availability": "On request",
+    "url": "https://www.micasupply.ca/products.html#iphone-15-pro-256gb-grade-b"
+  },
+  {
+    "name": "iPhone 15 Pro 256GB Grade C",
+    "category": "phone",
+    "condition": "Grade C",
+    "details": "Grade C, unlocked",
+    "availability": "On request",
+    "url": "https://www.micasupply.ca/products.html#iphone-15-pro-256gb-grade-c"
+  },
+  {
+    "name": "iPhone 15 Pro 512GB Grade A",
+    "category": "phone",
+    "condition": "Grade A",
+    "details": "Grade A, unlocked",
+    "availability": "On request",
+    "url": "https://www.micasupply.ca/products.html#iphone-15-pro-512gb-grade-a"
+  },
+  {
+    "name": "iPhone 15 Pro 512GB Grade B",
+    "category": "phone",
+    "condition": "Grade B",
+    "details": "Grade B, unlocked",
+    "availability": "On request",
+    "url": "https://www.micasupply.ca/products.html#iphone-15-pro-512gb-grade-b"
+  },
+  {
+    "name": "iPhone 15 Pro 512GB Grade C",
+    "category": "phone",
+    "condition": "Grade C",
+    "details": "Grade C, unlocked",
+    "availability": "On request",
+    "url": "https://www.micasupply.ca/products.html#iphone-15-pro-512gb-grade-c"
+  },
+  {
+    "name": "iPhone 15 Pro 1TB Grade A",
+    "category": "phone",
+    "condition": "Grade A",
+    "details": "Grade A, unlocked",
+    "availability": "On request",
+    "url": "https://www.micasupply.ca/products.html#iphone-15-pro-1tb-grade-a"
+  },
+  {
+    "name": "iPhone 15 Pro 1TB Grade B",
+    "category": "phone",
+    "condition": "Grade B",
+    "details": "Grade B, unlocked",
+    "availability": "On request",
+    "url": "https://www.micasupply.ca/products.html#iphone-15-pro-1tb-grade-b"
+  },
+  {
+    "name": "iPhone 15 Pro 1TB Grade C",
+    "category": "phone",
+    "condition": "Grade C",
+    "details": "Grade C, unlocked",
+    "availability": "On request",
+    "url": "https://www.micasupply.ca/products.html#iphone-15-pro-1tb-grade-c"
+  },
+  {
+    "name": "iPhone 15 Pro Max 256GB Grade A",
+    "category": "phone",
+    "condition": "Grade A",
+    "details": "Grade A, unlocked",
+    "availability": "On request",
+    "url": "https://www.micasupply.ca/products.html#iphone-15-pro-max-256gb-grade-a"
+  },
+  {
+    "name": "iPhone 15 Pro Max 256GB Grade B",
+    "category": "phone",
+    "condition": "Grade B",
+    "details": "Grade B, unlocked",
+    "availability": "On request",
+    "url": "https://www.micasupply.ca/products.html#iphone-15-pro-max-256gb-grade-b"
+  },
+  {
+    "name": "iPhone 15 Pro Max 256GB Grade C",
+    "category": "phone",
+    "condition": "Grade C",
+    "details": "Grade C, unlocked",
+    "availability": "On request",
+    "url": "https://www.micasupply.ca/products.html#iphone-15-pro-max-256gb-grade-c"
+  },
+  {
+    "name": "iPhone 15 Pro Max 512GB Grade A",
+    "category": "phone",
+    "condition": "Grade A",
+    "details": "Grade A, unlocked",
+    "availability": "On request",
+    "url": "https://www.micasupply.ca/products.html#iphone-15-pro-max-512gb-grade-a"
+  },
+  {
+    "name": "iPhone 15 Pro Max 512GB Grade B",
+    "category": "phone",
+    "condition": "Grade B",
+    "details": "Grade B, unlocked",
+    "availability": "On request",
+    "url": "https://www.micasupply.ca/products.html#iphone-15-pro-max-512gb-grade-b"
+  },
+  {
+    "name": "iPhone 15 Pro Max 512GB Grade C",
+    "category": "phone",
+    "condition": "Grade C",
+    "details": "Grade C, unlocked",
+    "availability": "On request",
+    "url": "https://www.micasupply.ca/products.html#iphone-15-pro-max-512gb-grade-c"
+  },
+  {
+    "name": "iPhone 15 Pro Max 1TB Grade A",
+    "category": "phone",
+    "condition": "Grade A",
+    "details": "Grade A, unlocked",
+    "availability": "On request",
+    "url": "https://www.micasupply.ca/products.html#iphone-15-pro-max-1tb-grade-a"
+  },
+  {
+    "name": "iPhone 15 Pro Max 1TB Grade B",
+    "category": "phone",
+    "condition": "Grade B",
+    "details": "Grade B, unlocked",
+    "availability": "On request",
+    "url": "https://www.micasupply.ca/products.html#iphone-15-pro-max-1tb-grade-b"
+  },
+  {
+    "name": "iPhone 15 Pro Max 1TB Grade C",
+    "category": "phone",
+    "condition": "Grade C",
+    "details": "Grade C, unlocked",
+    "availability": "On request",
+    "url": "https://www.micasupply.ca/products.html#iphone-15-pro-max-1tb-grade-c"
+  },
+  {
+    "name": "iPhone 16 128GB Grade A",
+    "category": "phone",
+    "condition": "Grade A",
+    "details": "Grade A, unlocked",
+    "availability": "On request",
+    "url": "https://www.micasupply.ca/products.html#iphone-16-128gb-grade-a"
+  },
+  {
+    "name": "iPhone 16 128GB Grade B",
+    "category": "phone",
+    "condition": "Grade B",
+    "details": "Grade B, unlocked",
+    "availability": "On request",
+    "url": "https://www.micasupply.ca/products.html#iphone-16-128gb-grade-b"
+  },
+  {
+    "name": "iPhone 16 128GB Activated Locked",
+    "category": "phone",
+    "condition": "Activated",
+    "details": "Activated, locked",
+    "availability": "On request",
+    "url": "https://www.micasupply.ca/products.html#iphone-16-128gb-activated-locked"
+  },
+  {
+    "name": "iPhone 16 512GB Grade A",
+    "category": "phone",
+    "condition": "Grade A",
+    "details": "Grade A, unlocked",
+    "availability": "On request",
+    "url": "https://www.micasupply.ca/products.html#iphone-16-512gb-grade-a"
+  },
+  {
+    "name": "iPhone 16 Plus 128GB Grade A",
+    "category": "phone",
+    "condition": "Grade A",
+    "details": "Grade A, unlocked",
+    "availability": "On request",
+    "url": "https://www.micasupply.ca/products.html#iphone-16-plus-128gb-grade-a"
+  },
+  {
+    "name": "iPhone 16 Plus 128GB Grade B",
+    "category": "phone",
+    "condition": "Grade B",
+    "details": "Grade B, unlocked",
+    "availability": "On request",
+    "url": "https://www.micasupply.ca/products.html#iphone-16-plus-128gb-grade-b"
+  },
+  {
+    "name": "iPhone 16 Plus 128GB Activated Locked",
+    "category": "phone",
+    "condition": "Activated",
+    "details": "Activated, locked",
+    "availability": "On request",
+    "url": "https://www.micasupply.ca/products.html#iphone-16-plus-128gb-activated-locked"
+  },
+  {
+    "name": "iPhone 16 Pro 128GB Grade A",
+    "category": "phone",
+    "condition": "Grade A",
+    "details": "Grade A, unlocked",
+    "availability": "On request",
+    "url": "https://www.micasupply.ca/products.html#iphone-16-pro-128gb-grade-a"
+  },
+  {
+    "name": "iPhone 16 Pro 128GB Grade B",
+    "category": "phone",
+    "condition": "Grade B",
+    "details": "Grade B, unlocked",
+    "availability": "On request",
+    "url": "https://www.micasupply.ca/products.html#iphone-16-pro-128gb-grade-b"
+  },
+  {
+    "name": "iPhone 16 Pro 128GB Grade C",
+    "category": "phone",
+    "condition": "Grade C",
+    "details": "Grade C, unlocked",
+    "availability": "On request",
+    "url": "https://www.micasupply.ca/products.html#iphone-16-pro-128gb-grade-c"
+  },
+  {
+    "name": "iPhone 16 Pro 128GB Grade B Locked",
+    "category": "phone",
+    "condition": "Grade B",
+    "details": "Grade B, locked",
+    "availability": "On request",
+    "url": "https://www.micasupply.ca/products.html#iphone-16-pro-128gb-grade-b-locked"
+  },
+  {
+    "name": "iPhone 16 Pro 128GB Grade C Locked",
+    "category": "phone",
+    "condition": "Grade C",
+    "details": "Grade C, locked",
+    "availability": "On request",
+    "url": "https://www.micasupply.ca/products.html#iphone-16-pro-128gb-grade-c-locked"
+  },
+  {
+    "name": "iPhone 16 Pro 256GB Grade A",
+    "category": "phone",
+    "condition": "Grade A",
+    "details": "Grade A, unlocked",
+    "availability": "On request",
+    "url": "https://www.micasupply.ca/products.html#iphone-16-pro-256gb-grade-a"
+  },
+  {
+    "name": "iPhone 16 Pro 256GB Grade B",
+    "category": "phone",
+    "condition": "Grade B",
+    "details": "Grade B, unlocked",
+    "availability": "On request",
+    "url": "https://www.micasupply.ca/products.html#iphone-16-pro-256gb-grade-b"
+  },
+  {
+    "name": "iPhone 16 Pro 256GB Grade C",
+    "category": "phone",
+    "condition": "Grade C",
+    "details": "Grade C, unlocked",
+    "availability": "On request",
+    "url": "https://www.micasupply.ca/products.html#iphone-16-pro-256gb-grade-c"
+  },
+  {
+    "name": "iPhone 16 Pro 512GB Grade A",
+    "category": "phone",
+    "condition": "Grade A",
+    "details": "Grade A, unlocked",
+    "availability": "On request",
+    "url": "https://www.micasupply.ca/products.html#iphone-16-pro-512gb-grade-a"
+  },
+  {
+    "name": "iPhone 16 Pro 512GB Grade B",
+    "category": "phone",
+    "condition": "Grade B",
+    "details": "Grade B, unlocked",
+    "availability": "On request",
+    "url": "https://www.micasupply.ca/products.html#iphone-16-pro-512gb-grade-b"
+  },
+  {
+    "name": "iPhone 16 Pro 512GB Grade C",
+    "category": "phone",
+    "condition": "Grade C",
+    "details": "Grade C, unlocked",
+    "availability": "On request",
+    "url": "https://www.micasupply.ca/products.html#iphone-16-pro-512gb-grade-c"
+  },
+  {
+    "name": "iPhone 16 Pro 1TB Grade A",
+    "category": "phone",
+    "condition": "Grade A",
+    "details": "Grade A, unlocked",
+    "availability": "On request",
+    "url": "https://www.micasupply.ca/products.html#iphone-16-pro-1tb-grade-a"
+  },
+  {
+    "name": "iPhone 16 Pro 1TB Grade C",
+    "category": "phone",
+    "condition": "Grade C",
+    "details": "Grade C, unlocked",
+    "availability": "On request",
+    "url": "https://www.micasupply.ca/products.html#iphone-16-pro-1tb-grade-c"
+  },
+  {
+    "name": "iPhone 16 Pro Max 256GB Grade A",
+    "category": "phone",
+    "condition": "Grade A",
+    "details": "Grade A, unlocked",
+    "availability": "On request",
+    "url": "https://www.micasupply.ca/products.html#iphone-16-pro-max-256gb-grade-a"
+  },
+  {
+    "name": "iPhone 16 Pro Max 256GB Grade B",
+    "category": "phone",
+    "condition": "Grade B",
+    "details": "Grade B, unlocked",
+    "availability": "On request",
+    "url": "https://www.micasupply.ca/products.html#iphone-16-pro-max-256gb-grade-b"
+  },
+  {
+    "name": "iPhone 16 Pro Max 256GB Grade C",
+    "category": "phone",
+    "condition": "Grade C",
+    "details": "Grade C, unlocked",
+    "availability": "On request",
+    "url": "https://www.micasupply.ca/products.html#iphone-16-pro-max-256gb-grade-c"
+  },
+  {
+    "name": "iPhone 16 Pro Max 256GB Grade A Locked",
+    "category": "phone",
+    "condition": "Grade A",
+    "details": "Grade A, locked",
+    "availability": "On request",
+    "url": "https://www.micasupply.ca/products.html#iphone-16-pro-max-256gb-grade-a-locked"
+  },
+  {
+    "name": "iPhone 16 Pro Max 256GB Grade B Locked",
+    "category": "phone",
+    "condition": "Grade B",
+    "details": "Grade B, locked",
+    "availability": "On request",
+    "url": "https://www.micasupply.ca/products.html#iphone-16-pro-max-256gb-grade-b-locked"
+  },
+  {
+    "name": "iPhone 16 Pro Max 256GB Grade C Locked",
+    "category": "phone",
+    "condition": "Grade C",
+    "details": "Grade C, locked",
+    "availability": "On request",
+    "url": "https://www.micasupply.ca/products.html#iphone-16-pro-max-256gb-grade-c-locked"
+  },
+  {
+    "name": "iPhone 16 Pro Max 512GB Grade A",
+    "category": "phone",
+    "condition": "Grade A",
+    "details": "Grade A, unlocked",
+    "availability": "On request",
+    "url": "https://www.micasupply.ca/products.html#iphone-16-pro-max-512gb-grade-a"
+  },
+  {
+    "name": "iPhone 16 Pro Max 512GB Grade B",
+    "category": "phone",
+    "condition": "Grade B",
+    "details": "Grade B, unlocked",
+    "availability": "On request",
+    "url": "https://www.micasupply.ca/products.html#iphone-16-pro-max-512gb-grade-b"
+  },
+  {
+    "name": "iPhone 16 Pro Max 512GB Grade C",
+    "category": "phone",
+    "condition": "Grade C",
+    "details": "Grade C, unlocked",
+    "availability": "On request",
+    "url": "https://www.micasupply.ca/products.html#iphone-16-pro-max-512gb-grade-c"
+  },
+  {
+    "name": "iPhone 16 Pro Max 512GB Activated Locked",
+    "category": "phone",
+    "condition": "Activated",
+    "details": "Activated, locked",
+    "availability": "On request",
+    "url": "https://www.micasupply.ca/products.html#iphone-16-pro-max-512gb-activated-locked"
+  },
+  {
+    "name": "iPhone 16 Pro Max 512GB Grade B Locked",
+    "category": "phone",
+    "condition": "Grade B",
+    "details": "Grade B, locked",
+    "availability": "On request",
+    "url": "https://www.micasupply.ca/products.html#iphone-16-pro-max-512gb-grade-b-locked"
+  },
+  {
+    "name": "iPhone 16 Pro Max 512GB Grade C Locked",
+    "category": "phone",
+    "condition": "Grade C",
+    "details": "Grade C, locked",
+    "availability": "On request",
+    "url": "https://www.micasupply.ca/products.html#iphone-16-pro-max-512gb-grade-c-locked"
+  },
+  {
+    "name": "iPhone 16 Pro Max 1TB Grade A",
+    "category": "phone",
+    "condition": "Grade A",
+    "details": "Grade A, unlocked",
+    "availability": "On request",
+    "url": "https://www.micasupply.ca/products.html#iphone-16-pro-max-1tb-grade-a"
+  },
+  {
+    "name": "iPhone 16 Pro Max 1TB Grade B",
+    "category": "phone",
+    "condition": "Grade B",
+    "details": "Grade B, unlocked",
+    "availability": "On request",
+    "url": "https://www.micasupply.ca/products.html#iphone-16-pro-max-1tb-grade-b"
+  },
+  {
+    "name": "iPhone 16 Pro Max 1TB Grade C",
+    "category": "phone",
+    "condition": "Grade C",
+    "details": "Grade C, unlocked",
+    "availability": "On request",
+    "url": "https://www.micasupply.ca/products.html#iphone-16-pro-max-1tb-grade-c"
+  },
+  {
+    "name": "iPhone 16 Pro Max 1TB Grade A Locked",
+    "category": "phone",
+    "condition": "Grade A",
+    "details": "Grade A, locked",
+    "availability": "On request",
+    "url": "https://www.micasupply.ca/products.html#iphone-16-pro-max-1tb-grade-a-locked"
+  },
+  {
+    "name": "iPhone 16 Pro Max 1TB Grade B Locked",
+    "category": "phone",
+    "condition": "Grade B",
+    "details": "Grade B, locked",
+    "availability": "On request",
+    "url": "https://www.micasupply.ca/products.html#iphone-16-pro-max-1tb-grade-b-locked"
+  },
+  {
+    "name": "iPhone 16 Pro Max 1TB Grade C Locked",
+    "category": "phone",
+    "condition": "Grade C",
+    "details": "Grade C, locked",
+    "availability": "On request",
+    "url": "https://www.micasupply.ca/products.html#iphone-16-pro-max-1tb-grade-c-locked"
+  },
+  {
+    "name": "iPhone 16e 128GB Activated Locked",
+    "category": "phone",
+    "condition": "Activated",
+    "details": "Activated, locked",
+    "availability": "On request",
+    "url": "https://www.micasupply.ca/products.html#iphone-16e-128gb-activated-locked"
+  },
+  {
+    "name": "iPhone 17 256GB Grade A",
+    "category": "phone",
+    "condition": "Grade A",
+    "details": "Grade A, unlocked",
+    "availability": "On request",
+    "url": "https://www.micasupply.ca/products.html#iphone-17-256gb-grade-a"
+  },
+  {
+    "name": "iPhone 17 256GB Grade B",
+    "category": "phone",
+    "condition": "Grade B",
+    "details": "Grade B, unlocked",
+    "availability": "On request",
+    "url": "https://www.micasupply.ca/products.html#iphone-17-256gb-grade-b"
+  },
+  {
+    "name": "iPhone 17 256GB Grade C",
+    "category": "phone",
+    "condition": "Grade C",
+    "details": "Grade C, unlocked",
+    "availability": "On request",
+    "url": "https://www.micasupply.ca/products.html#iphone-17-256gb-grade-c"
+  },
+  {
+    "name": "iPhone 17 256GB Grade A Locked",
+    "category": "phone",
+    "condition": "Grade A",
+    "details": "Grade A, locked",
+    "availability": "On request",
+    "url": "https://www.micasupply.ca/products.html#iphone-17-256gb-grade-a-locked"
+  },
+  {
+    "name": "iPhone 17 256GB Grade B Locked",
+    "category": "phone",
+    "condition": "Grade B",
+    "details": "Grade B, locked",
+    "availability": "On request",
+    "url": "https://www.micasupply.ca/products.html#iphone-17-256gb-grade-b-locked"
+  },
+  {
+    "name": "iPhone 17 256GB Grade C Locked",
+    "category": "phone",
+    "condition": "Grade C",
+    "details": "Grade C, locked",
+    "availability": "On request",
+    "url": "https://www.micasupply.ca/products.html#iphone-17-256gb-grade-c-locked"
+  },
+  {
+    "name": "iPhone 17 512GB Grade A",
+    "category": "phone",
+    "condition": "Grade A",
+    "details": "Grade A, unlocked",
+    "availability": "On request",
+    "url": "https://www.micasupply.ca/products.html#iphone-17-512gb-grade-a"
+  },
+  {
+    "name": "iPhone 17 512GB Grade B",
+    "category": "phone",
+    "condition": "Grade B",
+    "details": "Grade B, unlocked",
+    "availability": "On request",
+    "url": "https://www.micasupply.ca/products.html#iphone-17-512gb-grade-b"
+  },
+  {
+    "name": "iPhone 17 512GB Grade C",
+    "category": "phone",
+    "condition": "Grade C",
+    "details": "Grade C, unlocked",
+    "availability": "On request",
+    "url": "https://www.micasupply.ca/products.html#iphone-17-512gb-grade-c"
+  },
+  {
+    "name": "iPhone 17 512GB Grade A Locked",
+    "category": "phone",
+    "condition": "Grade A",
+    "details": "Grade A, locked",
+    "availability": "On request",
+    "url": "https://www.micasupply.ca/products.html#iphone-17-512gb-grade-a-locked"
+  },
+  {
+    "name": "iPhone 17 512GB Grade B Locked",
+    "category": "phone",
+    "condition": "Grade B",
+    "details": "Grade B, locked",
+    "availability": "On request",
+    "url": "https://www.micasupply.ca/products.html#iphone-17-512gb-grade-b-locked"
+  },
+  {
+    "name": "iPhone 17 Pro 256GB Grade A",
+    "category": "phone",
+    "condition": "Grade A",
+    "details": "Grade A, unlocked",
+    "availability": "On request",
+    "url": "https://www.micasupply.ca/products.html#iphone-17-pro-256gb-grade-a"
+  },
+  {
+    "name": "iPhone 17 Pro 256GB Grade B",
+    "category": "phone",
+    "condition": "Grade B",
+    "details": "Grade B, unlocked",
+    "availability": "On request",
+    "url": "https://www.micasupply.ca/products.html#iphone-17-pro-256gb-grade-b"
+  },
+  {
+    "name": "iPhone 17 Pro 256GB Grade C",
+    "category": "phone",
+    "condition": "Grade C",
+    "details": "Grade C, unlocked",
+    "availability": "On request",
+    "url": "https://www.micasupply.ca/products.html#iphone-17-pro-256gb-grade-c"
+  },
+  {
+    "name": "iPhone 17 Pro 256GB Grade A Locked",
+    "category": "phone",
+    "condition": "Grade A",
+    "details": "Grade A, locked",
+    "availability": "On request",
+    "url": "https://www.micasupply.ca/products.html#iphone-17-pro-256gb-grade-a-locked"
+  },
+  {
+    "name": "iPhone 17 Pro 256GB Grade B Locked",
+    "category": "phone",
+    "condition": "Grade B",
+    "details": "Grade B, locked",
+    "availability": "On request",
+    "url": "https://www.micasupply.ca/products.html#iphone-17-pro-256gb-grade-b-locked"
+  },
+  {
+    "name": "iPhone 17 Pro 256GB Grade C Locked",
+    "category": "phone",
+    "condition": "Grade C",
+    "details": "Grade C, locked",
+    "availability": "On request",
+    "url": "https://www.micasupply.ca/products.html#iphone-17-pro-256gb-grade-c-locked"
+  },
+  {
+    "name": "iPhone 17 Pro 512GB Grade A",
+    "category": "phone",
+    "condition": "Grade A",
+    "details": "Grade A, unlocked",
+    "availability": "On request",
+    "url": "https://www.micasupply.ca/products.html#iphone-17-pro-512gb-grade-a"
+  },
+  {
+    "name": "iPhone 17 Pro 512GB Grade B",
+    "category": "phone",
+    "condition": "Grade B",
+    "details": "Grade B, unlocked",
+    "availability": "On request",
+    "url": "https://www.micasupply.ca/products.html#iphone-17-pro-512gb-grade-b"
+  },
+  {
+    "name": "iPhone 17 Pro 512GB Grade C",
+    "category": "phone",
+    "condition": "Grade C",
+    "details": "Grade C, unlocked",
+    "availability": "On request",
+    "url": "https://www.micasupply.ca/products.html#iphone-17-pro-512gb-grade-c"
+  },
+  {
+    "name": "iPhone 17 Pro 512GB Grade A Locked",
+    "category": "phone",
+    "condition": "Grade A",
+    "details": "Grade A, locked",
+    "availability": "On request",
+    "url": "https://www.micasupply.ca/products.html#iphone-17-pro-512gb-grade-a-locked"
+  },
+  {
+    "name": "iPhone 17 Pro 512GB Grade B Locked",
+    "category": "phone",
+    "condition": "Grade B",
+    "details": "Grade B, locked",
+    "availability": "On request",
+    "url": "https://www.micasupply.ca/products.html#iphone-17-pro-512gb-grade-b-locked"
+  },
+  {
+    "name": "iPhone 17 Pro 512GB Grade C Locked",
+    "category": "phone",
+    "condition": "Grade C",
+    "details": "Grade C, locked",
+    "availability": "On request",
+    "url": "https://www.micasupply.ca/products.html#iphone-17-pro-512gb-grade-c-locked"
+  },
+  {
+    "name": "iPhone 17 Pro 1TB Grade A",
+    "category": "phone",
+    "condition": "Grade A",
+    "details": "Grade A, unlocked",
+    "availability": "On request",
+    "url": "https://www.micasupply.ca/products.html#iphone-17-pro-1tb-grade-a"
+  },
+  {
+    "name": "iPhone 17 Pro 1TB Grade B",
+    "category": "phone",
+    "condition": "Grade B",
+    "details": "Grade B, unlocked",
+    "availability": "On request",
+    "url": "https://www.micasupply.ca/products.html#iphone-17-pro-1tb-grade-b"
+  },
+  {
+    "name": "iPhone 17 Pro 1TB Grade C",
+    "category": "phone",
+    "condition": "Grade C",
+    "details": "Grade C, unlocked",
+    "availability": "On request",
+    "url": "https://www.micasupply.ca/products.html#iphone-17-pro-1tb-grade-c"
+  },
+  {
+    "name": "iPhone 17 Pro 1TB Grade A Locked",
+    "category": "phone",
+    "condition": "Grade A",
+    "details": "Grade A, locked",
+    "availability": "On request",
+    "url": "https://www.micasupply.ca/products.html#iphone-17-pro-1tb-grade-a-locked"
+  },
+  {
+    "name": "iPhone 17 Pro 1TB Grade B Locked",
+    "category": "phone",
+    "condition": "Grade B",
+    "details": "Grade B, locked",
+    "availability": "On request",
+    "url": "https://www.micasupply.ca/products.html#iphone-17-pro-1tb-grade-b-locked"
+  },
+  {
+    "name": "iPhone 17 Pro 1TB Grade C Locked",
+    "category": "phone",
+    "condition": "Grade C",
+    "details": "Grade C, locked",
+    "availability": "On request",
+    "url": "https://www.micasupply.ca/products.html#iphone-17-pro-1tb-grade-c-locked"
+  },
+  {
+    "name": "iPhone 17 Pro Max 256GB Grade A",
+    "category": "phone",
+    "condition": "Grade A",
+    "details": "Grade A, unlocked",
+    "availability": "On request",
+    "url": "https://www.micasupply.ca/products.html#iphone-17-pro-max-256gb-grade-a"
+  },
+  {
+    "name": "iPhone 17 Pro Max 256GB Grade B",
+    "category": "phone",
+    "condition": "Grade B",
+    "details": "Grade B, unlocked",
+    "availability": "On request",
+    "url": "https://www.micasupply.ca/products.html#iphone-17-pro-max-256gb-grade-b"
+  },
+  {
+    "name": "iPhone 17 Pro Max 256GB Grade C",
+    "category": "phone",
+    "condition": "Grade C",
+    "details": "Grade C, unlocked",
+    "availability": "On request",
+    "url": "https://www.micasupply.ca/products.html#iphone-17-pro-max-256gb-grade-c"
+  },
+  {
+    "name": "iPhone 17 Pro Max 256GB Grade A Locked",
+    "category": "phone",
+    "condition": "Grade A",
+    "details": "Grade A, locked",
+    "availability": "On request",
+    "url": "https://www.micasupply.ca/products.html#iphone-17-pro-max-256gb-grade-a-locked"
+  },
+  {
+    "name": "iPhone 17 Pro Max 512GB Grade A",
+    "category": "phone",
+    "condition": "Grade A",
+    "details": "Grade A, unlocked",
+    "availability": "On request",
+    "url": "https://www.micasupply.ca/products.html#iphone-17-pro-max-512gb-grade-a"
+  },
+  {
+    "name": "iPhone 17 Pro Max 512GB Grade B",
+    "category": "phone",
+    "condition": "Grade B",
+    "details": "Grade B, unlocked",
+    "availability": "On request",
+    "url": "https://www.micasupply.ca/products.html#iphone-17-pro-max-512gb-grade-b"
+  },
+  {
+    "name": "iPhone 17 Pro Max 512GB Grade C",
+    "category": "phone",
+    "condition": "Grade C",
+    "details": "Grade C, unlocked",
+    "availability": "On request",
+    "url": "https://www.micasupply.ca/products.html#iphone-17-pro-max-512gb-grade-c"
+  },
+  {
+    "name": "iPhone 17 Pro Max 512GB Grade B Locked",
+    "category": "phone",
+    "condition": "Grade B",
+    "details": "Grade B, locked",
+    "availability": "On request",
+    "url": "https://www.micasupply.ca/products.html#iphone-17-pro-max-512gb-grade-b-locked"
+  },
+  {
+    "name": "iPhone 17 Pro Max 1TB Grade A",
+    "category": "phone",
+    "condition": "Grade A",
+    "details": "Grade A, unlocked",
+    "availability": "On request",
+    "url": "https://www.micasupply.ca/products.html#iphone-17-pro-max-1tb-grade-a"
+  },
+  {
+    "name": "iPhone 17 Pro Max 1TB Grade B",
+    "category": "phone",
+    "condition": "Grade B",
+    "details": "Grade B, unlocked",
+    "availability": "On request",
+    "url": "https://www.micasupply.ca/products.html#iphone-17-pro-max-1tb-grade-b"
+  },
+  {
+    "name": "iPhone 17 Pro Max 1TB Grade C",
+    "category": "phone",
+    "condition": "Grade C",
+    "details": "Grade C, unlocked",
+    "availability": "On request",
+    "url": "https://www.micasupply.ca/products.html#iphone-17-pro-max-1tb-grade-c"
+  },
+  {
+    "name": "iPhone 17 Pro Max 2TB Grade A",
+    "category": "phone",
+    "condition": "Grade A",
+    "details": "Grade A, unlocked",
+    "availability": "On request",
+    "url": "https://www.micasupply.ca/products.html#iphone-17-pro-max-2tb-grade-a"
+  },
+  {
+    "name": "iPhone 17 Pro Max 2TB Grade B",
+    "category": "phone",
+    "condition": "Grade B",
+    "details": "Grade B, unlocked",
+    "availability": "On request",
+    "url": "https://www.micasupply.ca/products.html#iphone-17-pro-max-2tb-grade-b"
+  },
+  {
+    "name": "iPhone 17 Pro Max 2TB Grade C",
+    "category": "phone",
+    "condition": "Grade C",
+    "details": "Grade C, unlocked",
+    "availability": "On request",
+    "url": "https://www.micasupply.ca/products.html#iphone-17-pro-max-2tb-grade-c"
+  },
+  {
+    "name": "iPhone 17e 256GB Activated Locked",
+    "category": "phone",
+    "condition": "Activated",
+    "details": "Activated, locked",
+    "availability": "On request",
+    "url": "https://www.micasupply.ca/products.html#iphone-17e-256gb-activated-locked"
+  },
+  {
+    "name": "iPhone Air 256GB Activated Locked",
+    "category": "phone",
+    "condition": "Activated",
+    "details": "Activated, locked",
+    "availability": "On request",
+    "url": "https://www.micasupply.ca/products.html#iphone-air-256gb-activated-locked"
   }
 ]
