@@ -1,0 +1,106 @@
+[
+  {
+    "name": "NVIDIA RTX 5090",
+    "category": "gpu",
+    "condition": "Factory new",
+    "details": "Hopper GH100 · 80GB HBM3 · ECCN Review",
+    "availability": "On Allocation",
+    "url": "https://www.micasupply.ca/hardware.html#nvidia-rtx-5090"
+  },
+  {
+    "name": "MICRON-32GB",
+    "category": "memory",
+    "condition": "Working pull",
+    "details": "4800mHz · 32GB · DDR5",
+    "availability": "Available",
+    "url": "https://www.micasupply.ca/hardware.html#micron-32gb"
+  },
+  {
+    "name": "SKHYNIX-64G",
+    "category": "memory",
+    "condition": "Working pull",
+    "details": "2666mHz · 64GB · DDR4",
+    "availability": "Available",
+    "url": "https://www.micasupply.ca/hardware.html#skhynix-64g"
+  },
+  {
+    "name": "SAMSUNG-64G",
+    "category": "memory",
+    "condition": "Working pull",
+    "details": "2666mHz · 64GB · DDR4",
+    "availability": "Available",
+    "url": "https://www.micasupply.ca/hardware.html#samsung-64g"
+  },
+  {
+    "name": "Intel Xeon Scalable",
+    "category": "cpu",
+    "condition": "Working pull",
+    "details": "Ice Lake / SPR · LGA4189 · Working Pull",
+    "availability": "High Volume",
+    "url": "https://www.micasupply.ca/hardware.html#intel-xeon-scalable"
+  },
+  {
+    "name": "NVIDIA H100 SXM5",
+    "category": "gpu",
+    "condition": "Factory new",
+    "details": "Hopper GH100 · 80GB HBM3 · ECCN Review",
+    "availability": "Compliance Review",
+    "url": "https://www.micasupply.ca/hardware.html#nvidia-h100-sxm5"
+  },
+  {
+    "name": "MICRON-64GB",
+    "category": "memory",
+    "condition": "Working pull",
+    "details": "5400mHz · 64B · DDR5",
+    "availability": "On request",
+    "url": "https://www.micasupply.ca/hardware.html#micron-64gb"
+  },
+  {
+    "name": "Intel Ultra 285K",
+    "category": "cpu",
+    "condition": "Factory new",
+    "details": "Arrow Lake · LGA1851 · Working Pull",
+    "availability": "Available",
+    "url": "https://www.micasupply.ca/hardware.html#intel-ultra-285k"
+  },
+  {
+    "name": "iPhone 15 Pro Max 256GB",
+    "category": "phone",
+    "condition": "Sealed new",
+    "details": "Factory sealed, carrier-unlocked. US/Global spec.",
+    "availability": "Available",
+    "url": "https://www.micasupply.ca/products.html#iphone-15-pro-max-256gb"
+  },
+  {
+    "name": "Samsung Galaxy S24 Ultra 512GB",
+    "category": "phone",
+    "condition": "Grade A",
+    "details": "Grade A, near-flawless, unlocked.",
+    "availability": "Available",
+    "url": "https://www.micasupply.ca/products.html#samsung-galaxy-s24-ultra-512gb"
+  },
+  {
+    "name": "iPad Air 11\" (M2) 128GB",
+    "category": "phone",
+    "condition": "CPO",
+    "details": "Certified pre-owned, like-new. WiFi model.",
+    "availability": "Available",
+    "url": "https://www.micasupply.ca/products.html#ipad-air-11-m2-128gb"
+  },
+  {
+    "name": "iPhone 13 128GB",
+    "category": "phone",
+    "condition": "Grade B",
+    "details": "Grade B, unlocked",
+    "availability": "Available",
+    "url": "https://www.micasupply.ca/products.html#iphone-13-128gb"
+  },
+  {
+    "name": "iPhone 15 Pro 256GB",
+    "category": "phone",
+    "condition": "Grade B",
+    "details": "Grade B, unlocked",
+    "availability": "Available",
+    "url": "https://www.micasupply.ca/products.html#iphone-15-pro-256gb"
+  }
+]

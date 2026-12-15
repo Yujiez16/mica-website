@@ -1,0 +1,105 @@
+:root {
+  --ink: #111113;
+  --ink-2: #5c5c63;
+  --line: #e6e6e9;
+  --bg: #ffffff;
+  --bg-2: #f6f6f7;
+  --accent: #0a62d0;
+  --radius: 8px;
+  --wrap: 880px;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ink: #ececef;
+    --ink-2: #9a9aa3;
+    --line: #2a2a2e;
+    --bg: #0e0e10;
+    --bg-2: #18181b;
+    --accent: #5b9cf0;
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "PingFang SC", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; text-underline-offset: 3px; text-decoration-color: var(--line); }
+a:hover { text-decoration-color: currentColor; }
+
+.wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 20px; }
+
+/* Header */
+header { border-bottom: 1px solid var(--line); }
+header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 56px; }
+.brand { font-weight: 600; letter-spacing: -0.01em; text-decoration: none; white-space: nowrap; }
+header nav { display: flex; gap: 20px; font-size: 15px; overflow-x: auto; }
+header nav a { text-decoration: none; color: var(--ink-2); white-space: nowrap; }
+header nav a:hover, header nav a[aria-current="page"] { color: var(--ink); }
+
+/* Content */
+main { padding: 56px 0 80px; }
+h1, h2, h3 { line-height: 1.2; letter-spacing: -0.02em; font-weight: 600; }
+h1 { font-size: clamp(30px, 5vw, 44px); margin: 0 0 16px; }
+h2 { font-size: 22px; margin: 56px 0 12px; }
+h3 { font-size: 17px; margin: 28px 0 6px; letter-spacing: -0.01em; }
+p, ul, ol, dl { margin: 0 0 14px; }
+ul, ol { padding-left: 20px; }
+li { margin: 4px 0; }
+.lead { font-size: 19px; color: var(--ink-2); max-width: 620px; }
+.muted { color: var(--ink-2); }
+.prose { max-width: 680px; }
+
+.actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 28px 0 0; }
+.button {
+  display: inline-flex; align-items: center; justify-content: center;
+  height: 44px; padding: 0 18px; border-radius: var(--radius);
+  border: 1px solid var(--line); background: var(--bg);
+  font: inherit; font-weight: 500; color: var(--ink); text-decoration: none; cursor: pointer;
+}
+.button:hover { background: var(--bg-2); }
+.button.primary { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+.button.primary:hover { opacity: .88; }
+
+/* Tables */
+.table { overflow-x: auto; margin: 0 0 14px; }
+table { width: 100%; border-collapse: collapse; font-size: 15px; }
+th, td { text-align: left; padding: 12px 12px 12px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-weight: 500; color: var(--ink-2); font-size: 13px; }
+td:last-child, th:last-child { padding-right: 0; text-align: right; }
+td:first-child { font-weight: 500; }
+tr:target td { background: var(--bg-2); }
+.prose table td:last-child, .prose table th:last-child { text-align: left; }
+
+dl.grid { display: grid; grid-template-columns: max-content 1fr; gap: 8px 24px; }
+dl.grid dt { color: var(--ink-2); }
+dl.grid dd { margin: 0; }
+
+/* Form */
+form { display: grid; gap: 16px; max-width: 520px; margin-top: 32px; }
+label { display: grid; gap: 6px; font-size: 14px; color: var(--ink-2); }
+input, textarea {
+  font: inherit; color: var(--ink); background: var(--bg);
+  border: 1px solid var(--line); border-radius: var(--radius); padding: 10px 12px;
+}
+input:focus, textarea:focus { outline: 2px solid var(--accent); outline-offset: -1px; border-color: transparent; }
+textarea { min-height: 110px; resize: vertical; }
+
+/* Footer */
+footer { border-top: 1px solid var(--line); padding: 28px 0 96px; font-size: 14px; color: var(--ink-2); }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+footer nav { display: flex; flex-wrap: wrap; gap: 16px; }
+footer a { text-decoration: none; }
+footer a:hover { color: var(--ink); }
+
+@media (max-width: 560px) {
+  main { padding-top: 36px; }
+  header nav { gap: 14px; font-size: 14px; }
+  th:nth-child(3), td:nth-child(3) { display: none; }
+  footer .wrap { padding-right: 80px; }
+}

@@ -1,0 +1,45 @@
+<!-- {"title": "Get a Quote | MICA Supply", "description": "Ask MICA Supply for a wholesale quote on used iPhones, phones, tablets or enterprise hardware. Reply within 24 hours by WhatsApp or email."} -->
+<h1>Get a quote</h1>
+<p class="lead">We reply within 24 hours on business days. Fastest on <a href="https://wa.me/17788758392">WhatsApp +1 778-875-8392</a>, or email <a href="mailto:sales@micasupply.ca">sales@micasupply.ca</a>.</p>
+
+<!-- To collect inquiries with Formspree instead, put the form ID in data-formspree, e.g. data-formspree="xyzabcd". -->
+<form id="quote" data-formspree="">
+<label>Name and company <input name="name" autocomplete="organization" required></label>
+<label>Email or WhatsApp <input name="contact" autocomplete="email" required></label>
+<label>What you need <textarea name="need" required placeholder="iPhone 15 Pro 256GB, grade A, unlocked"></textarea></label>
+<label>Quantity <input name="quantity" inputmode="numeric"></label>
+<div class="actions">
+<button class="button primary" type="submit" value="whatsapp">Send on WhatsApp</button>
+<button class="button" type="submit" value="email">Send by email</button>
+</div>
+<p id="sent" class="muted" hidden>Thanks. We will reply within 24 hours.</p>
+</form>
+
+<script>
+(function () {
+  var form = document.getElementById('quote');
+  var q = new URLSearchParams(location.search);
+  var need = form.elements.need;
+  if (q.get('pn')) need.value = q.get('pn') + '\n';
+  else if (q.get('type') === 'sell') need.value = 'I want to sell: ';
+  else if (q.get('type') === 'bom') need.value = 'Part numbers / BOM: ';
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var f = form.elements;
+    var text = 'Quote request\n' + f.need.value.trim() + (f.quantity.value ? '\nQuantity: ' + f.quantity.value : '') +
+      '\n\nFrom: ' + f.name.value + '\nContact: ' + f.contact.value;
+    var via = e.submitter ? e.submitter.value : 'whatsapp';
+    if (window.gtag) gtag('event', 'generate_lead', { method: via });
+    if (form.dataset.formspree) {
+      fetch('https://formspree.io/f/' + form.dataset.formspree, {
+        method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(form)
+      }).then(function () { document.getElementById('sent').hidden = false; form.reset(); });
+      return;
+    }
+    location.href = via === 'email'
+      ? 'mailto:sales@micasupply.ca?subject=' + encodeURIComponent('Quote request') + '&body=' + encodeURIComponent(text)
+      : 'https://wa.me/17788758392?text=' + encodeURIComponent(text);
+  });
+})();
+</script>
