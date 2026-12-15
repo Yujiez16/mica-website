@@ -11,7 +11,10 @@
       io.unobserve(e.target);
     });
   }, { rootMargin: '0px 0px -8% 0px' });
+  var fold = innerHeight;
   document.querySelectorAll('[data-reveal], [data-count]').forEach(function (el) {
+    // Already on screen when the page opens: show it straight away, no fade.
+    if (el.hasAttribute('data-reveal') && el.getBoundingClientRect().top < fold) { el.classList.add('in', 'now'); if (!el.hasAttribute('data-count')) return; }
     if (io && !reduce && el.hasAttribute('data-count')) el.textContent = (el.dataset.prefix || '') + '0' + (el.dataset.suffix || '');
     io ? io.observe(el) : el.classList.add('in');
   });
@@ -20,7 +23,7 @@
   function count(el) {
     var end = +el.dataset.count, pre = el.dataset.prefix || '', suf = el.dataset.suffix || '';
     if (reduce) return;
-    var t0 = performance.now(), dur = 1600;
+    var t0 = performance.now(), dur = 800;
     (function step(t) {
       var p = Math.min((t - t0) / dur, 1), eased = 1 - Math.pow(1 - p, 4);
       el.textContent = pre + Math.round(end * eased) + suf;
@@ -28,19 +31,38 @@
     })(t0);
   }
 
-  // Filter tabs over a stock table
-  document.querySelectorAll('[data-tabs]').forEach(function (tabs) {
-    var rows = document.querySelectorAll('#' + tabs.dataset.tabs + ' tbody tr');
-    tabs.addEventListener('click', function (e) {
+  // Stock tables: series tabs, search, and a "show more" limit so long lists stay short
+  document.querySelectorAll('table.stock[data-limit]').forEach(function (table) {
+    var rows = [].slice.call(table.tBodies[0].rows);
+    var tabs = document.querySelector('[data-tabs="' + table.id + '"]');
+    var search = document.querySelector('[data-search="' + table.id + '"]');
+    var more = document.querySelector('[data-more="' + table.id + '"]');
+    var none = document.querySelector('[data-none="' + table.id + '"]');
+    var step = matchMedia('(max-width: 600px)').matches ? 20 : 40;
+    var state = { group: 'all', q: '', limit: step };
+    rows.forEach(function (r) { r.dataset.text = r.cells[0].textContent.toLowerCase() + ' ' + r.cells[2].textContent.toLowerCase(); });
+    function apply(animate) {
+      var words = state.q.toLowerCase().split(/\s+/).filter(Boolean), n = 0;
+      rows.forEach(function (r) {
+        var match = (state.group === 'all' || r.dataset.group === state.group) && words.every(function (w) { return r.dataset.text.indexOf(w) !== -1; });
+        var show = match && n < state.limit;
+        if (match) n++;
+        r.hidden = !show;
+        r.classList.toggle('show', show && animate && !reduce);
+      });
+      var left = n - state.limit;
+      if (more) { more.hidden = left <= 0; more.querySelector('b').textContent = left; }
+      if (none) none.hidden = n > 0;
+    }
+    if (tabs) tabs.addEventListener('click', function (e) {
       var b = e.target.closest('button');
       if (!b) return;
       tabs.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-selected', x === b); });
-      rows.forEach(function (r) {
-        var show = b.value === 'all' || r.dataset.group === b.value;
-        r.hidden = !show;
-        r.classList.toggle('show', show && !reduce);
-      });
+      state.group = b.value; state.limit = step; apply(true);
     });
+    if (search) search.addEventListener('input', function () { state.q = search.value.trim(); state.limit = step; apply(false); });
+    if (more) more.querySelector('button').addEventListener('click', function () { state.limit += step * 3; apply(true); });
+    apply(false);
   });
 
   // Multi-model quote list, kept across pages

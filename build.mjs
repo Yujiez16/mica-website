@@ -74,6 +74,9 @@ const T = {
     add: 'Add', added: 'Added', remove: 'Remove',
     sell: 'Sell to us',
     csv: 'Download stock (CSV)',
+    search: 'Search models, e.g. 15 Pro 256',
+    noMatch: 'No matching models. Try fewer words, or ask us for it.',
+    more: 'Show more (<b>0</b> left)',
     terms: [`Wholesale only`, `MOQ ${MOQ} units per model`, `Tiered pricing by volume`, `Prices in USD`],
     trustSell: [['building', 'Direct buyer', 'We buy bulk lots directly, no marketplace fees'], ['clock', 'Offer within 24 hours', 'Send your list, get a price'], ['truck', 'Pickup arranged', 'We manage freight from North America']],
     trust: [['video', 'See before you pay', 'Live video inspection of your lot'], ['scan', 'Graded at source', 'Every unit graded and IMEI-checked'], ['truck', 'Shipped from Hong Kong', 'Hong Kong 3PL, IATA lithium compliant']],
@@ -99,6 +102,9 @@ const T = {
     add: '加入询价', added: '已加入', remove: '移除',
     sell: '卖货给我们',
     csv: '下载库存表（CSV）',
+    search: '搜索型号，如 15 Pro 256',
+    noMatch: '没有匹配的型号。少输几个词试试，或直接问我们。',
+    more: '显示更多（还有 <b>0</b> 款）',
     terms: ['仅限批发', `每款起订 ${MOQ} 台`, '按数量阶梯报价', '美元结算'],
     trustSell: [['building', '直接收购', '我们直接收批量货，没有平台佣金'], ['clock', '24 小时内报价', '发清单给我们，马上出价'], ['truck', '安排提货', '北美提货物流由我们负责']],
     trust: [['video', '先验货再付款', '视频实时查看你的这批货'], ['scan', '源头分级', '逐台分级并检查 IMEI'], ['truck', '香港发货', '香港仓发货，符合 IATA 锂电规定']],
@@ -138,10 +144,19 @@ const ICONS = {
   mail: '<rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>',
   pin: '<path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/>',
   chevron: '<path d="m6 9 6 6 6-6"/>',
+  search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
   building: '<rect width="16" height="20" x="4" y="2" rx="2"/><path d="M9 22v-4h6v4M8 6h.01M16 6h.01M12 6h.01M12 10h.01M12 14h.01M16 10h.01M16 14h.01M8 10h.01M8 14h.01"/>',
   scan: '<path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 12h10"/>',
   file: '<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4M10 9H8M16 13H8M16 17H8"/>',
 };
+// Line drawing of a phone with more wear marks per grade, used in the grading guide on About.
+const WEAR = {
+  a: 'M47 84l3-2',
+  b: 'M16 30l9-5M31 60l7 4M47 84l3-2M5.5 22v6',
+  c: 'M16 30l9-5M31 60l7 4M14 72l16-11M35 22l11 9M5.5 22v8M54.5 60v7M47 92q5-1 6-6M22 45l5 2',
+};
+const gradeArt = (g) => `<svg viewBox="0 0 60 100" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><rect x="4" y="2" width="52" height="96" rx="10"/><rect x="9" y="10" width="42" height="80" rx="4" opacity=".45"/><path d="M25 6h10" opacity=".6"/><path class="wear" d="${WEAR[g]}"/></svg>`;
+
 const icon = (name, cls = '') => `<svg class="icon${cls ? ' ' + cls : ''}" viewBox="0 0 24 24" aria-hidden="true">${ICONS[name] || ''}</svg>`;
 
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -210,14 +225,18 @@ function stockTable(items, t, opts) {
     const price = hasPrice ? `<td class="price">${esc(priceText)}</td>` : '';
     return `<tr id="${slug(i.name)}" data-group="${group(i)}"><td class="model"><a href="contact.html?pn=${encodeURIComponent(i.name)}" data-track="quote_click">${esc(i.name)}</a></td><td class="cond"><span class="badge ${BADGE[(i.condition || '').toLowerCase()] || 'g-pull'}">${esc(t.conditions[cond] || cond)}</span></td><td class="details">${esc(details(i, t.lang))}</td><td class="avail"><span><span class="dot ${dot}"></span>${esc(availText)}</span></td>${price}<td class="act"><button type="button" class="btn sm add" data-add="${esc(i.name)}" aria-pressed="false"><span class="off">+ ${t.add}</span><span class="on">✓ ${t.added}</span><span class="rm">✕ ${t.remove}</span></button></td></tr>`;
   });
-  const toolbar = `<div class="toolbar">${tabs}<a class="btn sm ghost" href="/stock.csv" download data-track="csv_download">${icon('file')}${t.csv}</a></div>`;
+  // Long lists get a search box and a "show more" button (site.js); without JS every row shows.
+  const long = opts.tabs && items.length > 12;
+  const search = long ? `<label class="search">${icon('search')}<input type="search" data-search="${id}" placeholder="${t.search}" aria-label="${t.search}"></label>` : '';
+  const toolbar = `<div class="toolbar">${search}${tabs}<a class="btn sm ghost" href="/stock.csv" download data-track="csv_download">${icon('file')}${t.csv}</a></div>`;
+  const after = long ? `<p class="no-match" data-none="${id}" hidden>${t.noMatch}</p><div class="more-rows" data-more="${id}" hidden><button type="button" class="btn sm">${t.more}</button></div>` : '';
   const terms = opts.terms ? `<div class="terms">${t.terms.map((x) => `<span>${x}</span>`).join('')}</div>` : '';
-  return `${terms}${toolbar}<div class="card table-card"><div class="table-scroll"><table id="${id}" class="stock">
+  return `${terms}${toolbar}<div class="card table-card"><div class="table-scroll"><table id="${id}" class="stock"${long ? ' data-limit' : ''}>
 <thead><tr><th>${t.th[0]}</th><th>${t.th[1]}</th><th class="details">${t.th[2]}</th><th>${t.th[3]}</th>${hasPrice ? `<th>${t.th[4]}</th>` : ''}<th></th></tr></thead>
 <tbody>
 ${rows.join('\n')}
 </tbody>
-</table></div></div>`;
+</table></div>${after}</div>`;
 }
 
 function trustBar(t, sell) {
@@ -318,6 +337,7 @@ function page(lang, file, layout, stock) {
   let n = 0;
   const html = body
     .replace(/\{\{icon (\w+)\}\}/g, (_, name) => icon(name, name === 'arrow' ? 'arrow' : ''))
+    .replace(/\{\{grade ([abc])\}\}/g, (_, g) => gradeArt(g))
     .replace(/\{\{inventory\}\}/g, () => inventoryPanel(stock, t))
     .replace(/\{\{trust\}\}/g, () => trustBar(t))
     .replace(/\{\{trust sell\}\}/g, () => trustBar(t, true))
