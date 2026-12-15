@@ -54,8 +54,6 @@ header.site {
 }
 header.site .wrap { display: flex; align-items: center; gap: 28px; height: 70px; }
 .brand { display: flex; align-items: center; gap: 10px; font-size: 18px; font-weight: 600; letter-spacing: -.01em; white-space: nowrap; }
-.brand-mark { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 10px; background: linear-gradient(135deg, #0ea5e9, #8b5cf6); color: #fff; box-shadow: 0 4px 14px -4px rgb(14 165 233 / .6); }
-.brand-mark svg { width: 18px; height: 18px; }
 header.site nav { display: flex; gap: 4px; flex: 1; overflow-x: auto; scrollbar-width: none; }
 header.site nav a { padding: 7px 13px; border-radius: 8px; font-size: 15.5px; color: var(--muted-fg); transition: color .2s, background .2s; white-space: nowrap; }
 header.site nav a:hover { color: var(--fg); background: var(--muted); }
@@ -563,3 +561,14 @@ html:not(.dark) .cta p { color: var(--muted-fg); }
 html:not(.dark) .cta .btn { background: var(--card); color: var(--fg); border-color: var(--border); }
 html:not(.dark) .cta .btn.primary { background: var(--primary); color: var(--primary-fg); border-color: var(--primary); }
 html:not(.dark) .cta .btn.whatsapp { background: #25d366; border-color: #25d366; color: #fff; }
+
+/* Brand: the outlined M from the MICA Supply logo */
+.brand { gap: 11px; }
+.brand-m { width: 38px; height: 34px; flex: none; fill: none; stroke: currentColor; stroke-width: 6.5; stroke-linejoin: miter; }
+.brand .caps { display: flex; flex-direction: column; line-height: 1; gap: 4px; }
+.brand .caps b { font-size: 19px; font-weight: 600; letter-spacing: .22em; margin-right: -.22em; }
+.brand .caps span { font-size: 9.5px; font-weight: 500; letter-spacing: .5em; color: var(--muted-fg); }
+.footmark { display: flex; justify-content: flex-start !important; align-items: center; gap: clamp(16px, 3vw, 40px); padding-bottom: 40px; margin-bottom: 36px; border-bottom: 1px solid var(--border); overflow: hidden; user-select: none; }
+.footmark svg { width: clamp(64px, 11vw, 150px); height: auto; flex: none; fill: none; stroke: currentColor; stroke-width: 3.2; stroke-linejoin: miter; color: color-mix(in srgb, var(--fg) 16%, transparent); }
+.footmark span { font-size: clamp(40px, 8.6vw, 124px); font-weight: 600; letter-spacing: .16em; line-height: 1; white-space: nowrap;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--fg) 16%, transparent), color-mix(in srgb, var(--fg) 3%, transparent)); -webkit-background-clip: text; background-clip: text; color: transparent; }
