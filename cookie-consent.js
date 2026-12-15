@@ -8,7 +8,7 @@
 
   var zh = document.documentElement.lang.indexOf('zh') === 0;
   var t = zh
-    ? { text: '我们使用分析 Cookie 来了解网站访问情况。', more: '隐私政策', yes: '全部接受', no: '仅必要', href: '/privacy.html' }
+    ? { text: '我们使用分析 Cookie 来了解网站访问情况。', more: '隐私政策', yes: '全部接受', no: '仅必要', href: '/zh/privacy.html' }
     : { text: 'We use analytics cookies to understand how the site is used.', more: 'Privacy policy', yes: 'Accept all', no: 'Essential only', href: '/privacy.html' };
 
   var css = '#mica-cookie{position:fixed;left:0;right:0;bottom:0;z-index:70;display:flex;align-items:center;justify-content:center;gap:12px 20px;flex-wrap:wrap;padding:12px 20px;border-top:1px solid var(--border);color:var(--fg);font-size:15px;line-height:1.5;transform:translateY(100%);transition:transform .5s cubic-bezier(.16,1,.3,1)}'

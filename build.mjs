@@ -93,7 +93,7 @@ const T = {
     lang: 'zh',
     prefix: '/zh/',
     nav: [['products.html', '库存'], ['hardware.html', '企业硬件'], ['about.html', '关于我们'], ['faq.html', '常见问题'], ['contact.html', '联系'], ['contact.html?type=sell', '卖货给我们']],
-    footer: [['/compliance.html', '出口合规'], ['/privacy.html', '隐私政策'], ['/terms.html', '服务条款']],
+    footer: [['/zh/compliance.html', '出口合规'], ['/zh/privacy.html', '隐私政策'], ['/zh/terms.html', '服务条款']],
     quote: '获取报价',
     th: ['型号', '成色', '说明', '供货', '参考价（美元）'],
     add: '加入询价', added: '已加入', remove: '移除',
