@@ -586,3 +586,11 @@ body { padding-bottom: calc(var(--cookie-h, 0px) + var(--qb-h, 0px)); }
 .grid > * { min-width: 0; }
 .kv dd { overflow-wrap: anywhere; }
 @media (max-width: 600px) { .prose table { display: block; overflow-x: auto; } }
+
+/* Contact page: both columns end on the same line; every right-hand row shares one padding and icon column */
+.contact-grid .form { display: flex; flex-direction: column; gap: 18px; }
+.contact-grid .form .actions { margin-top: auto; padding-top: 4px; }
+.contact-col { display: flex; flex-direction: column; gap: 16px; }
+.contact-col > .card.contact-item { padding: 20px 24px; align-items: center; }
+.contact-col > .trustbar:not([hidden]) { flex: 1; grid-auto-rows: 1fr; }
+.contact-grid .trustbar > div { padding: 18px 24px; }
