@@ -8,6 +8,7 @@
 ## Pages
 
 - [Phone and tablet stock](https://www.micasupply.ca/products.html): current models, grades and availability
+- Stock by search: [iPhone 17 & Air](https://www.micasupply.ca/used-iphone-17-wholesale.html), [iPhone 16](https://www.micasupply.ca/used-iphone-16-wholesale.html), [iPhone 15](https://www.micasupply.ca/used-iphone-15-wholesale.html), [iPhone 14](https://www.micasupply.ca/used-iphone-14-wholesale.html), [iPhone 12 & 13](https://www.micasupply.ca/used-iphone-12-13-wholesale.html), [Grade A](https://www.micasupply.ca/grade-a-used-iphones.html), [Grade B & C](https://www.micasupply.ca/grade-b-c-used-iphones.html), [Locked & activated](https://www.micasupply.ca/locked-iphones-wholesale.html), [Visit us in Hong Kong](https://www.micasupply.ca/hong-kong-iphone-wholesale.html)
 - [Enterprise hardware](https://www.micasupply.ca/hardware.html): GPUs, CPUs, memory, storage
 - [Stock as JSON](https://www.micasupply.ca/stock.json): machine-readable current stock
 - [About](https://www.micasupply.ca/about.html): company details

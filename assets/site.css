@@ -594,3 +594,17 @@ body { padding-bottom: calc(var(--cookie-h, 0px) + var(--qb-h, 0px)); }
 .contact-col > .card.contact-item { padding: 20px 24px; align-items: center; }
 .contact-col > .trustbar:not([hidden]) { flex: 1; grid-auto-rows: 1fr; }
 .contact-grid .trustbar > div { padding: 18px 24px; }
+
+/* Search landing pages: breadcrumb, key numbers, browse links */
+.crumbs { display: flex; flex-wrap: wrap; gap: 8px; font-size: 14px; color: var(--muted-fg); margin-bottom: 18px; }
+.crumbs a:hover { color: var(--fg); }
+.crumbs [aria-current] { color: var(--fg); }
+.facts { margin-top: 8px; }
+.facts-note { font-size: 14.5px; margin: 0 0 28px; }
+.browse { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.browse span { color: var(--muted-fg); font-size: 14.5px; margin-right: 4px; }
+.browse a { padding: 6px 14px; border-radius: 999px; background: var(--muted); font-size: 14.5px; transition: background .15s var(--ease); }
+.browse a:hover { background: color-mix(in srgb, var(--fg) 12%, transparent); }
+.facts .stat-num { font-size: 34px; }
+@media (max-width: 900px) { .stats > div:nth-child(3) { padding-left: 0; } }
+.narrow { max-width: 720px; }

@@ -87,6 +87,9 @@ const T = {
     onRequest: 'On request',
     live: 'Live inventory', updated: 'Updated hourly', lead: 'In-stock dispatch', leadV: '1 business day', reply: 'Quote response', replyV: 'Under 24 hours',
     models: (n) => `${n} model${n === 1 ? '' : 's'}`,
+    browse: 'Browse',
+    home: 'Home', stock: 'Stock',
+    f: { models: 'Models in stock', from: 'From (USD)', moq: 'Units MOQ per model', ships: 'Business day to dispatch', shipsV: '1', grades: 'Grades: ' },
     series: (s) => s,
     cats: { hardware: 'Enterprise hardware', phone: 'Phones & tablets', gpu: 'GPU accelerators', cpu: 'Server CPUs', memory: 'Memory', storage: 'Storage', networking: 'Network cards', other: 'Other hardware' },
     groups: { gpu: 'GPU', cpu: 'CPU', memory: 'Memory', storage: 'Storage', networking: 'Networking', other: 'Other' },
@@ -116,6 +119,9 @@ const T = {
     onRequest: '询价',
     live: '实时库存', updated: '每小时更新', lead: '现货发出', leadV: '1 个工作日', reply: '报价回复', replyV: '24 小时内',
     models: (n) => `${n} 个型号`,
+    browse: '分类浏览',
+    home: '首页', stock: '库存',
+    f: { models: '现货型号', from: '最低价（美元）', moq: '每款起订（台）', ships: '个工作日内发货', shipsV: '1', grades: '成色：' },
     series: (s) => s.replace(/ series$/, ' 系列').replace('Samsung Galaxy', '三星 Galaxy').replace('Google Pixel', '谷歌 Pixel'),
     cats: { hardware: '企业硬件', phone: '手机和平板', gpu: 'GPU 加速卡', cpu: '服务器 CPU', memory: '内存', storage: '存储', networking: '网卡', other: '其他硬件' },
     groups: { gpu: 'GPU', cpu: 'CPU', memory: '内存', storage: '存储', networking: '网卡', other: '其他' },
@@ -280,6 +286,44 @@ function bySeries(a, b) {
   return num(b) - num(a) || a.localeCompare(b);
 }
 
+// Search landing pages: one page per buyer search (series, grade, locked, Hong Kong visit).
+// Each has a page in src/pages and src/pages/zh; `filter` picks its rows from the stock.
+const gradeOf = (i) => (i.condition || '').toLowerCase();
+const LANDINGS = [
+  { file: 'used-iphone-17-wholesale.html', filter: (i) => ['iPhone 17 series', 'iPhone Air'].includes(series(i)), en: 'iPhone 17 & Air', zh: 'iPhone 17 / Air' },
+  { file: 'used-iphone-16-wholesale.html', filter: (i) => series(i) === 'iPhone 16 series', en: 'iPhone 16', zh: 'iPhone 16' },
+  { file: 'used-iphone-15-wholesale.html', filter: (i) => series(i) === 'iPhone 15 series', en: 'iPhone 15', zh: 'iPhone 15' },
+  { file: 'used-iphone-14-wholesale.html', filter: (i) => series(i) === 'iPhone 14 series', en: 'iPhone 14', zh: 'iPhone 14' },
+  { file: 'used-iphone-12-13-wholesale.html', filter: (i) => ['iPhone 12 series', 'iPhone 13 series'].includes(series(i)), en: 'iPhone 12 & 13', zh: 'iPhone 12 / 13' },
+  { file: 'grade-a-used-iphones.html', filter: (i) => ['a', 'a+', 'aplus'].includes(gradeOf(i)), en: 'Grade A', zh: 'A 级' },
+  { file: 'grade-b-c-used-iphones.html', filter: (i) => ['b', 'c'].includes(gradeOf(i)), en: 'Grade B & C', zh: 'B / C 级' },
+  { file: 'locked-iphones-wholesale.html', filter: (i) => /\blocked\b/i.test(`${i.name} ${i.description}`), en: 'Locked & activated', zh: '有锁 / 已激活' },
+  { file: 'hong-kong-iphone-wholesale.html', filter: () => true, en: 'Visit us in Hong Kong', zh: '香港上门看货' },
+];
+const landing = (file) => LANDINGS.find((l) => l.file === file);
+const priceNum = (i) => Number(String(i.price || '').replace(/[$,\s]/g, '')) || null;
+const usd = (n) => `$${n.toLocaleString('en-US')}`;
+
+// Key numbers for a landing page, from the live stock: models, grades, lowest price, MOQ.
+function facts(items, t) {
+  const prices = items.map(priceNum).filter(Boolean);
+  const grades = [...new Set(items.map((i) => condition(i.condition)[0]))];
+  const cells = [
+    [String(items.length), t.f.models],
+    [prices.length ? usd(Math.min(...prices)) : t.onRequest, t.f.from],
+    [String(MOQ), t.f.moq],
+    [t.f.shipsV, t.f.ships],
+  ];
+  return `<section class="stats facts">${cells.map(([v, l]) => `<div><div class="stat-num">${esc(v)}</div><div class="stat-label">${l}</div></div>`).join('')}</section>`
+    + `<p class="muted facts-note">${t.f.grades}${grades.map((g) => esc(t.conditions[g] || g)).join(' · ')}</p>`;
+}
+
+// "Browse by" links: every landing page except the current one.
+function browse(t, current) {
+  const links = LANDINGS.filter((l) => l.file !== current).map((l) => `<a href="${t.prefix}${l.file}">${esc(l[t.lang])}</a>`);
+  return `<nav class="browse" aria-label="${t.browse}"><span>${t.browse}</span>${links.join('')}</nav>`;
+}
+
 // Dotted world map with the trade lanes the site describes: sourcing in North America and Europe,
 // hub in Hong Kong, delivery to the UAE and Southeast Asia. Dots from the dotted-map package, baked in src/worldmap.txt.
 const HUBS = {"na": [24.5, 19.1], "eu": [58, 14.7], "hk": [93.5, 26.0], "uae": [74, 25.1], "sea": [89.5, 32.9]};
@@ -332,6 +376,8 @@ function itemListLd(items, url) {
         description: details(i),
         itemCondition: `https://schema.org/${condition(i.condition)[1]}`,
         ...(isMobile(i) ? { brand: { '@type': 'Brand', name: brand(i) } } : {}),
+        // Numeric prices only; rows priced "Quote" carry no offer.
+        ...(priceNum(i) ? { offers: { '@type': 'Offer', price: priceNum(i), priceCurrency: 'USD', itemCondition: `https://schema.org/${condition(i.condition)[1]}`, ...(isAvailable(i.availability) ? { availability: 'https://schema.org/InStock' } : {}), seller: { '@type': 'Organization', name: 'MICA Supply LTD.' } } } : {}),
       },
     })),
   };
@@ -370,6 +416,10 @@ function page(lang, file, layout, stock) {
   const canonical = SITE + urlPath;
   const ld = [];
   if (file === 'index.html' || file === 'about.html') ld.push(ORG_LD);
+  const land = landing(file);
+  // Google cuts longer titles and descriptions. A warning only, so the hourly stock build never stops for it.
+  if (meta.title.length > 60) console.warn(`warning: ${lang}/${file} title is ${meta.title.length} characters (keep to 60)`);
+  if (meta.description.length > 160) console.warn(`warning: ${lang}/${file} description is ${meta.description.length} characters (keep to 160)`);
 
   let n = 0;
   const html = body
@@ -380,15 +430,32 @@ function page(lang, file, layout, stock) {
     .replace(/\{\{trust\}\}/g, () => trustBar(t))
     .replace(/\{\{trust sell\}\}/g, () => trustBar(t, true))
     .replace(/\{\{moq\}\}/g, String(MOQ))
+    .replace(/\{\{browse\}\}/g, () => browse(t, file))
+    .replace(/\{\{from\}\}/g, () => {
+      const prices = select(stock, ['phone', 'tablet']).filter(land.filter).map(priceNum).filter(Boolean);
+      return prices.length ? usd(Math.min(...prices)) : t.onRequest;
+    })
+    .replace(/\{\{facts\}\}/g, () => facts(select(stock, ['phone', 'tablet']).filter(land.filter), t))
+    .replace(/\{\{crumbs\}\}/g, () => {
+      const trail = [[t.home, t.prefix], [t.stock, `${t.prefix}products.html`], [land[t.lang], t.prefix + file]];
+      ld.push({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: trail.map(([name, url], n) => ({ '@type': 'ListItem', position: n + 1, name, item: SITE + url })) });
+      return `<nav class="crumbs" aria-label="Breadcrumb">${trail.map(([name, url], n) => (n < trail.length - 1 ? `<a href="${url}">${esc(name)}</a>` : `<span aria-current="page">${esc(name)}</span>`)).join('<span aria-hidden="true">/</span>')}</nav>`;
+    })
     .replace(/\{\{stock ([^}]+)\}\}/g, (_, spec) => {
       const [cats, ...flags] = spec.trim().split(/\s+/);
       const featured = flags.includes('featured');
       const tabs = (flags.find((f) => f.startsWith('tabs=')) || '').slice(5);
       const terms = flags.includes('terms');
-      const items = select(stock, cats.split(','), featured);
+      const only = flags.includes('landing') ? land.filter : () => true;
+      const items = select(stock, cats.split(','), featured).filter(only);
       if (!featured) ld.push(itemListLd(items, canonical));
       return stockTable(items, t, { id: ++n, tabs, terms });
     });
+
+  // Questions on the page (details.qa) also go out as FAQPage data.
+  const qas = [...html.matchAll(/<details class="qa"><summary>([\s\S]*?)<svg[\s\S]*?<div class="answer">([\s\S]*?)<\/div><\/details>/g)];
+  const plain = (h) => h.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
+  if (qas.length) ld.push({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: qas.map(([, q, a]) => ({ '@type': 'Question', name: plain(q), acceptedAnswer: { '@type': 'Answer', text: plain(a) } })) });
 
   const other = lang === 'en' ? 'zh' : 'en';
   const hasOther = existsSync(other === 'en' ? `src/pages/${file}` : `src/pages/${other}/${file}`);
