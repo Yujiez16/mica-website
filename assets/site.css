@@ -581,3 +581,8 @@ body { padding-bottom: calc(var(--cookie-h, 0px) + var(--qb-h, 0px)); }
 }
 /* About: Company and Where we trade cards line up */
 .grid.side.even { align-items: stretch; }
+
+/* No sideways scroll on phones: long values wrap, wide legal tables scroll inside themselves */
+.grid > * { min-width: 0; }
+.kv dd { overflow-wrap: anywhere; }
+@media (max-width: 600px) { .prose table { display: block; overflow-x: auto; } }
