@@ -1,21 +1,111 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://www.micasupply.ca/about.html</loc></url>
-  <url><loc>https://www.micasupply.ca/compliance.html</loc></url>
-  <url><loc>https://www.micasupply.ca/contact.html</loc></url>
-  <url><loc>https://www.micasupply.ca/faq.html</loc></url>
-  <url><loc>https://www.micasupply.ca/hardware.html</loc></url>
-  <url><loc>https://www.micasupply.ca/</loc></url>
-  <url><loc>https://www.micasupply.ca/privacy.html</loc></url>
-  <url><loc>https://www.micasupply.ca/products.html</loc></url>
-  <url><loc>https://www.micasupply.ca/terms.html</loc></url>
-  <url><loc>https://www.micasupply.ca/zh/about.html</loc></url>
-  <url><loc>https://www.micasupply.ca/zh/compliance.html</loc></url>
-  <url><loc>https://www.micasupply.ca/zh/contact.html</loc></url>
-  <url><loc>https://www.micasupply.ca/zh/faq.html</loc></url>
-  <url><loc>https://www.micasupply.ca/zh/hardware.html</loc></url>
-  <url><loc>https://www.micasupply.ca/zh/</loc></url>
-  <url><loc>https://www.micasupply.ca/zh/privacy.html</loc></url>
-  <url><loc>https://www.micasupply.ca/zh/products.html</loc></url>
-  <url><loc>https://www.micasupply.ca/zh/terms.html</loc></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://www.micasupply.ca/about.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.micasupply.ca/about.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.micasupply.ca/zh/about.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.micasupply.ca/about.html"/>
+  </url>
+  <url>
+    <loc>https://www.micasupply.ca/compliance.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.micasupply.ca/compliance.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.micasupply.ca/zh/compliance.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.micasupply.ca/compliance.html"/>
+  </url>
+  <url>
+    <loc>https://www.micasupply.ca/contact.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.micasupply.ca/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.micasupply.ca/zh/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.micasupply.ca/contact.html"/>
+  </url>
+  <url>
+    <loc>https://www.micasupply.ca/faq.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.micasupply.ca/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.micasupply.ca/zh/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.micasupply.ca/faq.html"/>
+  </url>
+  <url>
+    <loc>https://www.micasupply.ca/hardware.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.micasupply.ca/hardware.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.micasupply.ca/zh/hardware.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.micasupply.ca/hardware.html"/>
+  </url>
+  <url>
+    <loc>https://www.micasupply.ca/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.micasupply.ca/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.micasupply.ca/zh/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.micasupply.ca/"/>
+  </url>
+  <url>
+    <loc>https://www.micasupply.ca/privacy.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.micasupply.ca/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.micasupply.ca/zh/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.micasupply.ca/privacy.html"/>
+  </url>
+  <url>
+    <loc>https://www.micasupply.ca/products.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.micasupply.ca/products.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.micasupply.ca/zh/products.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.micasupply.ca/products.html"/>
+  </url>
+  <url>
+    <loc>https://www.micasupply.ca/terms.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.micasupply.ca/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.micasupply.ca/zh/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.micasupply.ca/terms.html"/>
+  </url>
+  <url>
+    <loc>https://www.micasupply.ca/zh/about.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.micasupply.ca/about.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.micasupply.ca/zh/about.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.micasupply.ca/about.html"/>
+  </url>
+  <url>
+    <loc>https://www.micasupply.ca/zh/compliance.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.micasupply.ca/compliance.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.micasupply.ca/zh/compliance.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.micasupply.ca/compliance.html"/>
+  </url>
+  <url>
+    <loc>https://www.micasupply.ca/zh/contact.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.micasupply.ca/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.micasupply.ca/zh/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.micasupply.ca/contact.html"/>
+  </url>
+  <url>
+    <loc>https://www.micasupply.ca/zh/faq.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.micasupply.ca/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.micasupply.ca/zh/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.micasupply.ca/faq.html"/>
+  </url>
+  <url>
+    <loc>https://www.micasupply.ca/zh/hardware.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.micasupply.ca/hardware.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.micasupply.ca/zh/hardware.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.micasupply.ca/hardware.html"/>
+  </url>
+  <url>
+    <loc>https://www.micasupply.ca/zh/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.micasupply.ca/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.micasupply.ca/zh/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.micasupply.ca/"/>
+  </url>
+  <url>
+    <loc>https://www.micasupply.ca/zh/privacy.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.micasupply.ca/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.micasupply.ca/zh/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.micasupply.ca/privacy.html"/>
+  </url>
+  <url>
+    <loc>https://www.micasupply.ca/zh/products.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.micasupply.ca/products.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.micasupply.ca/zh/products.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.micasupply.ca/products.html"/>
+  </url>
+  <url>
+    <loc>https://www.micasupply.ca/zh/terms.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.micasupply.ca/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.micasupply.ca/zh/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.micasupply.ca/terms.html"/>
+  </url>
 </urlset>

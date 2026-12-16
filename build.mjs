@@ -422,7 +422,7 @@ function page(lang, file, layout, stock) {
   const out = layout.replace(/\{\{([\w.]+)\}\}/g, (_, k) => vars[k] ?? '');
   const outFile = lang === 'en' ? file : `${lang}/${file}`;
   writeFileSync(outFile, out);
-  return { urlPath };
+  return { urlPath, alt: hasOther ? { en: SITE + href('en'), zh: SITE + href('zh') } : null };
 }
 
 // ---------- main ----------
@@ -438,9 +438,16 @@ const pages = [
   ...list('src/pages/zh').map((f) => page('zh', f, layout, stock)),
 ];
 
+// Each URL lists its English and Chinese versions (hreflang) so Google shows the right language to each buyer.
+const sitemapUrl = (p) => {
+  const alt = p.alt
+    ? ['en', 'zh-Hans', 'x-default'].map((h) => `\n    <xhtml:link rel="alternate" hreflang="${h}" href="${h === 'zh-Hans' ? p.alt.zh : p.alt.en}"/>`).join('')
+    : '';
+  return `  <url>\n    <loc>${SITE}${p.urlPath}</loc>${alt}\n  </url>`;
+};
 writeFileSync('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${pages.map((p) => `  <url><loc>${SITE}${p.urlPath}</loc></url>`).join('\n')}
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+${pages.map(sitemapUrl).join('\n')}
 </urlset>
 `);
 
