@@ -347,9 +347,15 @@ const ORG_LD = {
   email: 'sales@micasupply.ca',
   telephone: '+1-778-875-8392',
   address: [
-    { '@type': 'PostalAddress', addressLocality: 'Hong Kong', addressCountry: 'HK' },
+    { '@type': 'PostalAddress', addressLocality: 'Kwun Tong', addressRegion: 'Kowloon, Hong Kong', addressCountry: 'HK' },
     { '@type': 'PostalAddress', addressLocality: 'Vancouver', addressRegion: 'BC', addressCountry: 'CA' },
   ],
+  location: {
+    '@type': 'Place',
+    name: 'MICA Supply Hong Kong office',
+    address: { '@type': 'PostalAddress', addressLocality: 'Kwun Tong', addressRegion: 'Kowloon, Hong Kong', addressCountry: 'HK' },
+    openingHoursSpecification: { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], opens: '12:00', closes: '19:00' },
+  },
   areaServed: ['Hong Kong', 'United Arab Emirates', 'Southeast Asia', 'Europe', 'North America'],
   contactPoint: { '@type': 'ContactPoint', contactType: 'sales', email: 'sales@micasupply.ca', telephone: '+1-778-875-8392', availableLanguage: ['English', 'Chinese'] },
 };
