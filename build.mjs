@@ -552,7 +552,7 @@ function page(lang, file, layout, stock) {
     footer: t.footer.map(([h, label]) => `<a href="${h}">${label}</a>`).join(''),
     footcols: footerCols(t),
     // Link previews: home and stock show the lineup, series pages their phone (images/og, made by scripts/og.mjs).
-    ogimage: `${SITE}/images/${['index.html', 'products.html'].includes(file) ? `og/home-${lang}.jpg` : SERIES_ART[file] ? `og/${file.replace('used-', '').replace('-wholesale.html', '')}-${lang}.jpg` : 'og.png'}`,
+    ogimage: `${SITE}/images/${['index.html', 'products.html', 'bulk-used-iphones.html', 'used-iphone-supplier-hong-kong.html'].includes(file) ? `og/home-${lang}.jpg` : SERIES_ART[file] ? `og/${file.replace('used-', '').replace('-wholesale.html', '')}-${lang}.jpg` : 'og.png'}`,
     't.qr': t.foot.qr,
     langswitch: langLink('en', 'EN') + langLink('zh', '中文'),
     ld: ld.map((o) => `<script type="application/ld+json">${JSON.stringify(o)}</script>`).join('\n'),
