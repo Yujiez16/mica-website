@@ -7,6 +7,12 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.micasupply.ca/about.html"/>
   </url>
   <url>
+    <loc>https://www.micasupply.ca/bulk-used-iphones.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.micasupply.ca/bulk-used-iphones.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.micasupply.ca/zh/bulk-used-iphones.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.micasupply.ca/bulk-used-iphones.html"/>
+  </url>
+  <url>
     <loc>https://www.micasupply.ca/compliance.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.micasupply.ca/compliance.html"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.micasupply.ca/zh/compliance.html"/>
@@ -109,10 +115,22 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.micasupply.ca/used-iphone-17-wholesale.html"/>
   </url>
   <url>
+    <loc>https://www.micasupply.ca/used-iphone-supplier-hong-kong.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.micasupply.ca/used-iphone-supplier-hong-kong.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.micasupply.ca/zh/used-iphone-supplier-hong-kong.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.micasupply.ca/used-iphone-supplier-hong-kong.html"/>
+  </url>
+  <url>
     <loc>https://www.micasupply.ca/zh/about.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.micasupply.ca/about.html"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.micasupply.ca/zh/about.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.micasupply.ca/about.html"/>
+  </url>
+  <url>
+    <loc>https://www.micasupply.ca/zh/bulk-used-iphones.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.micasupply.ca/bulk-used-iphones.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.micasupply.ca/zh/bulk-used-iphones.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.micasupply.ca/bulk-used-iphones.html"/>
   </url>
   <url>
     <loc>https://www.micasupply.ca/zh/compliance.html</loc>
@@ -215,5 +233,11 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.micasupply.ca/used-iphone-17-wholesale.html"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.micasupply.ca/zh/used-iphone-17-wholesale.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.micasupply.ca/used-iphone-17-wholesale.html"/>
+  </url>
+  <url>
+    <loc>https://www.micasupply.ca/zh/used-iphone-supplier-hong-kong.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.micasupply.ca/used-iphone-supplier-hong-kong.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.micasupply.ca/zh/used-iphone-supplier-hong-kong.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.micasupply.ca/used-iphone-supplier-hong-kong.html"/>
   </url>
 </urlset>

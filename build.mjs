@@ -319,7 +319,7 @@ function bySeries(a, b) {
   return num(b) - num(a) || a.localeCompare(b);
 }
 
-// Search landing pages: one page per buyer search (series, grade, locked, Hong Kong visit).
+// Search landing pages: one page per buyer search (series, grade, locked, Hong Kong visit, bulk, supplier).
 // Each has a page in src/pages and src/pages/zh; `filter` picks its rows from the stock.
 const gradeOf = (i) => (i.condition || '').toLowerCase();
 const LANDINGS = [
@@ -332,6 +332,8 @@ const LANDINGS = [
   { file: 'grade-b-c-used-iphones.html', filter: (i) => ['b', 'c'].includes(gradeOf(i)), en: 'Grade B & C', zh: 'B / C 级' },
   { file: 'locked-iphones-wholesale.html', filter: (i) => /\blocked\b/i.test(`${i.name} ${i.description}`), en: 'Locked & activated', zh: '有锁 / 已激活' },
   { file: 'hong-kong-iphone-wholesale.html', filter: () => true, en: 'Visit us in Hong Kong', zh: '香港上门看货' },
+  { file: 'bulk-used-iphones.html', filter: () => true, en: 'Buying in bulk', zh: '批量采购' },
+  { file: 'used-iphone-supplier-hong-kong.html', filter: () => true, en: 'Checking a supplier', zh: '核实供应商' },
 ];
 const landing = (file) => LANDINGS.find((l) => l.file === file);
 const priceNum = (i) => Number(String(i.price || '').replace(/[$,\s]/g, '')) || null;
