@@ -68,7 +68,7 @@ async function fetchStock() {
 // LinkedIn company page URL. Empty hides the icon in the footer; paste the page link here and rebuild.
 const LINKEDIN = 'https://www.linkedin.com/company/mica-supply-ltd/';
 const SERIES_PAGES = ['used-iphone-17-wholesale.html', 'used-iphone-16-wholesale.html', 'used-iphone-15-wholesale.html', 'used-iphone-14-wholesale.html', 'used-iphone-12-13-wholesale.html'];
-const SERIES_ART = { 'used-iphone-17-wholesale.html': '17pro-orange', 'used-iphone-16-wholesale.html': '16-teal', 'used-iphone-15-wholesale.html': '15pro-natural', 'used-iphone-14-wholesale.html': '14-purple', 'used-iphone-12-13-wholesale.html': '13-midnight' };
+const SERIES_ART = { 'used-iphone-17-wholesale.html': '17promax-orange', 'used-iphone-16-wholesale.html': '16pro-desert', 'used-iphone-15-wholesale.html': '15-pink', 'used-iphone-14-wholesale.html': '14-purple', 'used-iphone-12-13-wholesale.html': '13-midnight' };
 
 const T = {
   en: {

@@ -589,36 +589,34 @@ html:not(.dark) .cta .btn.whatsapp { background: #25d366; border-color: #25d366;
   .foot-qr { display: none; }
 }
 
-/* Drawn phones (src/devices.mjs): hero lineup, live inventory cards */
+/* Phone images (src/devices.mjs): hero lineup, live inventory cards */
 .device { display: block; width: 100%; height: auto; }
 .hero-art { position: relative; min-width: 0; }
-.lineup { display: flex; justify-content: center; align-items: flex-end; perspective: 1600px; padding: 20px 0 90px; pointer-events: none; }
-.lineup span { position: relative; display: block; flex: none; width: 128px; margin-left: -52px; transform-style: preserve-3d;
-  transform: rotateY(-26deg) translateZ(calc(var(--i) * 12px)); filter: drop-shadow(-12px 22px 22px rgb(0 0 0 / .18));
-  -webkit-box-reflect: below 4px linear-gradient(transparent 74%, rgb(0 0 0 / .16));
-  animation: rise 1s var(--ease) both; animation-delay: calc(.1s + var(--i) * .06s); }
+.lineup { display: flex; justify-content: center; align-items: flex-end; perspective: 1600px; padding: 20px 0 90px; }
+.lineup span { position: relative; display: block; flex: none; width: 146px; margin-left: -52px; z-index: var(--i);
+  transform: rotateY(-24deg) scale(calc(.86 + var(--i) * .035)); transform-origin: bottom center;
+  filter: drop-shadow(-12px 22px 22px rgb(0 0 0 / .2));
+  -webkit-box-reflect: below 2px linear-gradient(transparent 76%, rgb(0 0 0 / .16));
+  animation: rise 1s var(--ease) both; animation-delay: calc(.1s + var(--i) * .07s); }
 .lineup span:first-child { margin-left: 0; }
-.lineup span:nth-child(odd) { margin-bottom: 18px; }
-.lineup i { position: absolute; top: 1.4%; bottom: 1.4%; right: 1%; width: 8px; border-radius: 5px; background: linear-gradient(var(--edge), color-mix(in srgb, var(--edge) 65%, #000)); transform-origin: right; transform: rotateY(90deg); }
-html.dark .lineup span { filter: drop-shadow(-12px 22px 26px rgb(0 0 0 / .65)); -webkit-box-reflect: below 4px linear-gradient(transparent 74%, rgb(255 255 255 / .1)); }
-@keyframes rise { from { opacity: 0; transform: rotateY(-26deg) translateZ(calc(var(--i) * 12px)) translateY(28px); } }
+html.dark .lineup span { filter: drop-shadow(-12px 22px 26px rgb(0 0 0 / .7)); -webkit-box-reflect: below 2px linear-gradient(transparent 76%, rgb(255 255 255 / .08)); }
+@keyframes rise { from { opacity: 0; translate: 0 28px; } }
 .live-strip { margin-top: 40px; }
 .live-note { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; }
 .series-cards { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 14px; }
 .series-card { display: flex; flex-direction: column; gap: 18px; padding: 24px 20px 20px; overflow: hidden; }
-.series-card .device, .series-card .hw-art { width: 62px; height: 128px; margin: 0 auto; transform: rotate(-8deg); transition: transform .5s var(--ease); filter: drop-shadow(0 12px 14px rgb(0 0 0 / .16)); }
+.series-card .device, .series-card .hw-art { width: auto; height: 128px; margin: 0 auto; transform: rotate(-8deg); transition: transform .5s var(--ease); filter: drop-shadow(0 12px 14px rgb(0 0 0 / .16)); }
 .series-card .hw-art { display: grid; place-items: center; width: 96px; transform: none; filter: none; color: var(--muted-fg); }
 .series-card .hw-art .icon { width: 52px; height: 52px; stroke-width: 1.2; }
 .series-card:hover .device { transform: rotate(0) translateY(-4px); }
 .series-card strong { display: block; font-size: 16.5px; font-weight: 600; }
 .series-card .muted { display: inline-flex; align-items: center; gap: 7px; font-size: 14px; margin-top: 2px; }
-@media (max-width: 1100px) { .series-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); } .lineup span { width: 104px; margin-left: -42px; } }
+@media (max-width: 1100px) { .series-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); } .lineup span { width: 104px; margin-left: -38px; } }
 @media (max-width: 600px) {
   .series-cards { grid-template-columns: 1fr 1fr; }
   .lineup { padding: 0 0 60px; }
-  .lineup span { width: 66px; margin-left: -26px; }
-  .lineup span:nth-child(odd) { margin-bottom: 10px; }
-}
+  .lineup span { width: 70px; margin-left: -24px; }
+  }
 .hero .wrap { position: relative; z-index: 1; }
 
 /* Quote bar on desktop: bottom left, clear of the hero panel and the WhatsApp button; page gets room below the last row */
