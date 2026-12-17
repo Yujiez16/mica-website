@@ -4,6 +4,7 @@
 // No dependencies. Vercel serves the generated files as they are.
 
 import { readFileSync, writeFileSync, readdirSync, existsSync, mkdirSync } from 'node:fs';
+import { phone, lineup } from './src/devices.mjs';
 
 const SITE = 'https://www.micasupply.ca';
 // Minimum order per model shown on the site. Change here, then rebuild.
@@ -63,12 +64,29 @@ async function fetchStock() {
 
 // ---------- rendering ----------
 
+// The five series pages, newest first: home page cards and the footer's Stock column. Each gets a drawn phone in its colours.
+// LinkedIn company page URL. Empty hides the icon in the footer; paste the page link here and rebuild.
+const LINKEDIN = 'https://www.linkedin.com/company/mica-supply-ltd/';
+const SERIES_PAGES = ['used-iphone-17-wholesale.html', 'used-iphone-16-wholesale.html', 'used-iphone-15-wholesale.html', 'used-iphone-14-wholesale.html', 'used-iphone-12-13-wholesale.html'];
+const SERIES_ART = { 'used-iphone-17-wholesale.html': '17pro-orange', 'used-iphone-16-wholesale.html': '16-teal', 'used-iphone-15-wholesale.html': '15pro-natural', 'used-iphone-14-wholesale.html': '14-purple', 'used-iphone-12-13-wholesale.html': '13-midnight' };
+
 const T = {
   en: {
     lang: 'en',
     prefix: '/',
     nav: [['products.html', 'Stock'], ['hardware.html', 'Hardware'], ['about.html', 'About'], ['faq.html', 'FAQ'], ['contact.html', 'Contact'], ['contact.html?type=sell', 'Sell to us']],
     footer: [['/compliance.html', 'Compliance'], ['/privacy.html', 'Privacy'], ['/terms.html', 'Terms']],
+    foot: {
+      cols: [
+        ['Stock', [...SERIES_PAGES.map((f) => [f, null]), ['hardware.html', 'Enterprise hardware'], ['products.html', 'Full stock list']]],
+        ['Buying', [['contact.html', 'Get a quote'], ['contact.html?type=sell', 'Sell to us'], ['about.html#grading', 'Grading'], ['hong-kong-iphone-wholesale.html', 'Visit our office'], ['faq.html', 'FAQ'], ['/stock.csv', 'Stock list (CSV)']]],
+        ['Company', [['about.html', 'About'], ['compliance.html', 'Export compliance'], ['privacy.html', 'Privacy'], ['terms.html', 'Terms']]],
+      ],
+      hk: 'Hong Kong office', hkV: 'Kwun Tong, Kowloon', hours: 'Mon–Sat 12:00–19:00 HKT, visits by appointment',
+      ca: 'Registered office', caV: 'Vancouver, BC, Canada',
+      qr: 'Scan to chat on WhatsApp',
+    },
+    seriesFrom: (n, p) => `${n} model${n === 1 ? '' : 's'}${p ? ` · from ${p}` : ''}`,
     quote: 'Get a quote',
     theme: 'Switch light or dark',
     th: ['Model', 'Condition', 'Details', 'Availability', 'Ref. price (USD)'],
@@ -101,6 +119,17 @@ const T = {
     prefix: '/zh/',
     nav: [['products.html', '库存'], ['hardware.html', '企业硬件'], ['about.html', '关于我们'], ['faq.html', '常见问题'], ['contact.html', '联系'], ['contact.html?type=sell', '卖货给我们']],
     footer: [['/zh/compliance.html', '出口合规'], ['/zh/privacy.html', '隐私政策'], ['/zh/terms.html', '服务条款']],
+    foot: {
+      cols: [
+        ['库存', [...SERIES_PAGES.map((f) => [f, null]), ['hardware.html', '企业硬件'], ['products.html', '全部库存']]],
+        ['采购', [['contact.html', '获取报价'], ['contact.html?type=sell', '卖货给我们'], ['about.html#grading', '成色标准'], ['hong-kong-iphone-wholesale.html', '到香港看货'], ['faq.html', '常见问题'], ['/stock.csv', '库存表（CSV）']]],
+        ['公司', [['about.html', '关于我们'], ['compliance.html', '出口合规'], ['privacy.html', '隐私政策'], ['terms.html', '服务条款']]],
+      ],
+      hk: '香港办公室', hkV: '九龙观塘', hours: '周一至周六 12:00–19:00 HKT，可预约看货',
+      ca: '公司注册地', caV: '加拿大 BC 省温哥华',
+      qr: '扫码用 WhatsApp 联系',
+    },
+    seriesFrom: (n, p) => `${n} 个型号${p ? ` · ${p} 起` : ''}`,
     quote: '获取报价',
     theme: '切换浅色/深色',
     th: ['型号', '成色', '说明', '供货', '参考价（美元）'],
@@ -149,6 +178,8 @@ const ICONS = {
   clock: '<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
   globe: '<circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/>',
   check: '<circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/>',
+  linkedin: '<path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/>',
+  pin: '<path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/>',
   mail: '<rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>',
   pin: '<path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/>',
   chevron: '<path d="m6 9 6 6 6-6"/>',
@@ -361,6 +392,34 @@ function inventoryPanel(stock, t) {
 </div>`;
 }
 
+// Home page live inventory: one card per series page (drawn phone, live model count, lowest price), then hardware.
+function seriesCards(stock, t) {
+  const phones = select(stock, ['phone', 'tablet']);
+  const card = (href, art, name, items) => {
+    const prices = items.map(priceNum).filter(Boolean);
+    const on = items.some((i) => isAvailable(i.availability));
+    return `<a class="card hover series-card" href="${href}">${art}<span><strong>${esc(name)}</strong><span class="muted"><span class="dot ${on ? 'on' : 'warn'}"></span>${t.seriesFrom(items.length, prices.length ? usd(Math.min(...prices)) : '')}</span></span></a>`;
+  };
+  const cards = SERIES_PAGES.map((f) => card(t.prefix + f, phone(SERIES_ART[f]), landing(f)[t.lang], phones.filter(landing(f).filter)));
+  cards.push(card(`${t.prefix}hardware.html`, `<span class="hw-art">${icon('cpu')}</span>`, t.cats.hardware, stock.filter((i) => !isMobile(i))));
+  return `<div class="series-cards">${cards.join('')}</div>`;
+}
+
+// Footer link columns and the contact block. Links are relative to the language folder unless they start with "/".
+function footerCols(t) {
+  const href = (h) => (h.startsWith('/') ? h : t.prefix + h);
+  const cols = t.foot.cols.map(([head, links]) => `<div class="foot-col"><h2>${head}</h2><ul>${links.map(([h, label]) => `<li><a href="${href(h)}">${esc(label || landing(h)[t.lang])}</a></li>`).join('')}</ul></div>`).join('');
+  const f = t.foot;
+  const contact = `<div class="foot-col foot-contact"><h2>MICA Supply LTD.</h2><ul>
+<li>${icon('pin')}<span>${f.hk}<br><span class="muted">${f.hkV}</span><br><span class="muted">${f.hours}</span></span></li>
+<li>${icon('building')}<span>${f.ca}<br><span class="muted">${f.caV}</span></span></li>
+<li>${icon('message')}<a href="https://wa.me/17788758392">WhatsApp +1 778-875-8392</a></li>
+<li>${icon('mail')}<a href="mailto:sales@micasupply.ca">sales@micasupply.ca</a></li>
+${LINKEDIN ? `<li>${icon('linkedin')}<a href="${LINKEDIN}" rel="me">LinkedIn</a></li>` : ''}
+</ul></div>`;
+  return cols + contact;
+}
+
 function itemListLd(items, url) {
   return {
     '@context': 'https://schema.org',
@@ -403,6 +462,7 @@ const ORG_LD = {
     openingHoursSpecification: { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], opens: '12:00', closes: '19:00' },
   },
   areaServed: ['Hong Kong', 'United Arab Emirates', 'Southeast Asia', 'Europe', 'North America'],
+  ...(LINKEDIN ? { sameAs: [LINKEDIN] } : {}),
   contactPoint: { '@type': 'ContactPoint', contactType: 'sales', email: 'sales@micasupply.ca', telephone: '+1-778-875-8392', availableLanguage: ['English', 'Chinese'] },
 };
 
@@ -426,6 +486,8 @@ function page(lang, file, layout, stock) {
     .replace(/\{\{icon (\w+)\}\}/g, (_, name) => icon(name, name === 'arrow' ? 'arrow' : ''))
     .replace(/\{\{grade ([abc])\}\}/g, (_, g) => gradeArt(g))
     .replace(/\{\{inventory\}\}/g, () => inventoryPanel(stock, t))
+    .replace(/\{\{lineup\}\}/g, () => lineup())
+    .replace(/\{\{series\}\}/g, () => seriesCards(stock, t))
     .replace(/\{\{map\}\}/g, () => worldMap())
     .replace(/\{\{trust\}\}/g, () => trustBar(t))
     .replace(/\{\{trust sell\}\}/g, () => trustBar(t, true))
@@ -482,6 +544,8 @@ function page(lang, file, layout, stock) {
     quotebar: quoteBar(t),
     nav: t.nav.map(([h, label]) => `<a href="${t.prefix}${h}"${h === file ? ' aria-current="page"' : ''}>${label}</a>`).join(''),
     footer: t.footer.map(([h, label]) => `<a href="${h}">${label}</a>`).join(''),
+    footcols: footerCols(t),
+    't.qr': t.foot.qr,
     langswitch: langLink('en', 'EN') + langLink('zh', '中文'),
     ld: ld.map((o) => `<script type="application/ld+json">${JSON.stringify(o)}</script>`).join('\n'),
     content: html.trim(),

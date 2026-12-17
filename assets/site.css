@@ -263,8 +263,6 @@ textarea { min-height: 120px; resize: vertical; }
 
 /* Footer */
 footer.site { border-top: 1px solid var(--border); padding: 44px 0 100px; font-size: 15px; color: var(--muted-fg); }
-footer.site .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; }
-footer.site nav { display: flex; flex-wrap: wrap; gap: 20px; }
 footer.site a:hover { color: var(--fg); }
 
 /* Links that must not be missed */
@@ -408,7 +406,6 @@ body { padding-bottom: var(--cookie-h, 0px); }
   .cta { padding: 32px 24px; }
   th, td { padding: 12px; }
   .stat-num { font-size: 30px; }
-  footer.site .wrap { padding-right: 72px; }
 }
 
 /* after-send panel on contact */
@@ -568,9 +565,60 @@ html:not(.dark) .cta .btn.whatsapp { background: #25d366; border-color: #25d366;
 .brand .caps { display: flex; flex-direction: column; line-height: 1; gap: 4px; }
 .brand .caps b { font-size: 19px; font-weight: 600; letter-spacing: .22em; margin-right: -.22em; }
 .brand .caps span { font-size: 9.5px; font-weight: 500; letter-spacing: .5em; color: var(--muted-fg); }
-.foot-brand { display: flex; flex-direction: column; gap: 14px; }
+
+/* Footer: brand + WhatsApp QR, link columns, company block */
+.foot-top { display: grid; grid-template-columns: 1.1fr repeat(3, minmax(0, .8fr)) 1.5fr; gap: 40px; }
+.foot-brand { display: flex; flex-direction: column; gap: 22px; }
 .foot-brand .brand { color: var(--fg); opacity: .9; }
-footer.site .wrap { align-items: flex-end; }
+.foot-qr { display: flex; flex-direction: column; gap: 8px; width: 112px; font-size: 13px; line-height: 1.35; }
+.foot-qr img { width: 112px; height: 112px; padding: 8px; background: #fff; border: 1px solid var(--border); border-radius: 12px; }
+.foot-col h2 { margin: 0 0 14px; font-size: 14px; font-weight: 600; color: var(--fg); letter-spacing: 0; }
+.foot-col ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.foot-col a { transition: color .2s; }
+.foot-contact li { display: flex; gap: 10px; align-items: flex-start; line-height: 1.45; }
+.foot-contact .icon { width: 16px; height: 16px; flex: none; margin-top: 3px; }
+.foot-contact .muted { font-size: 14px; }
+.foot-bottom { margin-top: 44px; padding-top: 20px; border-top: 1px solid var(--border); font-size: 14px; }
+@media (max-width: 1100px) {
+  .foot-top { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .foot-brand { grid-column: 1 / -1; flex-direction: row; align-items: center; justify-content: space-between; }
+  .foot-contact { grid-column: 1 / -1; }
+}
+@media (max-width: 600px) {
+  .foot-top { grid-template-columns: 1fr 1fr; gap: 32px 20px; }
+  .foot-qr { display: none; }
+}
+
+/* Drawn phones (src/devices.mjs): hero lineup, live inventory cards */
+.device { display: block; width: 100%; height: auto; }
+.hero-art { position: relative; min-width: 0; }
+.lineup { display: flex; justify-content: center; align-items: flex-end; perspective: 1600px; padding: 20px 0 90px; pointer-events: none; }
+.lineup span { position: relative; display: block; flex: none; width: 128px; margin-left: -52px; transform-style: preserve-3d;
+  transform: rotateY(-26deg) translateZ(calc(var(--i) * 12px)); filter: drop-shadow(-12px 22px 22px rgb(0 0 0 / .18));
+  -webkit-box-reflect: below 4px linear-gradient(transparent 74%, rgb(0 0 0 / .16));
+  animation: rise 1s var(--ease) both; animation-delay: calc(.1s + var(--i) * .06s); }
+.lineup span:first-child { margin-left: 0; }
+.lineup span:nth-child(odd) { margin-bottom: 18px; }
+.lineup i { position: absolute; top: 1.4%; bottom: 1.4%; right: 1%; width: 8px; border-radius: 5px; background: linear-gradient(var(--edge), color-mix(in srgb, var(--edge) 65%, #000)); transform-origin: right; transform: rotateY(90deg); }
+html.dark .lineup span { filter: drop-shadow(-12px 22px 26px rgb(0 0 0 / .65)); -webkit-box-reflect: below 4px linear-gradient(transparent 74%, rgb(255 255 255 / .1)); }
+@keyframes rise { from { opacity: 0; transform: rotateY(-26deg) translateZ(calc(var(--i) * 12px)) translateY(28px); } }
+.live-strip { margin-top: 40px; }
+.live-note { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; }
+.series-cards { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 14px; }
+.series-card { display: flex; flex-direction: column; gap: 18px; padding: 24px 20px 20px; overflow: hidden; }
+.series-card .device, .series-card .hw-art { width: 62px; height: 128px; margin: 0 auto; transform: rotate(-8deg); transition: transform .5s var(--ease); filter: drop-shadow(0 12px 14px rgb(0 0 0 / .16)); }
+.series-card .hw-art { display: grid; place-items: center; width: 96px; transform: none; filter: none; color: var(--muted-fg); }
+.series-card .hw-art .icon { width: 52px; height: 52px; stroke-width: 1.2; }
+.series-card:hover .device { transform: rotate(0) translateY(-4px); }
+.series-card strong { display: block; font-size: 16.5px; font-weight: 600; }
+.series-card .muted { display: inline-flex; align-items: center; gap: 7px; font-size: 14px; margin-top: 2px; }
+@media (max-width: 1100px) { .series-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); } .lineup span { width: 104px; margin-left: -42px; } }
+@media (max-width: 600px) {
+  .series-cards { grid-template-columns: 1fr 1fr; }
+  .lineup { padding: 0 0 60px; }
+  .lineup span { width: 66px; margin-left: -26px; }
+  .lineup span:nth-child(odd) { margin-bottom: 10px; }
+}
 .hero .wrap { position: relative; z-index: 1; }
 
 /* Quote bar on desktop: bottom left, clear of the hero panel and the WhatsApp button; page gets room below the last row */
