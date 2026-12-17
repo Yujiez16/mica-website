@@ -68,6 +68,8 @@ async function fetchStock() {
 // LinkedIn company page URL. Empty hides the icon in the footer; paste the page link here and rebuild.
 const LINKEDIN = 'https://www.linkedin.com/company/mica-supply-ltd/';
 const SERIES_PAGES = ['used-iphone-17-wholesale.html', 'used-iphone-16-wholesale.html', 'used-iphone-15-wholesale.html', 'used-iphone-14-wholesale.html', 'used-iphone-12-13-wholesale.html'];
+// Phone image per series name in the stock (group rows on stock tables).
+const SERIES_IMG = { 'iPhone 17 series': '17promax-orange', 'iPhone 16 series': '16pro-desert', 'iPhone 15 series': '15-pink', 'iPhone 14 series': '14-purple', 'iPhone 13 series': '13-midnight' };
 const SERIES_ART = { 'used-iphone-17-wholesale.html': '17promax-orange', 'used-iphone-16-wholesale.html': '16pro-desert', 'used-iphone-15-wholesale.html': '15-pink', 'used-iphone-14-wholesale.html': '14-purple', 'used-iphone-12-13-wholesale.html': '13-midnight' };
 
 const T = {
@@ -266,7 +268,7 @@ function stockTable(items, t, opts) {
   let last = null;
   const rows = items.map((i) => {
     const g = group(i);
-    const head = opts.tabs === 'series' && g !== last ? `<tr class="grp" data-group="${g}"><td colspan="${cols}">${esc(label(g, i))}</td></tr>\n` : '';
+    const head = opts.tabs === 'series' && g !== last ? `<tr class="grp" data-group="${g}"><td colspan="${cols}">${SERIES_IMG[series(i)] ? phone(SERIES_IMG[series(i)]) : ''}${esc(label(g, i))}</td></tr>\n` : '';
     last = g;
     const cond = condition(i.condition)[0];
     const avail = i.availability || 'On request';
@@ -482,7 +484,9 @@ function page(lang, file, layout, stock) {
   if (meta.description.length > 160) console.warn(`warning: ${lang}/${file} description is ${meta.description.length} characters (keep to 160)`);
 
   let n = 0;
-  const html = body
+  // Series pages show their phone beside the heading.
+  const art = SERIES_ART[file] ? `<div class="page-head has-art">\n<div class="head-art" data-reveal style="--d:.1s">${phone(SERIES_ART[file], { eager: true })}</div>` : null;
+  const html = (art ? body.replace('<div class="page-head">', art) : body)
     .replace(/\{\{icon (\w+)\}\}/g, (_, name) => icon(name, name === 'arrow' ? 'arrow' : ''))
     .replace(/\{\{grade ([abc])\}\}/g, (_, g) => gradeArt(g))
     .replace(/\{\{inventory\}\}/g, () => inventoryPanel(stock, t))
@@ -545,6 +549,8 @@ function page(lang, file, layout, stock) {
     nav: t.nav.map(([h, label]) => `<a href="${t.prefix}${h}"${h === file ? ' aria-current="page"' : ''}>${label}</a>`).join(''),
     footer: t.footer.map(([h, label]) => `<a href="${h}">${label}</a>`).join(''),
     footcols: footerCols(t),
+    // Link previews: home and stock show the lineup, series pages their phone (images/og, made by scripts/og.mjs).
+    ogimage: `${SITE}/images/${['index.html', 'products.html'].includes(file) ? `og/home-${lang}.jpg` : SERIES_ART[file] ? `og/${file.replace('used-', '').replace('-wholesale.html', '')}-${lang}.jpg` : 'og.png'}`,
     't.qr': t.foot.qr,
     langswitch: langLink('en', 'EN') + langLink('zh', '中文'),
     ld: ld.map((o) => `<script type="application/ld+json">${JSON.stringify(o)}</script>`).join('\n'),

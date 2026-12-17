@@ -119,6 +119,12 @@ p { margin: 0 0 14px; }
 .muted { color: var(--muted-fg); }
 .page-head { padding: 72px 0 32px; }
 .page-head .lead { margin-bottom: 0; }
+.page-head.has-art { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 56px; align-items: start; }
+.page-head.has-art > * { grid-column: 1; }
+.page-head.has-art > .head-art { grid-column: 2; grid-row: 1 / span 3; align-self: center; }
+.head-art .device { width: auto; height: 240px; transform: rotate(-8deg); filter: drop-shadow(-10px 22px 24px rgb(0 0 0 / .2)); }
+html.dark .head-art .device { filter: drop-shadow(-10px 22px 28px rgb(0 0 0 / .7)); }
+@media (max-width: 760px) { .page-head.has-art { column-gap: 20px; } .head-art .device { height: 130px; } }
 
 .card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); }
 .card.pad { padding: 28px; }
@@ -507,6 +513,7 @@ html.dark .badge.g-new { background: rgb(120 200 150 / .1); color: #b3dcc2; }
 /* Stock table: model first, capacity and grade lighter; series header rows; quiet Add */
 td.model .m-base { font-weight: 600; }
 td.model .m-var { font-weight: 400; color: var(--muted-fg); }
+tr.grp .device { display: inline-block; width: auto; height: 26px; margin: -6px 10px -8px 0; vertical-align: middle; }
 tr.grp td { padding: 9px 16px; font-size: 12.5px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted-fg); background: color-mix(in srgb, var(--muted) 55%, transparent); border-bottom: 1px solid var(--border); }
 td.price { color: var(--fg); font-weight: 500; }
 .btn.add:not([aria-pressed="true"]) { background: transparent; border-color: transparent; box-shadow: none; color: var(--muted-fg); }
