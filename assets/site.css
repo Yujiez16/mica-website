@@ -281,9 +281,7 @@ a.more:hover .icon { transform: translateX(3px); }
 /* Stock toolbar, terms, trust bar */
 .toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
 .toolbar .tabs { margin: 0; }
-.toolbar .btn.ghost { margin-left: auto; }
-.toolbar [data-copylist] { margin-left: auto; }
-.toolbar [data-copylist] + .btn.ghost { margin-left: 0; }
+.toolbar .tool-end { display: flex; align-items: center; gap: 12px; margin-left: auto; }
 .toolbar .btn.ghost .icon { width: 16px; height: 16px; }
 .terms { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px; }
 .terms span { padding: 6px 14px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-size: 14.5px; font-weight: 550; }

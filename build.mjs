@@ -290,7 +290,7 @@ function stockTable(items, t, opts) {
   const search = long ? `<label class="search">${icon('search')}<input type="search" data-search="${id}" placeholder="${t.search}" aria-label="${t.search}"></label>` : '';
   // Copies the rows in view as a plain English price list for WhatsApp (site.js).
   const copy = long && opts.tabs === 'series' ? `<button type="button" class="btn sm" data-copylist="${id}" data-moq="${MOQ}" data-done="${t.copied}">${t.copy}</button>` : '';
-  const toolbar = `<div class="toolbar">${search}${tabs}${copy}<a class="btn sm ghost" href="/stock.csv" download data-track="csv_download">${icon('file')}${t.csv}</a></div>`;
+  const toolbar = `<div class="toolbar">${search}${tabs}<div class="tool-end">${copy}<a class="btn sm ghost" href="/stock.csv" download data-track="csv_download">${icon('file')}${t.csv}</a></div></div>`;
   const after = long ? `<p class="no-match" data-none="${id}" hidden>${t.noMatch}</p><div class="more-rows" data-more="${id}" hidden><button type="button" class="btn sm">${t.more}</button></div>` : '';
   const terms = opts.terms ? `<div class="terms">${t.terms.map((x) => `<span>${x}</span>`).join('')}</div>` : '';
   return `${terms}${toolbar}<div class="card table-card"><div class="table-scroll"><table id="${id}" class="stock"${long ? ' data-limit' : ''}>
@@ -327,9 +327,11 @@ function bySeries(a, b) {
   return num(b) - num(a) || a.localeCompare(b);
 }
 
-// Search landing pages: one page per buyer search (series, grade, locked, Hong Kong visit, bulk, supplier).
+// Search landing pages: one page per buyer search (series, grade, locked, Hong Kong visit, bulk, supplier, region).
 // Each has a page in src/pages and src/pages/zh; `filter` picks its rows from the stock.
 const gradeOf = (i) => (i.condition || '').toLowerCase();
+const isLocked = (i) => /\blocked\b/i.test(`${i.name} ${i.description}`);
+const seriesNo = (i) => Number(/^iPhone\s+(\d+)/i.exec(i.name)?.[1]) || 0;
 const LANDINGS = [
   { file: 'used-iphone-17-wholesale.html', filter: (i) => ['iPhone 17 series', 'iPhone Air'].includes(series(i)), en: 'iPhone 17 & Air', zh: 'iPhone 17 / Air' },
   { file: 'used-iphone-16-wholesale.html', filter: (i) => series(i) === 'iPhone 16 series', en: 'iPhone 16', zh: 'iPhone 16' },
@@ -338,10 +340,15 @@ const LANDINGS = [
   { file: 'used-iphone-12-13-wholesale.html', filter: (i) => ['iPhone 12 series', 'iPhone 13 series'].includes(series(i)), en: 'iPhone 12 & 13', zh: 'iPhone 12 / 13' },
   { file: 'grade-a-used-iphones.html', filter: (i) => ['a', 'a+', 'aplus'].includes(gradeOf(i)), en: 'Grade A', zh: 'A 级' },
   { file: 'grade-b-c-used-iphones.html', filter: (i) => ['b', 'c'].includes(gradeOf(i)), en: 'Grade B & C', zh: 'B / C 级' },
-  { file: 'locked-iphones-wholesale.html', filter: (i) => /\blocked\b/i.test(`${i.name} ${i.description}`), en: 'Locked & activated', zh: '有锁 / 已激活' },
+  { file: 'locked-iphones-wholesale.html', filter: isLocked, en: 'Locked & activated', zh: '有锁 / 已激活' },
   { file: 'hong-kong-iphone-wholesale.html', filter: () => true, en: 'Visit us in Hong Kong', zh: '香港上门看货' },
   { file: 'bulk-used-iphones.html', filter: () => true, en: 'Buying in bulk', zh: '批量采购' },
   { file: 'used-iphone-supplier-hong-kong.html', filter: () => true, en: 'Checking a supplier', zh: '核实供应商' },
+  // Buyer regions. Import rules on these pages were checked in December 2026.
+  { file: 'used-iphone-wholesale-dubai.html', filter: () => true, en: 'Dubai & UAE', zh: '迪拜 / 阿联酋' },
+  { file: 'used-iphone-wholesale-africa.html', filter: (i) => seriesNo(i) >= 12 && seriesNo(i) <= 15, en: 'Africa', zh: '非洲' },
+  { file: 'uk-used-iphone-wholesale-nigeria.html', filter: (i) => seriesNo(i) >= 12 && seriesNo(i) <= 16, en: 'Nigeria', zh: '尼日利亚' },
+  { file: 'ex-uk-iphone-wholesale-kenya.html', filter: (i) => seriesNo(i) >= 12 && seriesNo(i) <= 15 && !isLocked(i), en: 'Kenya', zh: '肯尼亚' },
 ];
 const landing = (file) => LANDINGS.find((l) => l.file === file);
 const priceNum = (i) => Number(String(i.price || '').replace(/[$,\s]/g, '')) || null;
@@ -560,7 +567,7 @@ function page(lang, file, layout, stock) {
     footer: t.footer.map(([h, label]) => `<a href="${h}">${label}</a>`).join(''),
     footcols: footerCols(t),
     // Link previews: home and stock show the lineup, series pages their phone (images/og, made by scripts/og.mjs).
-    ogimage: `${SITE}/images/${['index.html', 'products.html', 'bulk-used-iphones.html', 'used-iphone-supplier-hong-kong.html'].includes(file) ? `og/home-${lang}.jpg` : SERIES_ART[file] ? `og/${file.replace('used-', '').replace('-wholesale.html', '')}-${lang}.jpg` : 'og.png'}`,
+    ogimage: `${SITE}/images/${['index.html', 'products.html', 'bulk-used-iphones.html', 'used-iphone-supplier-hong-kong.html', 'used-iphone-wholesale-dubai.html', 'used-iphone-wholesale-africa.html', 'uk-used-iphone-wholesale-nigeria.html', 'ex-uk-iphone-wholesale-kenya.html'].includes(file) ? `og/home-${lang}.jpg` : SERIES_ART[file] ? `og/${file.replace('used-', '').replace('-wholesale.html', '')}-${lang}.jpg` : 'og.png'}`,
     't.qr': t.foot.qr,
     langswitch: langLink('en', 'EN') + langLink('zh', '中文'),
     ld: ld.map((o) => `<script type="application/ld+json">${JSON.stringify(o)}</script>`).join('\n'),
