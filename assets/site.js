@@ -34,6 +34,7 @@
       var words = state.q.toLowerCase().split(/\s+/).filter(Boolean), n = 0;
       rows.forEach(function (r) {
         var match = (state.group === 'all' || r.dataset.group === state.group) && words.every(function (w) { return r.dataset.text.indexOf(w) !== -1; });
+        r.dataset.match = match ? '1' : '';
         var show = match && n < state.limit;
         if (match) n++;
         r.hidden = !show;
@@ -53,6 +54,32 @@
     if (search) search.addEventListener('input', function () { state.q = search.value.trim(); state.limit = step; apply(false); });
     if (more) more.querySelector('button').addEventListener('click', function () { state.limit += step * 3; apply(true); });
     apply(false);
+
+    // Copy the rows in view (tab + search, not only the first screen) as an English price list for WhatsApp.
+    // Once the Sheet has quantities, only rows with units are listed.
+    var copy = document.querySelector('[data-copylist="' + table.id + '"]');
+    if (copy) copy.addEventListener('click', function () {
+      var cell = function (r, c) { var td = r.querySelector('td.' + c); return td ? td.textContent.trim() : ''; };
+      var units = function (r) { return parseInt(cell(r, 'qty').replace(/,/g, ''), 10) > 0; };
+      var hasQty = rows.some(units);
+      var picked = rows.filter(function (r) { return r.dataset.match && (!hasQty || units(r)); });
+      if (!picked.length) return;
+      var date = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Hong_Kong' });
+      var lines = [], last = null;
+      picked.forEach(function (r) {
+        if (last !== null && r.dataset.group !== last) lines.push('');
+        last = r.dataset.group;
+        var price = cell(r, 'price');
+        lines.push(cell(r, 'model') + ': ' + (/^\$/.test(price) ? price : 'ask for price') + (hasQty ? ' x ' + cell(r, 'qty') + ' pcs' : ''));
+      });
+      var text = ['MICA Supply | Hong Kong | ' + date, 'USD per pc, unlocked unless marked Locked', ''].concat(lines,
+        ['', 'MOQ ' + copy.dataset.moq + ' pcs per model. Prices subject to confirmation.', 'Reply with model, grade and quantity.', 'WhatsApp +1 778 875 8392', 'www.micasupply.ca/products.html']).join('\n');
+      var label = copy.dataset.label || (copy.dataset.label = copy.textContent);
+      var done = function () { copy.textContent = copy.dataset.done; setTimeout(function () { copy.textContent = label; }, 2000); };
+      var legacy = function () { var ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select(); var ok = document.execCommand('copy'); ta.remove(); if (ok) done(); };
+      if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, legacy); else legacy();
+      if (window.gtag) gtag('event', 'copy_price_list', { count: picked.length });
+    });
   });
 
   // Multi-model quote list, kept across pages

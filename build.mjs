@@ -91,7 +91,8 @@ const T = {
     seriesFrom: (n, p) => `${n} model${n === 1 ? '' : 's'}${p ? ` · from ${p}` : ''}`,
     quote: 'Get a quote',
     theme: 'Switch light or dark',
-    th: ['Model', 'Condition', 'Details', 'Availability', 'Ref. price (USD)'],
+    th: ['Model', 'Condition', 'Details', 'Availability', 'Ref. price (USD)', 'Qty (pcs)'],
+    copy: 'Copy price list', copied: 'Copied ✓',
     add: 'Add', added: 'Added', remove: 'Remove',
     sell: 'Sell to us',
     csv: 'Download stock (CSV)',
@@ -134,7 +135,8 @@ const T = {
     seriesFrom: (n, p) => `${n} 个型号${p ? ` · ${p} 起` : ''}`,
     quote: '获取报价',
     theme: '切换浅色/深色',
-    th: ['型号', '成色', '说明', '供货', '参考价（美元）'],
+    th: ['型号', '成色', '说明', '供货', '参考价（美元）', '数量（台）'],
+    copy: '复制英文报价', copied: '已复制 ✓',
     add: '加入询价', added: '已加入', remove: '移除',
     sell: '卖货给我们',
     csv: '下载库存表（CSV）',
@@ -207,6 +209,8 @@ const specValues = (s) => (s || '').split('|').map((p) => p.split(':').slice(1).
 const category = (item) => (item.category || 'other').toLowerCase().trim();
 const isMobile = (item) => ['phone', 'tablet'].includes(category(item));
 const isAvailable = (a) => /avail|volume|stock/i.test(a || '');
+// Optional "qty" column in the Sheet: units ready to ship. Tables show it once any row has one.
+const quantity = (item) => (item.qty || item.quantity || '').trim();
 const brand = (item) => (item.specs.match(/brand\s*:\s*([^|]+)/i)?.[1] || item.name.split(' ')[0]).trim();
 
 // Chinese wording for the short phone descriptions in the Sheet. Longer phrases first.
@@ -262,9 +266,10 @@ function stockTable(items, t, opts) {
     }
   }
   const hasPrice = items.some((i) => i.price);
-  // Series view: newest series first, keeping the Sheet's order inside a series, with a light header row per series.
-  if (opts.tabs === 'series') items = [...items].sort((a, b) => bySeries(series(a), series(b)));
-  const cols = hasPrice ? 6 : 5;
+  // Series view: newest series first, rows with units first, then the Sheet's order, with a light header row per series.
+  if (opts.tabs === 'series') items = [...items].sort((a, b) => bySeries(series(a), series(b)) || (parseInt(quantity(b), 10) > 0) - (parseInt(quantity(a), 10) > 0));
+  const hasQty = items.some(quantity);
+  const cols = 5 + hasPrice + hasQty;
   let last = null;
   const rows = items.map((i) => {
     const g = group(i);
@@ -277,16 +282,19 @@ function stockTable(items, t, opts) {
     // The price cell takes a number ("$195") or a word such as "Quote"; words are translated on Chinese pages.
     const priceText = t.lang === 'zh' && /^(quote|call|on request)$/i.test(i.price || '') ? '询价' : i.price || '–';
     const price = hasPrice ? `<td class="price">${esc(priceText)}</td>` : '';
-    return `${head}<tr id="${slug(i.name)}" data-group="${g}"><td class="model"><a href="contact.html?pn=${encodeURIComponent(i.name)}" data-track="quote_click">${modelName(i.name)}</a></td><td class="cond"><span class="badge ${BADGE[(i.condition || '').toLowerCase()] || 'g-pull'}">${esc(t.conditions[cond] || cond)}</span></td><td class="details${isMobile(i) ? '' : ' mono'}">${esc(details(i, t.lang))}</td><td class="avail"><span><span class="dot ${dot}"></span>${esc(availText)}</span></td>${price}<td class="act"><button type="button" class="btn sm add" data-add="${esc(i.name)}" aria-pressed="false"><span class="off">+ ${t.add}</span><span class="on">✓ ${t.added}</span><span class="rm">✕ ${t.remove}</span></button></td></tr>`;
+    const qty = hasQty ? `<td class="qty${quantity(i) ? '' : ' none'}" data-label="${t.th[5]}">${esc(quantity(i) || '–')}</td>` : '';
+    return `${head}<tr id="${slug(i.name)}" data-group="${g}"><td class="model"><a href="contact.html?pn=${encodeURIComponent(i.name)}" data-track="quote_click">${modelName(i.name)}</a></td><td class="cond"><span class="badge ${BADGE[(i.condition || '').toLowerCase()] || 'g-pull'}">${esc(t.conditions[cond] || cond)}</span></td><td class="details${isMobile(i) ? '' : ' mono'}">${esc(details(i, t.lang))}</td><td class="avail"><span><span class="dot ${dot}"></span>${esc(availText)}</span></td>${qty}${price}<td class="act"><button type="button" class="btn sm add" data-add="${esc(i.name)}" aria-pressed="false"><span class="off">+ ${t.add}</span><span class="on">✓ ${t.added}</span><span class="rm">✕ ${t.remove}</span></button></td></tr>`;
   });
   // Long lists get a search box and a "show more" button (site.js); without JS every row shows.
   const long = opts.tabs && items.length > 12;
   const search = long ? `<label class="search">${icon('search')}<input type="search" data-search="${id}" placeholder="${t.search}" aria-label="${t.search}"></label>` : '';
-  const toolbar = `<div class="toolbar">${search}${tabs}<a class="btn sm ghost" href="/stock.csv" download data-track="csv_download">${icon('file')}${t.csv}</a></div>`;
+  // Copies the rows in view as a plain English price list for WhatsApp (site.js).
+  const copy = long && opts.tabs === 'series' ? `<button type="button" class="btn sm" data-copylist="${id}" data-moq="${MOQ}" data-done="${t.copied}">${t.copy}</button>` : '';
+  const toolbar = `<div class="toolbar">${search}${tabs}${copy}<a class="btn sm ghost" href="/stock.csv" download data-track="csv_download">${icon('file')}${t.csv}</a></div>`;
   const after = long ? `<p class="no-match" data-none="${id}" hidden>${t.noMatch}</p><div class="more-rows" data-more="${id}" hidden><button type="button" class="btn sm">${t.more}</button></div>` : '';
   const terms = opts.terms ? `<div class="terms">${t.terms.map((x) => `<span>${x}</span>`).join('')}</div>` : '';
   return `${terms}${toolbar}<div class="card table-card"><div class="table-scroll"><table id="${id}" class="stock"${long ? ' data-limit' : ''}>
-<thead><tr><th>${t.th[0]}</th><th>${t.th[1]}</th><th class="details">${t.th[2]}</th><th>${t.th[3]}</th>${hasPrice ? `<th>${t.th[4]}</th>` : ''}<th></th></tr></thead>
+<thead><tr><th>${t.th[0]}</th><th>${t.th[1]}</th><th class="details">${t.th[2]}</th><th>${t.th[3]}</th>${hasQty ? `<th>${t.th[5]}</th>` : ''}${hasPrice ? `<th>${t.th[4]}</th>` : ''}<th></th></tr></thead>
 <tbody>
 ${rows.join('\n')}
 </tbody>
@@ -569,6 +577,8 @@ function page(lang, file, layout, stock) {
 if (process.argv.includes('--fetch')) await fetchStock();
 
 const stock = JSON.parse(readFileSync('data/stock.json', 'utf8'));
+// A row with units ready is in stock, so "On request" (or blank) becomes "Available".
+stock.forEach((i) => { if (parseInt(quantity(i), 10) > 0 && /^(on request)?$/i.test(i.availability || '')) i.availability = 'Available'; });
 const layout = readFileSync('src/layout.html', 'utf8');
 mkdirSync('zh', { recursive: true });
 const list = (d) => readdirSync(d).filter((f) => f.endsWith('.html')).sort();
@@ -596,12 +606,13 @@ writeFileSync('stock.json', JSON.stringify(stock.map((i) => ({
   condition: condition(i.condition)[0],
   details: details(i),
   availability: i.availability || 'On request',
+  ...(quantity(i) ? { quantity: quantity(i) } : {}),
   url: `${SITE}/${isMobile(i) ? 'products.html' : 'hardware.html'}#${slug(i.name)}`,
 })), null, 2) + '\n');
 
 const csvCell = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
-writeFileSync('stock.csv', '\ufeff' + [['Model', 'Category', 'Condition', 'Details', 'Availability', 'Ref. price (USD)', 'MOQ'],
-  ...stock.map((i) => [i.name, category(i), condition(i.condition)[0], details(i), i.availability || 'On request', i.price || '', MOQ])]
+writeFileSync('stock.csv', '\ufeff' + [['Model', 'Category', 'Condition', 'Details', 'Availability', 'Ref. price (USD)', 'MOQ', 'Quantity'],
+  ...stock.map((i) => [i.name, category(i), condition(i.condition)[0], details(i), i.availability || 'On request', i.price || '', MOQ, quantity(i)])]
   .map((r) => r.map(csvCell).join(',')).join('\r\n') + '\r\n');
 
 console.log(`built ${pages.length} pages`);
