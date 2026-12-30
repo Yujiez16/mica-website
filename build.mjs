@@ -505,12 +505,12 @@ function page(lang, file, layout, stock) {
 
   let n = 0;
   // Series pages show their phone beside the heading.
-  const art = SERIES_ART[file] ? `<div class="page-head has-art">\n<div class="head-art" data-reveal style="--d:.1s">${phone(SERIES_ART[file], { eager: true })}</div>` : null;
+  const art = SERIES_ART[file] ? `<div class="page-head has-art">\n<div class="head-art" data-reveal style="--d:.1s">${phone(SERIES_ART[file], { lang, eager: true })}</div>` : null;
   const html = (art ? body.replace('<div class="page-head">', art) : body)
     .replace(/\{\{icon (\w+)\}\}/g, (_, name) => icon(name, name === 'arrow' ? 'arrow' : ''))
     .replace(/\{\{grade ([abc])\}\}/g, (_, g) => gradeArt(g))
     .replace(/\{\{inventory\}\}/g, () => inventoryPanel(stock, t))
-    .replace(/\{\{lineup\}\}/g, () => lineup())
+    .replace(/\{\{lineup\}\}/g, () => lineup(lang))
     .replace(/\{\{series\}\}/g, () => seriesCards(stock, t))
     .replace(/\{\{map\}\}/g, () => worldMap())
     .replace(/\{\{trust\}\}/g, () => trustBar(t))
