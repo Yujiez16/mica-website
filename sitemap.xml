@@ -139,10 +139,22 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.micasupply.ca/used-iphone-wholesale-kenya.html"/>
   </url>
   <url>
+    <loc>https://www.micasupply.ca/used-iphone-wholesale-latin-america.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.micasupply.ca/used-iphone-wholesale-latin-america.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.micasupply.ca/zh/used-iphone-wholesale-latin-america.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.micasupply.ca/used-iphone-wholesale-latin-america.html"/>
+  </url>
+  <url>
     <loc>https://www.micasupply.ca/used-iphone-wholesale-nigeria.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.micasupply.ca/used-iphone-wholesale-nigeria.html"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.micasupply.ca/zh/used-iphone-wholesale-nigeria.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.micasupply.ca/used-iphone-wholesale-nigeria.html"/>
+  </url>
+  <url>
+    <loc>https://www.micasupply.ca/used-iphone-wholesale-usa-canada.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.micasupply.ca/used-iphone-wholesale-usa-canada.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.micasupply.ca/zh/used-iphone-wholesale-usa-canada.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.micasupply.ca/used-iphone-wholesale-usa-canada.html"/>
   </url>
   <url>
     <loc>https://www.micasupply.ca/zh/about.html</loc>
@@ -283,9 +295,21 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.micasupply.ca/used-iphone-wholesale-kenya.html"/>
   </url>
   <url>
+    <loc>https://www.micasupply.ca/zh/used-iphone-wholesale-latin-america.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.micasupply.ca/used-iphone-wholesale-latin-america.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.micasupply.ca/zh/used-iphone-wholesale-latin-america.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.micasupply.ca/used-iphone-wholesale-latin-america.html"/>
+  </url>
+  <url>
     <loc>https://www.micasupply.ca/zh/used-iphone-wholesale-nigeria.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.micasupply.ca/used-iphone-wholesale-nigeria.html"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.micasupply.ca/zh/used-iphone-wholesale-nigeria.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.micasupply.ca/used-iphone-wholesale-nigeria.html"/>
+  </url>
+  <url>
+    <loc>https://www.micasupply.ca/zh/used-iphone-wholesale-usa-canada.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.micasupply.ca/used-iphone-wholesale-usa-canada.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.micasupply.ca/zh/used-iphone-wholesale-usa-canada.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.micasupply.ca/used-iphone-wholesale-usa-canada.html"/>
   </url>
 </urlset>

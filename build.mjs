@@ -81,7 +81,7 @@ const T = {
     foot: {
       cols: [
         ['Stock', [...SERIES_PAGES.map((f) => [f, null]), ['hardware.html', 'Enterprise hardware'], ['products.html', 'Full stock list']]],
-        ['Buying', [['contact.html', 'Get a quote'], ['contact.html?type=sell', 'Sell to us'], ['about.html#grading', 'Grading'], ['hong-kong-iphone-wholesale.html', 'Visit our office'], ['used-iphone-wholesale-dubai.html'], ['used-iphone-wholesale-africa.html'], ['faq.html', 'FAQ'], ['/stock.csv', 'Stock list (CSV)']]],
+        ['Buying', [['contact.html', 'Get a quote'], ['contact.html?type=sell', 'Sell to us'], ['about.html#grading', 'Grading'], ['hong-kong-iphone-wholesale.html', 'Visit our office'], ['used-iphone-wholesale-dubai.html'], ['used-iphone-wholesale-africa.html'], ['used-iphone-wholesale-usa-canada.html'], ['used-iphone-wholesale-latin-america.html'], ['faq.html', 'FAQ'], ['/stock.csv', 'Stock list (CSV)']]],
         ['Company', [['about.html', 'About'], ['compliance.html', 'Export compliance'], ['privacy.html', 'Privacy'], ['terms.html', 'Terms']]],
       ],
       hk: 'Hong Kong office', hkV: 'Kwun Tong, Kowloon', hours: 'Mon–Sat 12:00–19:00 HKT, visits by appointment',
@@ -125,7 +125,7 @@ const T = {
     foot: {
       cols: [
         ['库存', [...SERIES_PAGES.map((f) => [f, null]), ['hardware.html', '企业硬件'], ['products.html', '全部库存']]],
-        ['采购', [['contact.html', '获取报价'], ['contact.html?type=sell', '卖货给我们'], ['about.html#grading', '成色标准'], ['hong-kong-iphone-wholesale.html', '到香港看货'], ['used-iphone-wholesale-dubai.html'], ['used-iphone-wholesale-africa.html'], ['faq.html', '常见问题'], ['/stock.csv', '库存表（CSV）']]],
+        ['采购', [['contact.html', '获取报价'], ['contact.html?type=sell', '卖货给我们'], ['about.html#grading', '成色标准'], ['hong-kong-iphone-wholesale.html', '到香港看货'], ['used-iphone-wholesale-dubai.html'], ['used-iphone-wholesale-africa.html'], ['used-iphone-wholesale-usa-canada.html'], ['used-iphone-wholesale-latin-america.html'], ['faq.html', '常见问题'], ['/stock.csv', '库存表（CSV）']]],
         ['公司', [['about.html', '关于我们'], ['compliance.html', '出口合规'], ['privacy.html', '隐私政策'], ['terms.html', '服务条款']]],
       ],
       hk: '香港办公室', hkV: '九龙观塘', hours: '周一至周六 12:00–19:00 HKT，可预约看货',
@@ -349,6 +349,8 @@ const LANDINGS = [
   { file: 'used-iphone-wholesale-africa.html', filter: (i) => seriesNo(i) >= 12 && seriesNo(i) <= 15, en: 'Africa', zh: '非洲' },
   { file: 'used-iphone-wholesale-nigeria.html', filter: (i) => seriesNo(i) >= 12 && seriesNo(i) <= 16, en: 'Nigeria', zh: '尼日利亚' },
   { file: 'used-iphone-wholesale-kenya.html', filter: (i) => seriesNo(i) >= 12 && seriesNo(i) <= 15 && !isLocked(i), en: 'Kenya', zh: '肯尼亚' },
+  { file: 'used-iphone-wholesale-usa-canada.html', filter: () => true, en: 'USA & Canada', zh: '美国 / 加拿大' },
+  { file: 'used-iphone-wholesale-latin-america.html', filter: (i) => seriesNo(i) >= 12 && seriesNo(i) <= 16 && !isLocked(i), en: 'Latin America', zh: '拉美' },
 ];
 const landing = (file) => LANDINGS.find((l) => l.file === file);
 const priceNum = (i) => Number(String(i.price || '').replace(/[$,\s]/g, '')) || null;
@@ -567,7 +569,7 @@ function page(lang, file, layout, stock) {
     footer: t.footer.map(([h, label]) => `<a href="${h}">${label}</a>`).join(''),
     footcols: footerCols(t),
     // Link previews: home and stock show the lineup, series pages their phone (images/og, made by scripts/og.mjs).
-    ogimage: `${SITE}/images/${['index.html', 'products.html', 'bulk-used-iphones.html', 'used-iphone-supplier-hong-kong.html', 'used-iphone-wholesale-dubai.html', 'used-iphone-wholesale-africa.html', 'used-iphone-wholesale-nigeria.html', 'used-iphone-wholesale-kenya.html'].includes(file) ? `og/home-${lang}.jpg` : SERIES_ART[file] ? `og/${file.replace('used-', '').replace('-wholesale.html', '')}-${lang}.jpg` : 'og.png'}`,
+    ogimage: `${SITE}/images/${['index.html', 'products.html', 'bulk-used-iphones.html', 'used-iphone-supplier-hong-kong.html', 'used-iphone-wholesale-dubai.html', 'used-iphone-wholesale-africa.html', 'used-iphone-wholesale-nigeria.html', 'used-iphone-wholesale-kenya.html', 'used-iphone-wholesale-usa-canada.html', 'used-iphone-wholesale-latin-america.html'].includes(file) ? `og/home-${lang}.jpg` : SERIES_ART[file] ? `og/${file.replace('used-', '').replace('-wholesale.html', '')}-${lang}.jpg` : 'og.png'}`,
     't.qr': t.foot.qr,
     langswitch: langLink('en', 'EN') + langLink('zh', '中文'),
     ld: ld.map((o) => `<script type="application/ld+json">${JSON.stringify(o)}</script>`).join('\n'),
