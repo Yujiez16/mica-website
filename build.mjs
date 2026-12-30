@@ -101,16 +101,16 @@ const T = {
     more: 'Show more (<b>0</b> left)',
     terms: [`Wholesale only`, `MOQ ${MOQ} units per model`, `Tiered pricing by volume`, `Prices in USD`],
     trustSell: [['building', 'Direct buyer', 'We buy bulk lots directly, no marketplace fees'], ['clock', 'Offer within 24 hours', 'Send your list, get a price'], ['truck', 'Pickup arranged', 'We manage freight from North America']],
-    trust: [['video', 'See before you pay', 'Live video, or in person in Hong Kong'], ['scan', 'Graded at source', 'Every unit graded and IMEI-checked'], ['truck', 'Shipped from Hong Kong', 'Hong Kong 3PL, IATA lithium compliant']],
+    trust: [['video', 'See before you pay', 'Live video, or in person in Hong Kong'], ['scan', 'Graded at source', 'Every unit graded and IMEI-checked'], ['truck', 'Pickup in Hong Kong', 'Collect yourself or send your forwarder']],
     bar: { one: 'selected', many: 'selected', clear: 'Clear', go: 'Request quote' },
     all: 'All',
     empty: 'Stock changes weekly. <a class="link" href="contact.html">Ask for the current list</a>.',
     onRequest: 'On request',
-    live: 'Live inventory', updated: 'Updated hourly', lead: 'In-stock dispatch', leadV: '1 business day', reply: 'Quote response', replyV: 'Under 24 hours',
+    live: 'Live inventory', updated: 'Updated hourly', lead: 'Ready for pickup', leadV: '1 business day', reply: 'Quote response', replyV: 'Under 24 hours',
     models: (n) => `${n} model${n === 1 ? '' : 's'}`,
     browse: 'Browse',
     home: 'Home', stock: 'Stock',
-    f: { models: 'Models in stock', from: 'From (USD)', moq: 'Units MOQ per model', ships: 'Business day to dispatch', shipsV: '1', grades: 'Grades: ' },
+    f: { models: 'Models in stock', from: 'From (USD)', moq: 'Units MOQ per model', ships: 'Business day to pickup', shipsV: '1', grades: 'Grades: ' },
     series: (s) => s,
     cats: { hardware: 'Enterprise hardware', phone: 'Phones & tablets', gpu: 'GPU accelerators', cpu: 'Server CPUs', memory: 'Memory', storage: 'Storage', networking: 'Network cards', other: 'Other hardware' },
     groups: { gpu: 'GPU', cpu: 'CPU', memory: 'Memory', storage: 'Storage', networking: 'Networking', other: 'Other' },
@@ -145,16 +145,16 @@ const T = {
     more: '显示更多（还有 <b>0</b> 款）',
     terms: ['仅限批发', `每款起订 ${MOQ} 台`, '按数量阶梯报价', '美元结算'],
     trustSell: [['building', '直接收购', '我们直接收批量货，没有平台佣金'], ['clock', '24 小时内报价', '发清单给我们，马上出价'], ['truck', '安排提货', '北美提货物流由我们负责']],
-    trust: [['video', '先验货再付款', '视频验货，或到香港现场看货'], ['scan', '源头分级', '逐台分级并检查 IMEI'], ['truck', '香港发货', '香港仓发货，符合 IATA 锂电规定']],
+    trust: [['video', '先验货再付款', '视频验货，或到香港现场看货'], ['scan', '源头分级', '逐台分级并检查 IMEI'], ['truck', '香港自提', '自己来取，或安排货代来取']],
     bar: { one: '个已选', many: '个已选', clear: '清空', go: '提交询价' },
     all: '全部',
     empty: '库存每周更新。<a class="link" href="contact.html">联系我们获取最新清单</a>。',
     onRequest: '询价',
-    live: '实时库存', updated: '每小时更新', lead: '现货发出', leadV: '1 个工作日', reply: '报价回复', replyV: '24 小时内',
+    live: '实时库存', updated: '每小时更新', lead: '现货可提', leadV: '1 个工作日', reply: '报价回复', replyV: '24 小时内',
     models: (n) => `${n} 个型号`,
     browse: '分类浏览',
     home: '首页', stock: '库存',
-    f: { models: '现货型号', from: '最低价（美元）', moq: '每款起订（台）', ships: '个工作日内发货', shipsV: '1', grades: '成色：' },
+    f: { models: '现货型号', from: '最低价（美元）', moq: '每款起订（台）', ships: '个工作日内可提货', shipsV: '1', grades: '成色：' },
     series: (s) => s.replace(/ series$/, ' 系列').replace('Samsung Galaxy', '三星 Galaxy').replace('Google Pixel', '谷歌 Pixel'),
     cats: { hardware: '企业硬件', phone: '手机和平板', gpu: 'GPU 加速卡', cpu: '服务器 CPU', memory: '内存', storage: '存储', networking: '网卡', other: '其他硬件' },
     groups: { gpu: 'GPU', cpu: 'CPU', memory: '内存', storage: '存储', networking: '网卡', other: '其他' },
@@ -375,7 +375,7 @@ function browse(t, current) {
 }
 
 // Dotted world map with the trade lanes the site describes: sourcing in North America and Europe,
-// hub in Hong Kong, delivery to the UAE and Southeast Asia. Dots from the dotted-map package, baked in src/worldmap.txt.
+// hub in Hong Kong, buyers in the UAE and Southeast Asia. Dots from the dotted-map package, baked in src/worldmap.txt.
 const HUBS = {"na": [24.5, 19.1], "eu": [58, 14.7], "hk": [93.5, 26.0], "uae": [74, 25.1], "sea": [89.5, 32.9]};
 function worldMap() {
   const dots = readFileSync('src/worldmap.txt', 'utf8').trim();
@@ -467,7 +467,7 @@ const ORG_LD = {
   name: 'MICA Supply LTD.',
   url: SITE,
   logo: `${SITE}/images/LOGO2.png`,
-  description: 'Wholesale supplier of graded, IMEI-checked used iPhones with an office in Hong Kong, where buyers can inspect lots before shipping.',
+  description: 'Wholesale supplier of graded, IMEI-checked used iPhones with an office in Hong Kong, where buyers can inspect lots before paying.',
   email: 'sales@micasupply.ca',
   telephone: '+1-778-875-8392',
   address: [
