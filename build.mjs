@@ -101,7 +101,7 @@ const T = {
     more: 'Show more (<b>0</b> left)',
     terms: [`Wholesale only`, `MOQ ${MOQ} units per model`, `Tiered pricing by volume`, `Prices in USD`],
     trustSell: [['building', 'Direct buyer', 'We buy bulk lots directly, no marketplace fees'], ['clock', 'Offer within 24 hours', 'Send your list, get a price'], ['truck', 'Pickup arranged', 'We manage freight from North America']],
-    trust: [['video', 'See before you pay', 'Live video, or in person in Hong Kong'], ['scan', 'Graded at source', 'Every unit graded and IMEI-checked'], ['truck', 'Pickup in Hong Kong', 'Collect yourself or send your forwarder']],
+    trust: [['video', 'See before you pay', 'Live video, or in person in Hong Kong'], ['scan', 'Graded at source', 'Every unit graded and IMEI-checked'], ['truck', 'Pickup in Hong Kong or Texas', 'Texas for buyers in the Americas']],
     bar: { one: 'selected', many: 'selected', clear: 'Clear', go: 'Request quote' },
     all: 'All',
     empty: 'Stock changes weekly. <a class="link" href="contact.html">Ask for the current list</a>.',
@@ -110,7 +110,7 @@ const T = {
     models: (n) => `${n} model${n === 1 ? '' : 's'}`,
     browse: 'Browse',
     home: 'Home', stock: 'Stock',
-    f: { models: 'Models in stock', from: 'From (USD)', moq: 'Units MOQ per model', ships: 'Business day to pickup', shipsV: '1', grades: 'Grades: ' },
+    f: { models: 'Models in stock', from: 'From (USD)', moq: 'Units MOQ per model', ships: 'Business day to pickup', shipsV: '1', texas: 'Pickup location', texasV: 'Texas', grades: 'Grades: ' },
     series: (s) => s,
     cats: { hardware: 'Enterprise hardware', phone: 'Phones & tablets', gpu: 'GPU accelerators', cpu: 'Server CPUs', memory: 'Memory', storage: 'Storage', networking: 'Network cards', other: 'Other hardware' },
     groups: { gpu: 'GPU', cpu: 'CPU', memory: 'Memory', storage: 'Storage', networking: 'Networking', other: 'Other' },
@@ -145,7 +145,7 @@ const T = {
     more: '显示更多（还有 <b>0</b> 款）',
     terms: ['仅限批发', `每款起订 ${MOQ} 台`, '按数量阶梯报价', '美元结算'],
     trustSell: [['building', '直接收购', '我们直接收批量货，没有平台佣金'], ['clock', '24 小时内报价', '发清单给我们，马上出价'], ['truck', '安排提货', '北美提货物流由我们负责']],
-    trust: [['video', '先验货再付款', '视频验货，或到香港现场看货'], ['scan', '源头分级', '逐台分级并检查 IMEI'], ['truck', '香港自提', '自己来取，或安排货代来取']],
+    trust: [['video', '先验货再付款', '视频验货，或到香港现场看货'], ['scan', '源头分级', '逐台分级并检查 IMEI'], ['truck', '香港或德州提货', '美洲买家在德州提货']],
     bar: { one: '个已选', many: '个已选', clear: '清空', go: '提交询价' },
     all: '全部',
     empty: '库存每周更新。<a class="link" href="contact.html">联系我们获取最新清单</a>。',
@@ -154,7 +154,7 @@ const T = {
     models: (n) => `${n} 个型号`,
     browse: '分类浏览',
     home: '首页', stock: '库存',
-    f: { models: '现货型号', from: '最低价（美元）', moq: '每款起订（台）', ships: '个工作日内可提货', shipsV: '1', grades: '成色：' },
+    f: { models: '现货型号', from: '最低价（美元）', moq: '每款起订（台）', ships: '个工作日内可提货', shipsV: '1', texas: '提货地', texasV: '德州', grades: '成色：' },
     series: (s) => s.replace(/ series$/, ' 系列').replace('Samsung Galaxy', '三星 Galaxy').replace('Google Pixel', '谷歌 Pixel'),
     cats: { hardware: '企业硬件', phone: '手机和平板', gpu: 'GPU 加速卡', cpu: '服务器 CPU', memory: '内存', storage: '存储', networking: '网卡', other: '其他硬件' },
     groups: { gpu: 'GPU', cpu: 'CPU', memory: '内存', storage: '存储', networking: '网卡', other: '其他' },
@@ -349,22 +349,23 @@ const LANDINGS = [
   { file: 'used-iphone-wholesale-africa.html', filter: (i) => seriesNo(i) >= 12 && seriesNo(i) <= 15, en: 'Africa', zh: '非洲' },
   { file: 'used-iphone-wholesale-nigeria.html', filter: (i) => seriesNo(i) >= 12 && seriesNo(i) <= 16, en: 'Nigeria', zh: '尼日利亚' },
   { file: 'used-iphone-wholesale-kenya.html', filter: (i) => seriesNo(i) >= 12 && seriesNo(i) <= 15 && !isLocked(i), en: 'Kenya', zh: '肯尼亚' },
-  { file: 'used-iphone-wholesale-usa-canada.html', filter: () => true, en: 'USA & Canada', zh: '美国 / 加拿大' },
-  { file: 'used-iphone-wholesale-latin-america.html', filter: (i) => seriesNo(i) >= 12 && seriesNo(i) <= 16 && !isLocked(i), en: 'Latin America', zh: '拉美' },
+  { file: 'used-iphone-wholesale-usa-canada.html', filter: () => true, en: 'USA & Canada', zh: '美国 / 加拿大', texas: true },
+  { file: 'used-iphone-wholesale-latin-america.html', filter: (i) => seriesNo(i) >= 12 && seriesNo(i) <= 16 && !isLocked(i), en: 'Latin America', zh: '拉美', texas: true },
 ];
 const landing = (file) => LANDINGS.find((l) => l.file === file);
 const priceNum = (i) => Number(String(i.price || '').replace(/[$,\s]/g, '')) || null;
 const usd = (n) => `$${n.toLocaleString('en-US')}`;
 
-// Key numbers for a landing page, from the live stock: models, grades, lowest price, MOQ.
-function facts(items, t) {
+// Key numbers for a landing page, from the live stock: models, grades, lowest price, MOQ, and days to pickup in Hong Kong
+// (or Texas, where buyers in the Americas collect).
+function facts(items, t, texas) {
   const prices = items.map(priceNum).filter(Boolean);
   const grades = [...new Set(items.map((i) => condition(i.condition)[0]))];
   const cells = [
     [String(items.length), t.f.models],
     [prices.length ? usd(Math.min(...prices)) : t.onRequest, t.f.from],
     [String(MOQ), t.f.moq],
-    [t.f.shipsV, t.f.ships],
+    texas ? [t.f.texasV, t.f.texas] : [t.f.shipsV, t.f.ships],
   ];
   return `<section class="stats facts">${cells.map(([v, l]) => `<div><div class="stat-num">${esc(v)}</div><div class="stat-label">${l}</div></div>`).join('')}</section>`
     + `<p class="muted facts-note">${t.f.grades}${grades.map((g) => esc(t.conditions[g] || g)).join(' · ')}</p>`;
@@ -520,7 +521,7 @@ function page(lang, file, layout, stock) {
       const prices = select(stock, ['phone', 'tablet']).filter(land.filter).map(priceNum).filter(Boolean);
       return prices.length ? usd(Math.min(...prices)) : t.onRequest;
     })
-    .replace(/\{\{facts\}\}/g, () => facts(select(stock, ['phone', 'tablet']).filter(land.filter), t))
+    .replace(/\{\{facts\}\}/g, () => facts(select(stock, ['phone', 'tablet']).filter(land.filter), t, land.texas))
     .replace(/\{\{crumbs\}\}/g, () => {
       const trail = [[t.home, t.prefix], [t.stock, `${t.prefix}products.html`], [land[t.lang], t.prefix + file]];
       ld.push({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: trail.map(([name, url], n) => ({ '@type': 'ListItem', position: n + 1, name, item: SITE + url })) });
